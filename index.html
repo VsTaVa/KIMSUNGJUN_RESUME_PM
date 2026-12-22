@@ -78,7 +78,8 @@
   .about-card ul { list-style: none; margin: 0; padding: 0; }
   .about-card li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.55rem 0; font-size: 13px; color: #e8e3da; }
   .about-card li + li { border-top: 1px solid #221f1c; }
-  .about-card li span + span { font-size: 12px; color: #8a8377; white-space: nowrap; }
+  .about-card li span + span { order: 2; font-size: 12px; color: #8a8377; white-space: nowrap; }
+  .about-card li::after { content: ""; flex: 1; order: 1; min-width: 1rem; border-bottom: 1px dotted #3a352d; }
   /* 작은 보조 텍스트: 400 굵기는 어두운 배경에서 획이 흐려져 500으로 */
   /* 이름표가 놓이는 하단 40%는 이미지가 비치지 않게 충분히 어둡게 */
   .card-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(13,12,11,0.85) 62%, rgba(13,12,11,0.96) 100%); }
