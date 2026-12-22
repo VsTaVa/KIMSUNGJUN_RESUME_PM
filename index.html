@@ -34,6 +34,7 @@
   #contact .sns-art:hover { background: #d9a441; color: #0d0c0b; border-color: #d9a441; }
   /* 스킬은 클래스로 — 인라인 grid-template-columns면 세로 화면 1열 강제 규칙에 걸림 */
   .skill-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 2rem; padding: 1.5rem 0; }
+  .skill-row:first-child { padding-top: 0; }
   .skill-row + .skill-row { border-top: 1px solid #221f1c; }
   .skill-head { margin: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: 12.5px; font-weight: 500; color: #e8e3da; letter-spacing: 0.02em; }
   .skill-head b { font-family: 'Bebas Neue', sans-serif; font-size: 30px; font-weight: 400; line-height: 0.9; color: #d9a441; letter-spacing: 0.02em; }
@@ -45,8 +46,7 @@
   .about-intro img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 12%; border-radius: 2px; filter: grayscale(0.15); }
   .about-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 12.5px; color: #c9c2b4; }
   .about-contact li + li::before { content: ''; display: inline-block; width: 1px; height: 0.8em; background: #3a352d; margin: 0 1.5rem 0 -0.75rem; vertical-align: -0.05em; }
-  .about-label { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #8a8377; margin: 4rem 0 0.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid #221f1c; }
-  .about-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; }
+  .about-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
   .about-card { background: #161412; border: 1px solid #2a2622; border-radius: 3px; padding: 1.5rem 1.6rem 1.25rem; }
   .about-card h4 { font-size: 11px; letter-spacing: 0.12em; color: #d9a441; margin: 0 0 0.6rem; }
   .about-card ul { list-style: none; margin: 0; padding: 0; }
@@ -68,7 +68,6 @@
     .about-intro { grid-template-columns: 1fr; gap: 2rem; }
     .about-intro img { max-width: var(--profile-w); }
     .about-cards { grid-template-columns: 1fr; }
-    .about-label { margin-top: 3rem; }
     .about-contact { flex-direction: column; gap: 0.2rem; }
     .about-contact li + li::before { display: none; }
     #experience > div > div > div > div:first-child, #training > div > div > div > div:first-child { flex-direction: column; gap: 0.2rem !important; }
@@ -140,7 +139,7 @@
     </div>
   </sc-if>
 
-  <!-- ABOUT / SKILLS -->
+  <!-- ABOUT -->
   <section id="about" style="padding:5rem 3.5rem;max-width:1400px;margin:0 auto;border-top:1px solid #221f1c;">
     <div class="about-intro">
       <img src="assets/profile.jpg" alt="김성준">
@@ -155,7 +154,11 @@
       </div>
     </div>
 
-    <p class="about-label">Profile</p>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" style="padding:5rem 3.5rem;max-width:1400px;margin:0 auto;border-top:1px solid #221f1c;">
+    <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 2.5rem; color: #D9821C">PROFILE</h2>
     <div class="about-cards">
       <div class="about-card">
         <h4>학력</h4>
@@ -185,7 +188,11 @@
       </div>
     </div>
 
-    <p class="about-label">Skills</p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="padding:5rem 3.5rem;max-width:1400px;margin:0 auto;border-top:1px solid #221f1c;">
+    <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 2.5rem; color: #D9821C">SKILLS</h2>
     <div class="skills">
       <div class="skill-row">
         <h4 class="skill-head"><b>01</b>콘텐츠 제작</h4>
