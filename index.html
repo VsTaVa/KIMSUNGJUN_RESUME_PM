@@ -48,7 +48,7 @@
   .skill-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.25rem; }
   .skill-list li { display: flex; flex-direction: column; gap: 0.3rem; padding-left: 0.75rem; border-left: 1px solid #2a2622; }
   .skill-list strong { font-size: 13.5px; font-weight: 500; color: #f5f1e8; line-height: 1.35; }
-  .skill-list small { font-size: 11.5px; color: #8a8377; line-height: 1.6; }
+  .skill-list small { font-size: 12.5px; font-weight: 500; color: #a39b8e; line-height: 1.6; }
   .about-intro { display: grid; grid-template-columns: var(--profile-w) 1fr; gap: 4rem; align-items: center; }
   .about-intro img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 12%; border-radius: 2px; filter: grayscale(0.15); }
   .about-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 12.5px; color: #c9c2b4; }
@@ -60,6 +60,13 @@
   .about-card li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.55rem 0; font-size: 13px; color: #e8e3da; }
   .about-card li + li { border-top: 1px solid #221f1c; }
   .about-card li span + span { font-size: 12px; color: #8a8377; white-space: nowrap; }
+  /* 작은 보조 텍스트: 400 굵기는 어두운 배경에서 획이 흐려져 500으로 */
+  /* 이름표가 놓이는 하단 40%는 이미지가 비치지 않게 충분히 어둡게 */
+  .card-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(13,12,11,0.85) 62%, rgba(13,12,11,0.96) 100%); }
+  .card-tag, .card-period { text-shadow: 0 1px 2px #0d0c0b; }
+  .card-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #d9a441; }
+  .card-period { font-size: 12.5px; font-weight: 500; color: #d8d1c4; letter-spacing: 0.06em; margin: 0.35rem 0 0; }
+  .row-date { font-size: 12px; font-weight: 500; color: #a39b8e; }
   /* 세로 화면(모바일) — 인라인 스타일을 덮어야 해서 !important */
   @media (orientation: portrait) {
     .tabbar { justify-content: flex-start; }
@@ -255,11 +262,11 @@
 
     <figure onclick="{{ openMedia }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:21/8;overflow:hidden;border-radius:2px;">
       <img src="assets/portfolio/media-thumb.jpg" alt="미디어센터" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
-      <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,12,11,0.9) 100%);"></div>
+      <div class="card-shade"></div>
       <div style="position:absolute;left:1.75rem;bottom:1.5rem;right:1.75rem;">
-        <span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#d9a441;">대학언론 · 영상 기획 · 편집</span>
+        <span class="card-tag">대학언론 · 영상 기획 · 편집</span>
         <h3 style="font-family:'Bebas Neue',sans-serif;font-size:40px;color:#f5f1e8;margin:0.4rem 0 0;letter-spacing:0.01em;">미디어센터</h3>
-        <p style="font-size:11px;color:#c9c2b4;letter-spacing:0.08em;margin:0.35rem 0 0.6rem;">{{ mediaPeriod }}</p>
+        <p class="card-period" style="margin-bottom:0.6rem;">{{ mediaPeriod }}</p>
         <p style="font-size:13px;color:#c9c2b4;margin:0;line-height:1.7;">영상 편집 기자 — 기획부터 촬영·편집까지, 20편 이상의 교내 콘텐츠 제작</p>
       </div>
     </figure>
@@ -267,21 +274,21 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem;">
       <figure onclick="{{ openIq }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/iq-thumb.webp" alt="아이맘 처방 동화" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
-        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,12,11,0.9) 100%);"></div>
+        <div class="card-shade"></div>
         <div style="position:absolute;left:1.75rem;bottom:1.5rem;right:1.75rem;">
-          <span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#d9a441;">인턴 · 출판 콘텐츠 디자인</span>
+          <span class="card-tag">인턴 · 출판 콘텐츠 디자인</span>
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#f5f1e8;margin:0.4rem 0 0;letter-spacing:0.01em;">(주)아이큐비타민</h3>
-          <p style="font-size:11px;color:#c9c2b4;letter-spacing:0.08em;margin:0.35rem 0 0;">{{ iqvitaminPeriod }}</p>
+          <p class="card-period">{{ iqvitaminPeriod }}</p>
         </div>
       </figure>
 
       <figure onclick="{{ openSynapse }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/synapse-thumb.jpg" alt="SynapseLog" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
-        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,12,11,0.9) 100%);"></div>
+        <div class="card-shade"></div>
         <div style="position:absolute;left:1.75rem;bottom:1.5rem;right:1.75rem;">
-          <span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#d9a441;">Web · 서비스 기획 · Vibe Coding</span>
+          <span class="card-tag">Web · 서비스 기획 · Vibe Coding</span>
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#f5f1e8;margin:0.4rem 0 0;letter-spacing:0.01em;">SYNAPSELOG</h3>
-          <p style="font-size:11px;color:#c9c2b4;letter-spacing:0.08em;margin:0.35rem 0 0;">{{ synapsePeriod }}</p>
+          <p class="card-period">{{ synapsePeriod }}</p>
         </div>
       </figure>
     </div>
@@ -290,31 +297,31 @@
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
       <figure onclick="{{ openSagrada }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/sagrada-main.jpg" alt="Sagrada Familia" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
-        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,12,11,0.9) 100%);"></div>
+        <div class="card-shade"></div>
         <div style="position:absolute;left:1.5rem;bottom:1.25rem;right:1.5rem;">
-          <span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#d9a441;">Unreal Engine 5 · Graduation Work</span>
+          <span class="card-tag">Unreal Engine 5 · Graduation Work</span>
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#f5f1e8;margin:0.4rem 0 0;letter-spacing:0.01em;">SAGRADA FAMILIA</h3>
-          <p style="font-size:11px;color:#c9c2b4;letter-spacing:0.08em;margin:0.35rem 0 0;">{{ sagradaPeriod }}</p>
+          <p class="card-period">{{ sagradaPeriod }}</p>
         </div>
       </figure>
 
       <figure onclick="{{ openIron }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/iron-main.jpg" alt="Iron Maiden" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
-        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,12,11,0.9) 100%);"></div>
+        <div class="card-shade"></div>
         <div style="position:absolute;left:1.5rem;bottom:1.25rem;right:1.5rem;">
-          <span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#d9a441;">Unreal Engine 5 · Interior Environment</span>
+          <span class="card-tag">Unreal Engine 5 · Interior Environment</span>
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#f5f1e8;margin:0.4rem 0 0;letter-spacing:0.01em;">IRON MAIDEN</h3>
-          <p style="font-size:11px;color:#c9c2b4;letter-spacing:0.08em;margin:0.35rem 0 0;">{{ ironPeriod }}</p>
+          <p class="card-period">{{ ironPeriod }}</p>
         </div>
       </figure>
 
       <figure onclick="{{ openMol }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/mol-blue-main.jpg" alt="M.O.L." loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
-        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,12,11,0.9) 100%);"></div>
+        <div class="card-shade"></div>
         <div style="position:absolute;left:1.5rem;bottom:1.25rem;right:1.5rem;">
-          <span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#d9a441;">Team Project · Unity</span>
+          <span class="card-tag">Team Project · Unity</span>
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#f5f1e8;margin:0.4rem 0 0;letter-spacing:0.01em;">M.O.L.</h3>
-          <p style="font-size:11px;color:#c9c2b4;letter-spacing:0.08em;margin:0.35rem 0 0;">{{ molPeriod }}</p>
+          <p class="card-period">{{ molPeriod }}</p>
         </div>
       </figure>
     </div>
@@ -328,7 +335,7 @@
       <div style="border-bottom:1px solid #221f1c;">
         <div onclick="{{ toggleExpCaps }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:#2a251d;">
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 11px; color: #d9a441; letter-spacing: 0.08em; width: 80px; font-weight: 500">교내</span><span style="font-size: 15px; color: #FFFFFF">캡스톤 발표회</span></div>
-          <div style="display:flex;align-items:center;gap:1.5rem;"><span style="font-size:11px;color:#8a8377;">2024.08 — 2024.11</span><span style="color:#8a8377;">{{ expCapsIcon }}</span></div>
+          <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2024.08 — 2024.11</span><span style="color:#8a8377;">{{ expCapsIcon }}</span></div>
         </div>
         <sc-if value="{{ expCapsOpen }}" hint-placeholder-val="{{ false }}">
           <div style="max-width:760px;">
@@ -356,7 +363,7 @@
       <div style="border-bottom:1px solid #221f1c;">
         <div onclick="{{ toggleExpExhibit }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:#2a251d;">
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 11px; color: #d9a441; letter-spacing: 0.08em; width: 80px; font-weight: 500">전시</span><span style="font-size: 15px; color: #FFFFFF">졸업 작품 전시회 운영</span></div>
-          <div style="display:flex;align-items:center;gap:1.5rem;"><span style="font-size:11px;color:#8a8377;">2024.08 — 2024.12</span><span style="color:#8a8377;">{{ expExhibitIcon }}</span></div>
+          <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2024.08 — 2024.12</span><span style="color:#8a8377;">{{ expExhibitIcon }}</span></div>
         </div>
         <sc-if value="{{ expExhibitOpen }}" hint-placeholder-val="{{ false }}">
           <div style="max-width:760px;">
@@ -376,7 +383,7 @@
       <div style="border-bottom:1px solid #221f1c;">
         <div onclick="{{ toggleExpTa }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:#2a251d;">
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 11px; color: #d9a441; letter-spacing: 0.08em; width: 80px; font-weight: 500">교내</span><span style="font-size: 15px; color: #FFFFFF">TA (강의 실습 조교)</span></div>
-          <div style="display:flex;align-items:center;gap:1.5rem;"><span style="font-size:11px;color:#8a8377;">2024.08 — 2024.12</span><span style="color:#8a8377;">{{ expTaIcon }}</span></div>
+          <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2024.08 — 2024.12</span><span style="color:#8a8377;">{{ expTaIcon }}</span></div>
         </div>
         <sc-if value="{{ expTaOpen }}" hint-placeholder-val="{{ false }}">
           <div style="max-width:760px;">
@@ -394,7 +401,7 @@
       <div>
         <div onclick="{{ toggleExpCrowd }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:#2a251d;">
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 11px; color: #d9a441; letter-spacing: 0.08em; width: 80px; font-weight: 500">외주</span><span style="font-size: 15px; color: #FFFFFF">한국디자인진흥원 · OCR 데이터 구축</span></div>
-          <div style="display:flex;align-items:center;gap:1.5rem;"><span style="font-size:11px;color:#8a8377;">2021.09 — 2021.12</span><span style="color:#8a8377;">{{ expCrowdIcon }}</span></div>
+          <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2021.09 — 2021.12</span><span style="color:#8a8377;">{{ expCrowdIcon }}</span></div>
         </div>
         <sc-if value="{{ expCrowdOpen }}" hint-placeholder-val="{{ false }}">
           <div style="max-width:760px;">
@@ -425,7 +432,7 @@
       <div style="border-bottom:1px solid #221f1c;">
         <div onclick="{{ toggleCrsClaude }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:#2a251d;">
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 11px; color: #d9a441; letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span style="font-size: 15px; color: #FFFFFF">Claude 101</span></div>
-          <div style="display:flex;align-items:center;gap:1.5rem;"><span style="font-size:11px;color:#8a8377;">2026.05.14</span><span style="color:#8a8377;">{{ crsClaudeIcon }}</span></div>
+          <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2026.05.14</span><span style="color:#8a8377;">{{ crsClaudeIcon }}</span></div>
         </div>
         <sc-if value="{{ crsClaudeOpen }}" hint-placeholder-val="{{ false }}">
           <div style="max-width:760px;">
@@ -443,7 +450,7 @@
       <div style="border-bottom:1px solid #221f1c;">
         <div onclick="{{ toggleCrsAicon }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:#2a251d;">
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 11px; color: #d9a441; letter-spacing: 0.08em; width: 80px; font-weight: 500">컨퍼런스</span><span style="font-size: 15px; color: #FFFFFF">C2C 2025: GAME AICON SEOUL</span></div>
-          <div style="display:flex;align-items:center;gap:1.5rem;"><span style="font-size:11px;color:#8a8377;">2025.06.03 — 2025.06.04</span><span style="color:#8a8377;">{{ crsAiconIcon }}</span></div>
+          <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2025.06.03 — 2025.06.04</span><span style="color:#8a8377;">{{ crsAiconIcon }}</span></div>
         </div>
         <sc-if value="{{ crsAiconOpen }}" hint-placeholder-val="{{ false }}">
           <div style="max-width:760px;">
@@ -464,7 +471,7 @@
       <div style="border-bottom:1px solid #221f1c;">
         <div onclick="{{ toggleCrsMedia23 }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:#2a251d;">
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 11px; color: #d9a441; letter-spacing: 0.08em; width: 80px; font-weight: 500">컨퍼런스</span><span style="font-size: 15px; color: #FFFFFF">미디어의 미래 컨퍼런스 2023</span></div>
-          <div style="display:flex;align-items:center;gap:1.5rem;"><span style="font-size:11px;color:#8a8377;">2023.08.24 — 2023.08.25</span><span style="color:#8a8377;">{{ crsMedia23Icon }}</span></div>
+          <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2023.08.24 — 2023.08.25</span><span style="color:#8a8377;">{{ crsMedia23Icon }}</span></div>
         </div>
         <sc-if value="{{ crsMedia23Open }}" hint-placeholder-val="{{ false }}">
           <div style="max-width:760px;">
@@ -485,7 +492,7 @@
       <div style="border-bottom:1px solid #221f1c;">
         <div onclick="{{ toggleCrsNews }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:#2a251d;">
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 11px; color: #d9a441; letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span style="font-size: 15px; color: #FFFFFF">2022 겨울 대학언론강화</span></div>
-          <div style="display:flex;align-items:center;gap:1.5rem;"><span style="font-size:11px;color:#8a8377;">2022.01.17 — 2022.01.21</span><span style="color:#8a8377;">{{ crsNewsIcon }}</span></div>
+          <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2022.01.17 — 2022.01.21</span><span style="color:#8a8377;">{{ crsNewsIcon }}</span></div>
         </div>
         <sc-if value="{{ crsNewsOpen }}" hint-placeholder-val="{{ false }}">
           <div style="max-width:760px;">
@@ -504,7 +511,7 @@
       <div style="border-bottom:1px solid #221f1c;">
         <div onclick="{{ toggleCrsIt }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:#2a251d;">
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 11px; color: #d9a441; letter-spacing: 0.08em; width: 80px; font-weight: 500">교육</span><span style="font-size: 15px; color: #FFFFFF">미디어 관련 IT전문가 양성</span></div>
-          <div style="display:flex;align-items:center;gap:1.5rem;"><span style="font-size:11px;color:#8a8377;">2021.10.01 — 2021.12.22</span><span style="color:#8a8377;">{{ crsItIcon }}</span></div>
+          <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2021.10.01 — 2021.12.22</span><span style="color:#8a8377;">{{ crsItIcon }}</span></div>
         </div>
         <sc-if value="{{ crsItOpen }}" hint-placeholder-val="{{ false }}">
           <div style="max-width:760px;">
@@ -525,7 +532,7 @@
       <div>
         <div onclick="{{ toggleCrsYouth }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:#2a251d;">
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 11px; color: #d9a441; letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span style="font-size: 15px; color: #FFFFFF">2019 구로구 청년 중소기업 체험</span></div>
-          <div style="display:flex;align-items:center;gap:1.5rem;"><span style="font-size:11px;color:#8a8377;">2019.06.24 — 2019.06.26</span><span style="color:#8a8377;">{{ crsYouthIcon }}</span></div>
+          <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2019.06.24 — 2019.06.26</span><span style="color:#8a8377;">{{ crsYouthIcon }}</span></div>
         </div>
         <sc-if value="{{ crsYouthOpen }}" hint-placeholder-val="{{ false }}">
           <div style="max-width:760px;">
