@@ -20,7 +20,7 @@
   .tabbar a.on { color: #d9a441; border-bottom-color: #d9a441; }
   html[data-bar] .tabbar { pointer-events: auto; }
   /* 히어로 목차: 탭바 링크를 JS가 복제해 body에 붙임(support.js 재렌더 영역 밖) */
-  .toc { position: fixed; right: 3.5rem; bottom: 4.5rem; z-index: 100; display: flex; flex-direction: column; gap: 0.2rem; padding-left: 1.5rem; border-left: 1px solid #3a352d; opacity: calc(1 - var(--hero-out, 0)); transform: translateY(calc(var(--hero-out, 0) * 1.5rem)); pointer-events: none; }
+  .toc { position: fixed; right: clamp(3.5rem, 7vw, 8rem); bottom: 4.5rem; z-index: 100; width: 21rem; box-sizing: border-box; padding: 1.4rem 1.6rem 1rem; display: flex; flex-direction: column; background: rgba(13,12,11,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid #2a2622; border-top: 2px solid #d9a441; border-radius: 3px; opacity: calc(1 - var(--hero-out, 0)); transform: translateY(calc(var(--hero-out, 0) * 1.5rem)); pointer-events: none; }
   html[data-hero] .toc, html[data-hero] .scroll-cue { pointer-events: auto; }
   .scroll-cue { position: absolute; left: 50%; bottom: 1.75rem; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; transform: translate(-50%, calc(var(--hero-out, 0) * 1rem)); opacity: calc(1 - var(--hero-out, 0)); pointer-events: none; color: #c9c2b4; }
   .scroll-cue span { font-size: 11px; font-weight: 500; letter-spacing: 0.32em; margin-right: -0.32em; transition: color 0.2s ease; }
@@ -31,9 +31,14 @@
   @keyframes cue-drop { 0% { top: -50%; } 70%, 100% { top: 100%; } }
   @keyframes cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
   @media (prefers-reduced-motion: reduce) { .scroll-cue i::after, .scroll-cue svg { animation: none; } .scroll-cue i::after { top: 25%; } }
-  .toc a { display: flex; align-items: baseline; gap: 0.9rem; font-family: 'Bebas Neue', sans-serif; font-size: 26px; line-height: 1.15; letter-spacing: 0.04em; color: #e8e3da; transition: color 0.2s ease, transform 0.2s ease; }
-  .toc a b { font-weight: 400; font-size: 14px; color: #d9a441; letter-spacing: 0.08em; width: 1.4rem; }
-  .toc a:hover { color: #d9a441; transform: translateX(0.4rem); }
+  .toc p { margin: 0 0 0.6rem; font-size: 11px; font-weight: 500; letter-spacing: 0.32em; color: #d9a441; }
+  .toc a { display: grid; grid-template-columns: 2rem 1fr auto; align-items: baseline; padding: 0.42rem 0; font-family: 'Bebas Neue', sans-serif; font-size: 25px; line-height: 1.1; letter-spacing: 0.04em; color: #f5f1e8; transition: color 0.2s ease, padding 0.2s ease; }
+  .toc a + a { border-top: 1px solid #221f1c; }
+  .toc a b { font-weight: 400; font-size: 14px; color: #8a8377; letter-spacing: 0.08em; transition: color 0.2s ease; }
+  .toc a small { font-family: 'Noto Sans KR', sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.02em; color: #a39b8e; transition: color 0.2s ease; }
+  .toc a:hover { color: #d9a441; padding-left: 0.4rem; }
+  .toc a:hover b { color: #d9a441; }
+  .toc a:hover small { color: #f5f1e8; }
   /* 한글이 단어 중간에서 끊기지 않게, 긴 URL만 예외로 줄바꿈 */
   body { margin: 0; word-break: keep-all; overflow-wrap: break-word; }
   a { text-decoration: none; color: #d9a441; }
@@ -136,14 +141,14 @@
 
   <!-- TAB BAR -->
   <nav class="tabbar">
-    <a href="#about">About</a>
-    <a href="#profile">Profile</a>
-    <a href="#skills">Skills</a>
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#training">Training</a>
-    <a href="#statement">Statement</a>
-    <a href="#contact">Contact</a>
+    <a href="#about" data-ko="소개">About</a>
+    <a href="#profile" data-ko="프로필">Profile</a>
+    <a href="#skills" data-ko="역량">Skills</a>
+    <a href="#work" data-ko="작업물">Work</a>
+    <a href="#experience" data-ko="경험">Experience</a>
+    <a href="#training" data-ko="교육">Training</a>
+    <a href="#statement" data-ko="자기소개">Statement</a>
+    <a href="#contact" data-ko="연락처">Contact</a>
   </nav>
 
   <!-- PROJECT MODAL -->
@@ -846,9 +851,10 @@ class Component extends DCLogic {
     root.toggleAttribute('data-bar', barIn > 0);
     if (!document.querySelector('.toc')) {
       var toc = document.createElement('nav'); toc.className = 'toc';
+      toc.innerHTML = '<p>INDEX</p>';
       bar.querySelectorAll('a').forEach(function (a, i) {
         var c = document.createElement('a'); c.href = a.getAttribute('href');
-        c.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b>' + a.textContent;
+        c.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b>' + a.textContent + '<small>' + (a.dataset.ko || '') + '</small>';
         toc.appendChild(c);
       });
       document.body.appendChild(toc);
