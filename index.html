@@ -65,8 +65,7 @@
     .skill-head { flex-direction: row; align-items: baseline; gap: 0.6rem; }
     .skill-list { grid-template-columns: 1fr 1fr; gap: 1rem; }
     article { padding: 2.5rem 1.25rem 2rem !important; }
-    .about-intro { grid-template-columns: 1fr; gap: 2rem; }
-    .about-intro img { max-width: var(--profile-w); }
+    .about-intro { grid-template-columns: clamp(7rem, 30vw, var(--profile-w)) 1fr; gap: 1.5rem; align-items: start; }
     .about-cards { grid-template-columns: 1fr; }
     .about-contact { flex-direction: column; gap: 0.2rem; }
     .about-contact li + li::before { display: none; }
