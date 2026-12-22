@@ -23,16 +23,12 @@
   .toc { position: fixed; right: clamp(3.5rem, 7vw, 8rem); bottom: 4.5rem; z-index: 100; width: 21rem; box-sizing: border-box; padding: 1.4rem 1.6rem 1rem; display: flex; flex-direction: column; background: rgba(13,12,11,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid #2a2622; border-top: 2px solid var(--point); border-radius: 3px; opacity: calc(1 - var(--hero-out, 0)); transform: translateY(calc(var(--hero-out, 0) * 1.5rem)); pointer-events: none; }
   html[data-hero] .toc, html[data-hero] .scroll-cue { pointer-events: auto; }
   .scroll-cue { position: absolute; left: 50%; bottom: 1.75rem; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; transform: translate(-50%, calc(var(--hero-out, 0) * 1rem)); opacity: calc(1 - var(--hero-out, 0)); pointer-events: none; color: #c9c2b4; }
-  .scroll-cue span { font-size: 11px; font-weight: 500; letter-spacing: 0.32em; margin-right: -0.32em; transition: color 0.2s ease; }
-  .scroll-cue i { position: relative; width: 1px; height: 46px; background: #3a352d; overflow: hidden; }
-  .scroll-cue i::after { content: ''; position: absolute; left: 0; top: -50%; width: 1px; height: 50%; background: #d9a441; animation: cue-drop 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-  .scroll-cue svg { width: 22px; height: 22px; margin-top: -0.3rem; stroke: #d9a441; overflow: visible; filter: drop-shadow(0 1px 2px #0d0c0b); }
-  .scroll-cue svg path { animation: cue-chev 1.8s ease-in-out infinite; }
-  .scroll-cue svg path + path { animation-delay: 0.18s; }
+  .scroll-cue span { font-size: 13px; font-weight: 500; letter-spacing: 0.32em; margin-right: -0.32em; transition: color 0.2s ease; }
+  .scroll-cue i { position: relative; width: 2px; height: 72px; background: #5b564c; overflow: hidden; }
+  .scroll-cue i::after { content: ''; position: absolute; left: 0; top: -50%; width: 100%; height: 50%; background: #d9a441; animation: cue-drop 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
   .scroll-cue:hover span { color: #f5f1e8; }
   @keyframes cue-drop { 0% { top: -50%; } 70%, 100% { top: 100%; } }
-  @keyframes cue-chev { 0% { opacity: 0.15; transform: translateY(-3px); } 45% { opacity: 1; transform: translateY(0); } 90%, 100% { opacity: 0.15; transform: translateY(3px); } }
-  @media (prefers-reduced-motion: reduce) { .scroll-cue i::after, .scroll-cue svg path { animation: none; } .scroll-cue i::after { top: 25%; } }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue i::after { animation: none; top: 25%; } }
   .toc p { margin: 0 0 0.6rem; font-size: 11px; font-weight: 500; letter-spacing: 0.32em; color: var(--point); }
   .toc a { display: grid; grid-template-columns: 2rem 1fr auto; align-items: baseline; padding: 0.42rem 0; font-family: 'Bebas Neue', sans-serif; font-size: 25px; line-height: 1.1; letter-spacing: 0.04em; color: #f5f1e8; transition: color 0.2s ease, padding 0.2s ease; }
   .toc a + a { border-top: 1px solid #221f1c; }
@@ -95,7 +91,7 @@
     .tabbar { justify-content: flex-start; opacity: 1; transform: none; pointer-events: auto; }
     .toc { display: none; }
     .scroll-cue { bottom: 1rem; }
-    .scroll-cue i { height: 30px; }
+    .scroll-cue i { height: 44px; }
     header > div { padding-bottom: 7rem !important; }
     header > p { top: calc(var(--tabbar-h) + 1rem) !important; }
     .tabbar a { font-size: 17px; padding: 0.15rem 0.8rem 0; }
@@ -136,7 +132,6 @@
     <a class="scroll-cue" href="#about" aria-label="상세 보기로 이동">
       <span>상세 보기</span>
       <i></i>
-      <svg viewBox="0 0 20 20" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l6 6 6-6"/><path d="M4 10l6 6 6-6"/></svg>
     </a>
     <p style="position:absolute;right:3.5rem;top:1.75rem;z-index:2;margin:0;font-size:11px;letter-spacing:0.05em;color:#c9c2b4;">해당 웹사이트는 AI 바이브코딩으로 제작되었습니다.</p>
   </header>
