@@ -865,7 +865,8 @@ class Component extends DCLogic {
     if (!document.querySelector('.toc')) {
       var toc = document.createElement('nav'); toc.className = 'toc';
       toc.innerHTML = '<p>INDEX</p>';
-      bar.querySelectorAll('a').forEach(function (a, i) {
+      // 연락처는 목차에서 제외(상단 탭바에는 유지)
+      bar.querySelectorAll('a:not([href="#contact"])').forEach(function (a, i) {
         var c = document.createElement('a'); c.href = a.getAttribute('href');
         c.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b>' + a.textContent + '<small>' + (a.dataset.ko || '') + '</small>';
         toc.appendChild(c);
