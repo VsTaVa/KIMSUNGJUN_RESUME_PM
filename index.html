@@ -307,7 +307,17 @@
       </div>
     </figure>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem;">
+      <figure onclick="{{ openCapstone }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
+        <img src="assets/portfolio/capstone-thumb.jpg" alt="캡스톤 발표회" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
+        <div class="card-shade"></div>
+        <div style="position:absolute;left:1.75rem;bottom:1.5rem;right:1.75rem;">
+          <span class="card-tag">#발표 #졸업 프로젝트</span>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#f5f1e8;margin:0.4rem 0 0;letter-spacing:0.01em;">캡스톤 발표회</h3>
+          <p class="card-period">{{ capstonePeriod }}</p>
+        </div>
+      </figure>
+
       <figure onclick="{{ openIq }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/iq-thumb.webp" alt="아이맘 처방 동화" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
@@ -754,6 +764,14 @@ const PROJECTS = {
       {t:"총장에게 무엇이든 물어보살", u:"https://youtu.be/1Ib_S658EIg"}
     ]
   },
+  capstone: {
+    title: "캡스톤 발표회",
+    period: "2024.08 – 2024.11",
+    meta: "졸업 프로젝트 · 발표",
+    desc: "캡스톤디자인(졸업작품) 설명회에서 교수님과 총장님을 초청하여, AI에 대한 가치관과 활용 방향성에 대해 발표했습니다.\n\nAI는 지브리의 그림체를 재현할 수 있지만, 지브리를 대체할 수 없습니다. 우리가 소비하는 건 그림체가 아니라 작품을 넘어선 회사 자체의 스토리와 브랜딩이기 때문입니다. 이 논리를 증명하기 위해 신입생 인터뷰, 교수 TA, 총장님 초청 준비 등 다양한 활동을 했고, 그 과정은 나 자신의 브랜딩과 스토리를 쌓는 행위였습니다.\n\n핵심 논지는 이 전공을 선택한 신입생의 초심 안에 AI가 범접하지 못하는 인간 고유의 본질이 있다는 것이었습니다. 그러나 사회가 AI를 받아들이는 과정에서 그 본질마저 깨질 수 있음을 깨달았고, 패배를 선언했습니다. 그리고 그 패배를 받아들이는 순간, 역설적으로 인간 고유의 본질이 변칙성이었음을 알게 됐습니다.\n\n발표를 준비하며 스피치 수업을 수강해 전달력을 보완했고, 교수님과 총장님께 직접 찾아가 발표 취지와 내용을 설명드리며 초청을 부탁드렸습니다. 이를 통해 자신의 생각을 타인에게 설득력 있게 전달하려면 지식뿐 아니라 충분한 준비와 소통의 노력이 필요하다는 것을 배웠습니다.",
+    link: "https://youtu.be/8BeW61XIOTk", linkText: "YouTube에서 보기",
+    images: [{video:"8BeW61XIOTk"}]
+  },
   iqvitamin: {
     title: "아이맘 처방 동화 · IQ 비타민",
     period: "2021.09 – 2021.12",
@@ -803,6 +821,7 @@ class Component extends DCLogic {
     vals.openSynapse = () => this.setState({ activeProject: 'synapse' });
     vals.openMedia = () => this.setState({ activeProject: 'media' });
     vals.openIq = () => this.setState({ activeProject: 'iqvitamin' });
+    vals.openCapstone = () => this.setState({ activeProject: 'capstone' });
     Object.keys(PROJECTS).forEach(key => { vals[key + 'Period'] = PROJECTS[key].period; });
     vals.closeProject = () => this.setState({ activeProject: null });
     vals.closeProjectBg = () => this.setState({ activeProject: null });
