@@ -22,6 +22,12 @@
   /* 히어로 목차: 탭바 링크를 JS가 복제해 body에 붙임(support.js 재렌더 영역 밖) */
   .toc { position: fixed; right: clamp(3.5rem, 7vw, 8rem); bottom: 4.5rem; z-index: 100; width: 21rem; box-sizing: border-box; padding: 1.4rem 1.6rem 1rem; display: flex; flex-direction: column; background: rgba(13,12,11,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid #2a2622; border-top: 2px solid var(--point); border-radius: 3px; opacity: calc(1 - var(--hero-out, 0)); transform: translateY(calc(var(--hero-out, 0) * 1.5rem)); pointer-events: none; }
   html[data-hero] .toc, html[data-hero] .scroll-cue { pointer-events: auto; }
+  /* 다 나타난 순간 한 번 튕김 — 스크롤 연동 transform과 겹치지 않게 개별 translate 속성으로 */
+  .tabbar.bounce { animation: bar-bounce 0.55s cubic-bezier(0.3, 0, 0.3, 1); }
+  .toc.bounce { animation: toc-bounce 0.6s cubic-bezier(0.3, 0, 0.3, 1); }
+  @keyframes bar-bounce { 0% { translate: 0 0; } 35% { translate: 0 7px; } 65% { translate: 0 -2px; } 100% { translate: 0 0; } }
+  @keyframes toc-bounce { 0% { translate: 0 0; } 30% { translate: 0 -12px; } 55% { translate: 0 0; } 75% { translate: 0 -4px; } 100% { translate: 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .tabbar.bounce, .toc.bounce { animation: none; } }
   .scroll-cue { position: absolute; left: 50%; bottom: 1.75rem; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; transform: translate(-50%, calc(var(--hero-out, 0) * 1rem)); opacity: calc(1 - var(--hero-out, 0)); pointer-events: none; color: #c9c2b4; }
   .scroll-cue span { font-size: 13px; font-weight: 500; letter-spacing: 0.32em; margin-right: -0.32em; transition: color 0.2s ease; }
   .scroll-cue i { position: relative; width: 2px; height: 72px; background: #5b564c; overflow: hidden; }
@@ -834,7 +840,11 @@ class Component extends DCLogic {
 <script>
 /* 탭바 현재 섹션 표시 — 섹션은 support.js가 나중에 그려서 매번 id로 다시 찾음 */
 (function () {
-  var ticking = false;
+  var ticking = false, barShown = false, tocShown = false;
+  function bounce(el) {
+    el.classList.remove('bounce'); void el.offsetWidth; el.classList.add('bounce');
+    el.addEventListener('animationend', function () { el.classList.remove('bounce'); }, { once: true });
+  }
   function update() {
     ticking = false;
     var bar = document.querySelector('.tabbar'); if (!bar) return;
@@ -846,6 +856,12 @@ class Component extends DCLogic {
     root.style.setProperty('--bar-in', barIn.toFixed(3));
     root.toggleAttribute('data-hero', tocOut < 1);
     root.toggleAttribute('data-bar', barIn > 0);
+    // 완전히 나타난 순간에만 한 번 튕김(사라질 때는 없음)
+    if (barIn === 1 && !barShown) bounce(bar);
+    barShown = barIn === 1;
+    var tocEl = document.querySelector('.toc');
+    if (tocOut === 0 && !tocShown && tocEl) bounce(tocEl);
+    tocShown = tocOut === 0 && !!tocEl;
     if (!document.querySelector('.toc')) {
       var toc = document.createElement('nav'); toc.className = 'toc';
       toc.innerHTML = '<p>INDEX</p>';
