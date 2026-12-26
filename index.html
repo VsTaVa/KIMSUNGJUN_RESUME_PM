@@ -115,7 +115,7 @@
   @keyframes cta-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
   @media (prefers-reduced-motion: reduce) { .card-more, .card-cta { transition: none; } #work figure .card-cta b { animation: none !important; } }
   .zoom { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(6,5,5,0.94); cursor: zoom-out; }
-  .zoom img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .zoom img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: 0 0; transition: transform 0.08s ease-out; cursor: default; }
   .zoom button { position: absolute; top: 1.25rem; right: 1.25rem; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: #e8e3da; background: #1f1c19; border: 1px solid #2a2622; border-radius: 50%; cursor: pointer; }
   .zoom button svg { width: 16px; height: 16px; }
   .fab { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 150; display: flex; flex-direction: column; gap: 0.6rem; opacity: var(--bar-in, 0); pointer-events: none; transition: opacity 0.2s ease; }
@@ -203,7 +203,7 @@
       <article id="project-modal" tabindex="-1" onclick="{{ stopClick }}" style="outline:none;position:relative;display:flex;flex-direction:column;width:100%;max-width:900px;max-height:92vh;overflow-y:auto;background:#161412;border:1px solid #2a2622;border-top:3px solid var(--point);border-radius:3px;padding:2.75rem 2.5rem 3rem;box-shadow:0 30px 80px rgba(0,0,0,0.6);box-sizing:border-box;">
         <button onclick="{{ closeProject }}" aria-label="닫기" style="position:absolute;top:1rem;right:1rem;width:34px;height:34px;border:1px solid #2a2622;background:#1f1c19;border-radius:50%;cursor:pointer;font-size:13px;color:#c9c2b4;">✕</button>
         <p style="order:-2;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--point);margin:0 0 0.5rem;">{{ modalMeta }}</p>
-        <div style="order:-2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem 1.5rem;margin:0 0 1.25rem;">
+        <div style="order:-2;display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem 1.5rem;margin:0 0 1.25rem;">
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:#f5f1e8;margin:0;letter-spacing:0.01em;">{{ modalTitle }}</h3>
           <div style="flex:none;">
             <a href="{{ modalLink }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--point);border-bottom:1px solid #4a3d20;padding-bottom:1px;">{{ modalLinkText }} ↗</a>
@@ -240,7 +240,7 @@
   </sc-if>
   <sc-if value="{{ zoomOpen }}" hint-placeholder-val="{{ false }}">
     <div class="zoom" onclick="{{ closeZoom }}">
-      <img src="{{ zoomSrc }}" alt="{{ modalTitle }}">
+      <img src="{{ zoomSrc }}" alt="{{ modalTitle }}" onclick="{{ stopClick }}">
       <button type="button" aria-label="닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
     </div>
   </sc-if>
@@ -853,8 +853,20 @@ class Component extends DCLogic {
     if (this.state.zoomSrc) this.setState({ zoomSrc: null });
     else if (this.state.activeProject) this.setState({ activeProject: null });
   };
-  componentDidMount() { document.addEventListener('keydown', this.onEsc); }
-  componentWillUnmount() { document.removeEventListener('keydown', this.onEsc); }
+  // 휠로 커서 위치 기준 확대(1~6배). React 휠 이벤트는 passive라 페이지 스크롤을 막을 수 없어 직접 등록
+  onZoomWheel = (e) => {
+    const img = e.target.closest && e.target.closest('.zoom') && document.querySelector('.zoom img');
+    if (!img) return;
+    e.preventDefault();
+    const d = img.dataset, sc = +d.s || 1, x = +d.x || 0, y = +d.y || 0;
+    const n = Math.min(6, Math.max(1, sc * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+    const ux = (e.clientX - img.offsetLeft - x) / sc, uy = (e.clientY - img.offsetTop - y) / sc;
+    const nx = n === 1 ? 0 : e.clientX - img.offsetLeft - n * ux, ny = n === 1 ? 0 : e.clientY - img.offsetTop - n * uy;
+    d.s = n; d.x = nx; d.y = ny;
+    img.style.transform = 'translate(' + nx + 'px, ' + ny + 'px) scale(' + n + ')';
+  };
+  componentDidMount() { document.addEventListener('keydown', this.onEsc); document.addEventListener('wheel', this.onZoomWheel, { passive: false }); }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onEsc); document.removeEventListener('wheel', this.onZoomWheel); }
   componentDidUpdate() {
     const open = !!this.state.activeProject;
     if (open === !!this.wasOpen) return;
