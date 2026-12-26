@@ -915,6 +915,12 @@ class Component extends DCLogic {
   function playHero() {
     document.querySelectorAll('video').forEach(function (v) {
       v.muted = true; v.setAttribute('muted', '');
+      // support.js 렌더 과정에서 loop 속성이 빠질 수 있어 직접 켜고, 끝나면 처음부터 다시 재생
+      v.loop = true;
+      if (!v.__loopFix) {
+        v.__loopFix = true;
+        v.addEventListener('ended', function () { v.currentTime = 0; var q = v.play(); if (q && q.catch) q.catch(function () {}); });
+      }
       var p = v.play(); if (p && p.catch) p.catch(function () {});
     });
   }
