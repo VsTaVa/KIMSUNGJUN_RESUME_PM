@@ -43,7 +43,7 @@ main → (영상) → 00 → 렌더 오름차순 → ortho/before → wire → p
 
 | 작품 | 장수 | 파일 |
 |---|---|---|
-| Sagrada Familia | 16 | `sagrada-main`, `sagrada-00`~`10`, `sagrada-ortho-before`, `sagrada-ortho`, `sagrada-wire`, `sagrada-prop` |
+| Sagrada Familia | 16 | `sagrada-key`, `sagrada-00`~`10`, `sagrada-ortho-before`, `sagrada-ortho`, `sagrada-wire`, `sagrada-prop` |
 | Iron Maiden | 15 | `iron-main`, `iron-00`~`08`, `iron-before-01`~`03`, `iron-wire`, `iron-prop` |
 | M.O.L. | 13 | `mol-blue-key`, `mol-blue-00`~`04`, `mol-blue-wire`, `mol-blue-prop`, `mol-orange-01`~`03`, `mol-orange-wire`, `mol-orange-prop` |
 
