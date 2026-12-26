@@ -29,7 +29,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d); --hover: light-dark(#f0e6d4, #2a251d);
     --point-line: light-dark(#e7c79a, #4a3d20); --track: light-dark(#cfc6b6, #5b564c); --glass: light-dark(rgba(247,244,238,0.94), rgba(22,20,18,0.94));
     --text-4: light-dark(#857d70, #8a8377); --text-3: light-dark(#6e675b, #a39b8e); --text-2: light-dark(#4d473e, #c9c2b4); --text: light-dark(#2a2620, #e8e3da); --text-strong: light-dark(#15130f, #f5f1e8);
-    --head-gap: 1.25rem; --profile-w: 280px; --section-y: 3.5rem; --tabbar-h: 3.5rem; }
+    --head-gap: 1.25rem; --profile-w: 280px; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; }
   html { scroll-behavior: smooth; }
   section, footer { scroll-margin-top: var(--tabbar-h); }
   .tabbar { position: fixed; top: 0; left: 0; right: 0; z-index: 150; opacity: var(--bar-in, 0); transform: translateY(calc((var(--bar-in, 0) - 1) * 100%)); pointer-events: none; height: var(--tabbar-h); display: flex; justify-content: center; gap: 0.25rem; padding: 0 1rem; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
@@ -147,6 +147,9 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .fab-pdf span { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; }
   .card-tag, .card-period, .card-more p { text-shadow: 0 1px 2px var(--bg), 0 0 10px var(--bg); }
   .card-tag { display: block; margin-bottom: 0.5rem; line-height: 1.3; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--point); }
+  .card-title { margin: 0; font-family: 'Bebas Neue', sans-serif; font-size: var(--card-title); line-height: 1.05; letter-spacing: 0.01em; color: var(--text-strong); }
+  /* 한글은 대체 글꼴이라 글자 높이가 Bebas 대문자(0.71em)보다 큰 0.91em — 비율로 눈높이 맞춤 */
+  .card-title.ko { font-size: calc(var(--card-title) * 0.78); }
   .card-period { font-size: 12.5px; font-weight: 500; color: var(--text); letter-spacing: 0.06em; margin: 0.35rem 0 0; }
   .row-date { font-size: 12px; font-weight: 500; color: var(--text-3); }
   /* 세로 화면(모바일) — 인라인 스타일을 덮어야 해서 !important */
@@ -223,7 +226,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     #work figure { aspect-ratio: 2 / 1 !important; }
     #work > div:last-child figure { aspect-ratio: 3 / 2 !important; }
     #work .card-body { padding: 0.9rem 1rem !important; }
-    #work h3 { font-size: 24px !important; }
+    #work { --card-title: 24px; }
     .card-tag { font-size: 10px; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
     .card-period { font-size: 11px; margin-top: 0.2rem; }
   }
@@ -426,7 +429,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
         <div class="card-body" style="padding:1.5rem 1.75rem;">
           <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
           <span class="card-tag">#대학언론 #영상 기획 #편집</span>
-          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--text-strong);margin:0;line-height:1.05;letter-spacing:0.01em;">미디어센터</h3>
+          <h3 class="card-title ko">미디어센터</h3>
           <p class="card-period">{{ mediaPeriod }}</p>
           <div class="card-more"><div><p>{{ mediaSummary }}</p></div></div>
         </div>
@@ -438,7 +441,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
         <div class="card-body" style="padding:1.5rem 1.75rem;">
           <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
           <span class="card-tag">#발표 #졸업 프로젝트</span>
-          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--text-strong);margin:0;line-height:1.05;letter-spacing:0.01em;">캡스톤 발표회</h3>
+          <h3 class="card-title ko">캡스톤 발표회</h3>
           <p class="card-period">{{ capstonePeriod }}</p>
           <div class="card-more"><div><p>{{ capstoneSummary }}</p></div></div>
         </div>
@@ -452,7 +455,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
         <div class="card-body" style="padding:1.5rem 1.75rem;">
           <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
           <span class="card-tag">#Web #서비스 기획 #Vibe Coding</span>
-          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--text-strong);margin:0;line-height:1.05;letter-spacing:0.01em;">SYNAPSELOG</h3>
+          <h3 class="card-title">SYNAPSELOG</h3>
           <p class="card-period">{{ synapsePeriod }}</p>
           <div class="card-more"><div><p>{{ synapseSummary }}</p></div></div>
         </div>
@@ -464,7 +467,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
         <div class="card-body" style="padding:1.5rem 1.75rem;">
           <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
           <span class="card-tag">#인턴 #출판 콘텐츠 디자인</span>
-          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--text-strong);margin:0;line-height:1.05;letter-spacing:0.01em;">(주)아이큐비타민</h3>
+          <h3 class="card-title ko">(주)아이큐비타민</h3>
           <p class="card-period">{{ iqvitaminPeriod }}</p>
           <div class="card-more"><div><p>{{ iqvitaminSummary }}</p></div></div>
         </div>
@@ -478,7 +481,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
         <div class="card-body" style="padding:1.25rem 1.5rem;">
           <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
           <span class="card-tag">#UNREAL 5 #Graduation Work</span>
-          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text-strong);margin:0;line-height:1.05;letter-spacing:0.01em;">SAGRADA FAMILIA</h3>
+          <h3 class="card-title">SAGRADA FAMILIA</h3>
           <p class="card-period">{{ sagradaPeriod }}</p>
           <div class="card-more"><div><p>{{ sagradaSummary }}</p></div></div>
         </div>
@@ -490,7 +493,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
         <div class="card-body" style="padding:1.25rem 1.5rem;">
           <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
           <span class="card-tag">#UNREAL 5 #3D Environment</span>
-          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text-strong);margin:0;line-height:1.05;letter-spacing:0.01em;">IRON MAIDEN</h3>
+          <h3 class="card-title">IRON MAIDEN</h3>
           <p class="card-period">{{ ironPeriod }}</p>
           <div class="card-more"><div><p>{{ ironSummary }}</p></div></div>
         </div>
@@ -502,7 +505,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
         <div class="card-body" style="padding:1.25rem 1.5rem;">
           <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
           <span class="card-tag">#Team Project #Unity</span>
-          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text-strong);margin:0;line-height:1.05;letter-spacing:0.01em;">M.O.L.</h3>
+          <h3 class="card-title">M.O.L.</h3>
           <p class="card-period">{{ molPeriod }}</p>
           <div class="card-more"><div><p>{{ molSummary }}</p></div></div>
         </div>
