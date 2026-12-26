@@ -1,8 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김성준 | 콘텐츠 마케터</title>
+<meta name="description" content="만드는 사람의 기술보다 받는 사람의 입장에서, 닿는 이야기를 기획하는 콘텐츠 마케터 김성준입니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="김성준 | 콘텐츠 마케터">
+<meta property="og:description" content="만드는 사람의 기술보다 받는 사람의 입장에서, 닿는 이야기를 기획하는 콘텐츠 마케터 김성준입니다.">
+<meta property="og:image" content="https://kimsungjunresume-1h0x0a95k-vs-ta-va-s-projects.vercel.app/assets/portfolio/capstone-thumb.jpg">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -158,7 +164,7 @@
   <!-- PROJECT MODAL -->
   <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
     <div onclick="{{ closeProjectBg }}" style="display:flex;position:fixed;inset:0;z-index:200;background:rgba(6,5,5,0.85);backdrop-filter:blur(6px);padding:4vh 4vw;align-items:flex-start;justify-content:center;">
-      <article onclick="{{ stopClick }}" style="position:relative;width:100%;max-width:900px;max-height:92vh;overflow-y:auto;background:#161412;border:1px solid #2a2622;border-top:3px solid var(--point);border-radius:3px;padding:2.75rem 2.5rem 3rem;box-shadow:0 30px 80px rgba(0,0,0,0.6);box-sizing:border-box;">
+      <article id="project-modal" tabindex="-1" onclick="{{ stopClick }}" style="outline:none;position:relative;width:100%;max-width:900px;max-height:92vh;overflow-y:auto;background:#161412;border:1px solid #2a2622;border-top:3px solid var(--point);border-radius:3px;padding:2.75rem 2.5rem 3rem;box-shadow:0 30px 80px rgba(0,0,0,0.6);box-sizing:border-box;">
         <button onclick="{{ closeProject }}" aria-label="닫기" style="position:absolute;top:1rem;right:1rem;width:34px;height:34px;border:1px solid #2a2622;background:#1f1c19;border-radius:50%;cursor:pointer;font-size:13px;color:#c9c2b4;">✕</button>
         <p style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--point);margin:0 0 0.5rem;">{{ modalMeta }}</p>
         <h3 style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:#f5f1e8;margin:0 0 1rem;letter-spacing:0.01em;">{{ modalTitle }}</h3>
@@ -296,7 +302,7 @@
       <span style="font-size:12px;color:#8a8377;letter-spacing:0.08em;text-transform:uppercase;">클릭하면 상세 갤러리가 열립니다</span>
     </div>
 
-    <figure onclick="{{ openMedia }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:21/8;overflow:hidden;border-radius:2px;">
+    <figure onclick="{{ openMedia }}" onkeydown="{{ openByKey }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:21/8;overflow:hidden;border-radius:2px;">
       <img src="assets/portfolio/media-thumb.jpg" alt="미디어센터" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
       <div class="card-shade"></div>
       <div style="position:absolute;left:1.75rem;bottom:1.5rem;right:1.75rem;">
@@ -307,7 +313,7 @@
     </figure>
 
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem;">
-      <figure onclick="{{ openCapstone }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
+      <figure onclick="{{ openCapstone }}" onkeydown="{{ openByKey }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/capstone-thumb.jpg" alt="캡스톤 발표회" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div style="position:absolute;left:1.75rem;bottom:1.5rem;right:1.75rem;">
@@ -317,7 +323,7 @@
         </div>
       </figure>
 
-      <figure onclick="{{ openIq }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
+      <figure onclick="{{ openIq }}" onkeydown="{{ openByKey }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/iq-thumb.webp" alt="아이맘 처방 동화" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div style="position:absolute;left:1.75rem;bottom:1.5rem;right:1.75rem;">
@@ -327,7 +333,7 @@
         </div>
       </figure>
 
-      <figure onclick="{{ openSynapse }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
+      <figure onclick="{{ openSynapse }}" onkeydown="{{ openByKey }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/synapse-thumb.jpg" alt="SynapseLog" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div style="position:absolute;left:1.75rem;bottom:1.5rem;right:1.75rem;">
@@ -339,7 +345,7 @@
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem;">
-      <figure onclick="{{ openSagrada }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px;">
+      <figure onclick="{{ openSagrada }}" onkeydown="{{ openByKey }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/sagrada-main.jpg" alt="Sagrada Familia" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div style="position:absolute;left:1.5rem;bottom:1.25rem;right:1.5rem;">
@@ -349,7 +355,7 @@
         </div>
       </figure>
 
-      <figure onclick="{{ openIron }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px;">
+      <figure onclick="{{ openIron }}" onkeydown="{{ openByKey }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/iron-main.jpg" alt="Iron Maiden" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div style="position:absolute;left:1.5rem;bottom:1.25rem;right:1.5rem;">
@@ -359,7 +365,7 @@
         </div>
       </figure>
 
-      <figure onclick="{{ openMol }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px;">
+      <figure onclick="{{ openMol }}" onkeydown="{{ openByKey }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/mol-blue-key.jpg" alt="M.O.L." loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div style="position:absolute;left:1.5rem;bottom:1.25rem;right:1.5rem;">
@@ -513,7 +519,7 @@
         <sc-if value="{{ crsNewsOpen }}" hint-placeholder-val="{{ false }}">
           <div style="max-width:760px;">
             <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
-            <p style="font-size:13px;color:#e8e3da;line-height:1.85;margin:0 0 1.25rem;">'2022 겨울 대학언론강좌'에 참여하여, 미디어와 사회 이슈를 바라보는 다양한 관점과 커뮤니케이션 방식에 대해 학습했습니다.</p>
+            <p style="font-size:13px;color:#e8e3da;line-height:1.85;margin:0 0 1.25rem;">'2022 겨울 대학언론강화'에 참여하여, 미디어와 사회 이슈를 바라보는 다양한 관점과 커뮤니케이션 방식에 대해 학습했습니다.</p>
             <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 내용들</p>
             <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:0 0 1.25rem;">
               <li style="font-size:13px;color:#e8e3da;padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>민주언론시민연합에서 진행하는 2022 겨울 대학언론강화 과정을 수료했습니다.</li>
@@ -686,9 +692,9 @@ const PROJECTS = {
   },
   mol: {
     title: "M.O.L. (My Observation Log)",
-    period: "2025.03.14 – 2025.06.04",
+    period: "2025.03.14 – 2025.06.04 (이후 약 1년 연장)",
     meta: "Team Project · Unity",
-    desc: "4인 팀이 Unity로 제작한 게임 프로젝트입니다. 3개월 계획으로 시작했지만 가능성을 발견하고, 출시를 목표로 약 1년간 이어 갔습니다. 저는 배경 모델링, 라이팅, 머티리얼을 중심으로 이펙트와 UI, 영상까지 맡았습니다.\n\n제작에 앞서 아트의 방향을 기획했습니다. 기획자의 초기 스케치를 바탕으로 게임의 전반적인 분위기와 스타일, 2D와 3D를 조화시키는 방식, 게임 속 가스의 작동 원리를 구체화하고 결정했습니다. 스케치에 담긴 의도를 플레이어가 화면에서 느낄 수 있도록 살을 붙이는 과정이었습니다.\n\n협업은 실무에 가까운 방식으로 진행했습니다. VisualSVN으로 파일 버전을, Notion으로 자료와 진행 상황을 관리하고 주기적으로 회의했습니다. 강점과 스타일이 달라 의견이 부딪히기도 했지만, 하나의 소재를 기준으로 조율하며 조화로운 결과물을 만들었습니다.\n\n팀원들의 일정이 달라지며 출시까지 이어지지는 못했지만, 혼자 작업할 때와는 다른 책임의 무게를 느꼈습니다. 좋은 결과물은 한 사람의 아이디어에 여러 사람의 해석이 더해지고, 그것을 하나의 방향으로 모을 때 완성된다는 것을 배웠습니다.",
+    desc: "4인 팀이 Unity로 제작한 게임 프로젝트입니다. 3개월 계획으로 시작했지만 가능성을 발견하고, 출시를 목표로 기간을 약 1년 연장해 이어 갔습니다. 저는 배경 모델링, 라이팅, 머티리얼을 중심으로 이펙트와 UI, 영상까지 맡았습니다.\n\n제작에 앞서 아트의 방향을 기획했습니다. 기획자의 초기 스케치를 바탕으로 게임의 전반적인 분위기와 스타일, 2D와 3D를 조화시키는 방식, 게임 속 가스의 작동 원리를 구체화하고 결정했습니다. 스케치에 담긴 의도를 플레이어가 화면에서 느낄 수 있도록 살을 붙이는 과정이었습니다.\n\n협업은 실무에 가까운 방식으로 진행했습니다. VisualSVN으로 파일 버전을, Notion으로 자료와 진행 상황을 관리하고 주기적으로 회의했습니다. 강점과 스타일이 달라 의견이 부딪히기도 했지만, 하나의 소재를 기준으로 조율하며 조화로운 결과물을 만들었습니다.\n\n팀원들의 일정이 달라지며 출시까지 이어지지는 못했지만, 혼자 작업할 때와는 다른 책임의 무게를 느꼈습니다. 좋은 결과물은 한 사람의 아이디어에 여러 사람의 해석이 더해지고, 그것을 하나의 방향으로 모을 때 완성된다는 것을 배웠습니다.",
     link: "https://www.artstation.com/artwork/K355DX", linkText: "ArtStation에서 보기",
     images: ["mol-blue-key","mol-blue-00","mol-blue-01","mol-blue-02","mol-blue-03","mol-blue-04","mol-blue-wire","mol-blue-prop","mol-orange-01","mol-orange-02","mol-orange-03","mol-orange-wire","mol-orange-prop"]
   },
@@ -768,6 +774,26 @@ function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 class Component extends DCLogic {
   state = { activeProject: null };
 
+  // 키보드 접근: ESC로 모달 닫기, 열면 모달로 포커스 이동, 닫으면 원래 카드로 복귀
+  onEsc = (e) => {
+    if (e.key === 'Escape' && this.state.activeProject) this.setState({ activeProject: null });
+  };
+  componentDidMount() { document.addEventListener('keydown', this.onEsc); }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onEsc); }
+  componentDidUpdate() {
+    const open = !!this.state.activeProject;
+    if (open === !!this.wasOpen) return;
+    this.wasOpen = open;
+    if (open) {
+      this.opener = document.activeElement;
+      const modal = document.getElementById('project-modal');
+      if (modal) modal.focus({ preventScroll: true });
+    } else if (this.opener) {
+      this.opener.focus({ preventScroll: true });
+      this.opener = null;
+    }
+  }
+
   renderVals() {
     const vals = {};
     EXP_KEYS.forEach(key => {
@@ -795,6 +821,11 @@ class Component extends DCLogic {
     vals.openIq = () => this.setState({ activeProject: 'iqvitamin' });
     vals.openCapstone = () => this.setState({ activeProject: 'capstone' });
     Object.keys(PROJECTS).forEach(key => { vals[key + 'Period'] = PROJECTS[key].period; });
+    vals.openByKey = (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault(); // Space 스크롤 방지
+      if (!e.repeat) e.currentTarget.click();
+    };
     vals.closeProject = () => this.setState({ activeProject: null });
     vals.closeProjectBg = () => this.setState({ activeProject: null });
     vals.stopClick = (e) => e.stopPropagation();
