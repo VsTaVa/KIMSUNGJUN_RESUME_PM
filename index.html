@@ -101,6 +101,17 @@
   /* 작은 보조 텍스트: 400 굵기는 어두운 배경에서 획이 흐려져 500으로 */
   /* 이름표가 놓이는 하단 40%는 이미지가 비치지 않게 충분히 어둡게 */
   .card-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 25%, rgba(13,12,11,0.25) 50%, rgba(13,12,11,0.6) 75%, rgba(13,12,11,0.82) 100%); }
+  .card-shade::after { content: ''; position: absolute; inset: 0; background: rgba(13,12,11,0.6); opacity: 0; transition: opacity 0.35s ease; }
+  .card-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.35s ease, opacity 0.3s ease; }
+  .card-more > div { overflow: hidden; }
+  .card-more p { margin: 0.7rem 0 0; max-width: 34rem; font-size: 13.5px; line-height: 1.6; color: #e8e3da; }
+  .card-cta { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--point); }
+  .card-cta svg { width: 14px; height: 14px; }
+  #work figure:is(:hover, :focus-visible) .card-shade::after { opacity: 1; }
+  #work figure:is(:hover, :focus-visible) .card-more { grid-template-rows: 1fr; opacity: 1; }
+  #work figure:is(:hover, :focus-visible) .card-cta svg { animation: more-nudge 1.1s ease-in-out infinite; }
+  @keyframes more-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { .card-more, .card-shade::after { transition: none; } #work figure .card-cta svg { animation: none !important; } }
   .card-tag, .card-period { text-shadow: 0 1px 2px #0d0c0b, 0 0 10px #0d0c0b; }
   .card-tag { display: block; margin-bottom: 0.5rem; line-height: 1.3; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--point); }
   .card-period { font-size: 12.5px; font-weight: 500; color: #d8d1c4; letter-spacing: 0.06em; margin: 0.35rem 0 0; }
@@ -208,7 +219,7 @@
   </sc-if>
 
   <!-- ABOUT -->
-  <section id="about" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;border-top:1px solid #221f1c;">
+  <section id="about" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
     <div class="about-intro">
       <img src="assets/profile.jpg" alt="김성준">
       <div class="about-box">
@@ -225,7 +236,7 @@
   </section>
 
   <!-- PROFILE -->
-  <section id="profile" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;border-top:1px solid #221f1c;">
+  <section id="profile" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
     <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">PROFILE</h2>
     <div class="about-cards">
       <div class="about-card">
@@ -259,7 +270,7 @@
   </section>
 
   <!-- SKILLS -->
-  <section id="skills" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;border-top:1px solid #221f1c;">
+  <section id="skills" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
     <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">SKILLS</h2>
     <div class="skills">
       <div class="skill-row">
@@ -302,7 +313,7 @@
   </section>
 
   <!-- WORK / PORTFOLIO -->
-  <section id="work" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;border-top:1px solid #221f1c;">
+  <section id="work" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
     <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--head-gap);flex-wrap:wrap;gap:1rem;">
       <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 46px; letter-spacing: 0.02em; margin: 0; color: var(--point)">SELECTED WORK</h2>
       <span style="font-size:12px;color:#8a8377;letter-spacing:0.08em;text-transform:uppercase;">클릭하면 상세 갤러리가 열립니다</span>
@@ -315,6 +326,7 @@
         <span class="card-tag">#대학언론 #영상 기획 #편집</span>
         <h3 style="font-family:'Bebas Neue',sans-serif;font-size:40px;color:#f5f1e8;margin:0;line-height:1.05;letter-spacing:0.01em;">미디어센터</h3>
         <p class="card-period">{{ mediaPeriod }}</p>
+        <div class="card-more"><div><p>{{ mediaSummary }}</p><span class="card-cta">자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></div>
       </div>
     </figure>
 
@@ -326,6 +338,7 @@
           <span class="card-tag">#발표 #졸업 프로젝트</span>
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#f5f1e8;margin:0;line-height:1.05;letter-spacing:0.01em;">캡스톤 발표회</h3>
           <p class="card-period">{{ capstonePeriod }}</p>
+          <div class="card-more"><div><p>{{ capstoneSummary }}</p><span class="card-cta">자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></div>
         </div>
       </figure>
 
@@ -336,6 +349,7 @@
           <span class="card-tag">#인턴 #출판 콘텐츠 디자인</span>
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#f5f1e8;margin:0;line-height:1.05;letter-spacing:0.01em;">(주)아이큐비타민</h3>
           <p class="card-period">{{ iqvitaminPeriod }}</p>
+          <div class="card-more"><div><p>{{ iqvitaminSummary }}</p><span class="card-cta">자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></div>
         </div>
       </figure>
 
@@ -346,6 +360,7 @@
           <span class="card-tag">#Web #서비스 기획 #Vibe Coding</span>
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#f5f1e8;margin:0;line-height:1.05;letter-spacing:0.01em;">SYNAPSELOG</h3>
           <p class="card-period">{{ synapsePeriod }}</p>
+          <div class="card-more"><div><p>{{ synapseSummary }}</p><span class="card-cta">자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></div>
         </div>
       </figure>
     </div>
@@ -358,6 +373,7 @@
           <span class="card-tag">#UNREAL 5 #Graduation Work</span>
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#f5f1e8;margin:0;line-height:1.05;letter-spacing:0.01em;">SAGRADA FAMILIA</h3>
           <p class="card-period">{{ sagradaPeriod }}</p>
+          <div class="card-more"><div><p>{{ sagradaSummary }}</p><span class="card-cta">자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></div>
         </div>
       </figure>
 
@@ -368,6 +384,7 @@
           <span class="card-tag">#UNREAL 5 #3D Environment</span>
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#f5f1e8;margin:0;line-height:1.05;letter-spacing:0.01em;">IRON MAIDEN</h3>
           <p class="card-period">{{ ironPeriod }}</p>
+          <div class="card-more"><div><p>{{ ironSummary }}</p><span class="card-cta">자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></div>
         </div>
       </figure>
 
@@ -378,13 +395,14 @@
           <span class="card-tag">#Team Project #Unity</span>
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#f5f1e8;margin:0;line-height:1.05;letter-spacing:0.01em;">M.O.L.</h3>
           <p class="card-period">{{ molPeriod }}</p>
+          <div class="card-more"><div><p>{{ molSummary }}</p><span class="card-cta">자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></div>
         </div>
       </figure>
     </div>
   </section>
 
   <!-- EXPERIENCE (condensed accordion) -->
-  <section id="experience" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;border-top:1px solid #221f1c;">
+  <section id="experience" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
     <div class="sec-head">
       <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0; color: var(--point)">EXPERIENCE</h2>
       <button type="button" class="all-toggle {{ expAllCls }}" onclick="{{ toggleExpAll }}" aria-label="{{ expAllLabel }}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="ic-open" d="M4 6l4-4 4 4M4 10l4 4 4-4"/><path class="ic-close" d="M4 2l4 4 4-4M4 14l4-4 4 4"/></svg></button>
@@ -456,7 +474,7 @@
   </section>
 
   <!-- EDUCATION & TRAINING (수업 수료) -->
-  <section id="training" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;border-top:1px solid #221f1c;">
+  <section id="training" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
     <div class="sec-head">
       <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0; color: var(--point)">EDUCATION &amp; TRAINING</h2>
       <button type="button" class="all-toggle {{ crsAllCls }}" onclick="{{ toggleCrsAll }}" aria-label="{{ crsAllLabel }}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="ic-open" d="M4 6l4-4 4 4M4 10l4 4 4-4"/><path class="ic-close" d="M4 2l4 4 4-4M4 14l4-4 4 4"/></svg></button>
@@ -587,7 +605,7 @@
   </section>
 
   <!-- SELF INTRO (full) -->
-  <section id="statement" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;border-top:1px solid #221f1c;">
+  <section id="statement" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
     <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">STATEMENT</h2>
     <div style="display:flex;flex-direction:column;">
 
@@ -664,7 +682,7 @@
   </section>
 
   <!-- CONTACT / FOOTER -->
-  <footer id="contact" style="padding:var(--section-y) 3.5rem 3rem;border-top:1px solid #221f1c;text-align:center;">
+  <footer id="contact" style="padding:var(--section-y) 3.5rem 3rem;text-align:center;">
     <img src="uploads/logo.png" alt="Kim Sung Jun logo" style="display:block;width:132px;height:auto;margin:0 auto 1.5rem;">
     <h2 style="font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:0.02em;margin:0 0 1.5rem;color:#f5f1e8;">LET'S WORK TOGETHER</h2>
     <p style="font-size:13px;color:#8a8377;margin:0 0 2rem;">김성준 · ksb3804k@naver.com · 010-2120-8304 · 경기도 화성시</p>
@@ -686,6 +704,7 @@ const INTRO_KEYS = ['intro1','intro2','intro3','intro4'];
 
 const PROJECTS = {
   sagrada: {
+    summary: "'인간의 강점은 변칙성'이라는 메시지를 AI 없이 재현한 건축물로 전달한 졸업작품",
     title: "Sagrada Familia",
     period: "2024.08.26 – 2024.11.26",
     meta: "Unreal Engine 5 · 3D Environment",
@@ -695,6 +714,7 @@ const PROJECTS = {
     images: [{video:"jFLk0PH9vyE"},"sagrada-00","sagrada-01","sagrada-02","sagrada-03","sagrada-04","sagrada-05","sagrada-06","sagrada-07","sagrada-08","sagrada-09","sagrada-10","sagrada-ortho-before","sagrada-ortho","sagrada-wire","sagrada-prop"]
   },
   iron: {
+    summary: "게임 회사가 원하는 역량(ZBrush·최적화·AI 활용)에서 출발해 설계한 중세 감옥 배경",
     title: "Iron Maiden",
     period: "2024.12.25 – 2025.03.14",
     meta: "Unreal Engine 5 · Middle Age Prison Concept",
@@ -704,14 +724,16 @@ const PROJECTS = {
     images: [{video:"DOoW01ySqxw"},"iron-00","iron-01","iron-02","iron-03","iron-04","iron-05","iron-06","iron-07","iron-08","iron-before-01","iron-before-02","iron-before-03","iron-wire","iron-prop"]
   },
   mol: {
+    summary: "4인 팀 게임의 아트 방향 기획과 배경·라이팅·이펙트·UI·영상 담당",
     title: "M.O.L. (My Observation Log)",
-    period: "2025.03.14 – 2025.06.04 (이후 약 1년 연장)",
+    period: "2025.03.14 – 2025.06.04",
     meta: "Team Project · Unity",
     desc: "4인 팀이 Unity로 제작한 게임 프로젝트입니다. 3개월 계획으로 시작했지만 가능성을 발견하고, 출시를 목표로 기간을 약 1년 연장해 이어 갔습니다. 저는 배경 모델링, 라이팅, 머티리얼을 중심으로 이펙트와 UI, 영상까지 맡았습니다.\n\n제작에 앞서 아트의 방향을 기획했습니다. 기획자의 초기 스케치를 바탕으로 게임의 전반적인 분위기와 스타일, 2D와 3D를 조화시키는 방식, 게임 속 가스의 작동 원리를 구체화하고 결정했습니다. 스케치에 담긴 의도를 플레이어가 화면에서 느낄 수 있도록 살을 붙이는 과정이었습니다.\n\n협업은 실무에 가까운 방식으로 진행했습니다. VisualSVN으로 파일 버전을, Notion으로 자료와 진행 상황을 관리하고 주기적으로 회의했습니다. 강점과 스타일이 달라 의견이 부딪히기도 했지만, 하나의 소재를 기준으로 조율하며 조화로운 결과물을 만들었습니다.\n\n팀원들의 일정이 달라지며 출시까지 이어지지는 못했지만, 혼자 작업할 때와는 다른 책임의 무게를 느꼈습니다. 좋은 결과물은 한 사람의 아이디어에 여러 사람의 해석이 더해지고, 그것을 하나의 방향으로 모을 때 완성된다는 것을 배웠습니다.",
     link: "https://www.artstation.com/artwork/K355DX", linkText: "ArtStation에서 보기",
     images: ["mol-blue-key","mol-blue-00","mol-blue-01","mol-blue-02","mol-blue-03","mol-blue-04","mol-blue-wire","mol-blue-prop","mol-orange-01","mol-orange-02","mol-orange-03","mol-orange-wire","mol-orange-prop"]
   },
   synapse: {
+    summary: "습관을 바꾸지 않아도 되는 지식 탐색 도구 — 노션 글을 신경망 그래프로 기획·구축",
     title: "SynapseLog",
     period: "2026.06 – 2026.09",
     meta: "Personal Project · Web · Vibe Coding",
@@ -722,6 +744,7 @@ const PROJECTS = {
     images: ["synapse-01","synapse-02","synapse-03","synapse-04"]
   },
   media: {
+    summary: "신입생 눈높이에 맞춘 캐릭터 애니메이션 등, 기획·촬영·편집 전 과정을 맡은 교내 영상 콘텐츠",
     title: "미디어센터 · 영상 편집",
     period: "2019.10 – 2021.02",
     meta: "대학 언론기구 · 영상 편집 기자",
@@ -756,6 +779,7 @@ const PROJECTS = {
     ]
   },
   capstone: {
+    summary: "'AI는 지브리를 대체할 수 없다' — 스토리와 브랜딩의 가치를 총장·교수 앞에서 발표",
     title: "캡스톤 발표회",
     period: "2024.08 – 2024.11",
     meta: "졸업 프로젝트 · 발표",
@@ -764,6 +788,7 @@ const PROJECTS = {
     images: [{video:"8BeW61XIOTk"}]
   },
   iqvitamin: {
+    summary: "아동 도서 5권 디자인·발행, 시리즈 세계관 연결과 텍스트 우선 배치를 제안",
     title: "아이맘 처방 동화 · IQ 비타민",
     period: "2021.09 – 2021.12",
     meta: "인턴 · 출판 콘텐츠 디자인",
@@ -842,7 +867,7 @@ class Component extends DCLogic {
     vals.openMedia = () => this.setState({ activeProject: 'media' });
     vals.openIq = () => this.setState({ activeProject: 'iqvitamin' });
     vals.openCapstone = () => this.setState({ activeProject: 'capstone' });
-    Object.keys(PROJECTS).forEach(key => { vals[key + 'Period'] = PROJECTS[key].period; });
+    Object.keys(PROJECTS).forEach(key => { vals[key + 'Period'] = PROJECTS[key].period; vals[key + 'Summary'] = PROJECTS[key].summary; });
     vals.openByKey = (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault(); // Space 스크롤 방지
