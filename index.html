@@ -173,7 +173,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .logo-mark { display: block; width: 132px; aspect-ratio: 16 / 9; margin: 0 auto 1.5rem; background: var(--text-strong); -webkit-mask: url(uploads/logo.png) center / contain no-repeat; mask: url(uploads/logo.png) center / contain no-repeat; }
   @page { size: A4; margin: 12mm; }
   @media print {
-    html, html[data-theme], header { color-scheme: light; --section-y: 1.25rem; --bg: #fff; --surface: #fff; }
+    :root, :root[data-theme], header { color-scheme: light; --section-y: 1rem; --bg: #fff; --surface: #fff; --profile-w: 170px; --head-gap: 0.75rem; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .logo { filter: invert(1); }
     .hero-fx, .tabbar, .toc, .fab, .scroll-cue, .modal-bg, .zoom, .all-toggle, .acc-ic, header > p { display: none !important; }
@@ -184,6 +184,22 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     #work figure, .about-intro, .about-card, .skill-row, #experience > div > div, #training > div > div { break-inside: avoid; }
     h2, .sec-head, #statement > div > div > div:first-child { break-after: avoid; }
     p, li { orphans: 3; widows: 3; }
+    /* 1쪽에 히어로·어바웃·프로필만 담기 — 스킬부터 2쪽 */
+    #skills { break-before: page; }
+    header nav img { width: 110px !important; height: auto !important; }
+    header > div span { margin-bottom: 0.6rem !important; }
+    header h1 { font-size: 56px !important; margin-bottom: 0.5rem !important; }
+    header > div p { font-size: 13px !important; }
+    .about-box { padding: 1.25rem 1.5rem; }
+    .about-box h2 { font-size: 32px !important; margin-bottom: 0.6rem !important; }
+    .about-box p { font-size: 12.5px !important; line-height: 1.75 !important; margin-bottom: 0.9rem !important; }
+    #profile h2 { font-size: 32px !important; }
+    .about-card { padding: 1rem 1.1rem 0.6rem; }
+    .about-card h4 { margin-bottom: 0.4rem; }
+    .about-card li { padding: 0.25rem 0; font-size: 12px; }
+    /* A4 폭에선 3열이 좁아 긴 항목이 잘림 — 자격증을 오른쪽 2행에 걸침 */
+    .about-cards { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .about-card:nth-child(2) { grid-column: 2; grid-row: span 2; }
   }
 </style>
 </helmet>
