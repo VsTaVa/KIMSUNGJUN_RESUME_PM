@@ -82,6 +82,12 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   #statement > div:has(> div:hover) > div:not(:hover) { opacity: 0.4; }
   /* 푸터 SNS 칩(전체) — 기본은 아웃라인, 호버 시에만 골드 */
   #contact .sns-art { color: var(--text); border: 1px solid var(--line); transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+  /* 아코디언: 0fr↔1fr 전환으로 높이 auto까지 애니메이션, 닫힌 본문은 탭 포커스 제외 */
+  .acc-body { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 0.35s ease, opacity 0.3s ease, visibility 0s 0.35s; }
+  .acc-body > div { overflow: hidden; min-height: 0; }
+  .acc-body.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
+  html.no-anim .acc-body { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .acc-body { transition: none; } }
   .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: var(--head-gap); }
   .all-toggle { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--text); background: none; border: 0; cursor: pointer; transition: color 0.2s ease; }
   .all-toggle svg { width: 18px; height: 18px; }
@@ -414,7 +420,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
       <figure onclick="{{ openMedia }}" onkeydown="{{ openByKey }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
-        <img src="assets/portfolio/media-cover.jpg" alt="미디어센터" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
+        <img src="assets/portfolio/media-card.jpg" alt="미디어센터" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div class="card-body" style="padding:1.5rem 1.75rem;">
           <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
@@ -516,7 +522,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">전시</span><span style="font-size: 15px; color: var(--text)">졸업 작품 전시회 운영</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2024.08 — 2024.12</span><span class="acc-ic" style="color:var(--text-4);">{{ expExhibitIcon }}</span></div>
         </div>
-        <sc-if value="{{ expExhibitOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ expExhibitCls }}"><div>
           <div style="max-width:760px;">
             <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
             <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">졸업 작품 전시를 위한 공간 구성 및 운영을 담당하며, 작품이 효과적으로 전달될 수 있도록 전시 환경을 기획하고 준비했습니다.</p>
@@ -528,7 +534,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
               <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">4.</span>작품을 단순히 배치하는 것을 넘어, 관람자에게 전달되는 경험과 분위기를 함께 고려하며 전시를 구성</li>
             </ul>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
@@ -536,7 +542,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">교내</span><span style="font-size: 15px; color: var(--text)">TA (강의 실습 조교)</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2024.08 — 2024.12</span><span class="acc-ic" style="color:var(--text-4);">{{ expTaIcon }}</span></div>
         </div>
-        <sc-if value="{{ expTaOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ expTaCls }}"><div>
           <div style="max-width:760px;">
             <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
             <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">대학교 시절, 교수님의 조교(TA)로 활동하며, 실습 수업을 지원한 경험이 있습니다.</p>
@@ -546,7 +552,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
               <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>복잡한 기술적 내용을 단순화하여 전달하는 능력, 그리고 상대방의 이해도를 고려한 커뮤니케이션 역량을 기를 수 있었습니다.</li>
             </ul>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
       <div>
@@ -554,7 +560,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">외주</span><span style="font-size: 15px; color: var(--text)">한국디자인진흥원 · OCR 데이터 구축</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2021.09 — 2021.12</span><span class="acc-ic" style="color:var(--text-4);">{{ expCrowdIcon }}</span></div>
         </div>
-        <sc-if value="{{ expCrowdOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ expCrowdCls }}"><div>
           <div style="max-width:760px;">
             <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">프로젝트 간단 설명</p>
             <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:0 0 1.25rem;">
@@ -568,7 +574,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
               <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>반복적인 데이터 가공 과정 속에서 정확성과 일관성의 중요성 경험</li>
             </ul>
           </div>
-        </sc-if>
+        </div></div>
         
       </div>
 
@@ -588,7 +594,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span style="font-size: 15px; color: var(--text)">Claude 101</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2026.05.14</span><span class="acc-ic" style="color:var(--text-4);">{{ crsClaudeIcon }}</span></div>
         </div>
-        <sc-if value="{{ crsClaudeOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ crsClaudeCls }}"><div>
           <div style="max-width:760px;">
             <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
             <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">클로드 기본 개념을 배웠습니다.</p>
@@ -598,7 +604,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
               <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>클로드 코드의 다양한 기능</li>
             </ul>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
@@ -606,7 +612,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">컨퍼런스</span><span style="font-size: 15px; color: var(--text)">C2C 2025: GAME AICON SEOUL</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2025.06.03 — 2025.06.04</span><span class="acc-ic" style="color:var(--text-4);">{{ crsAiconIcon }}</span></div>
         </div>
-        <sc-if value="{{ crsAiconOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ crsAiconCls }}"><div>
           <div style="max-width:760px;">
             <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
             <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">'C2C 2025: GAME AICON SEOUL' 컨퍼런스에 참여하여, AI 기술이 게임 산업과 제작 파이프라인에 미치는 변화와 가능성에 대해 학습했습니다.</p>
@@ -619,7 +625,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
             </ul>
             <a href="https://www.gameaicon.com/" target="_blank" style="font-size:12px;color:var(--point);">행사 페이지 보기 →</a>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
@@ -627,7 +633,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">컨퍼런스</span><span style="font-size: 15px; color: var(--text)">미디어의 미래 컨퍼런스 2023</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2023.08.24 — 2023.08.25</span><span class="acc-ic" style="color:var(--text-4);">{{ crsMedia23Icon }}</span></div>
         </div>
-        <sc-if value="{{ crsMedia23Open }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ crsMedia23Cls }}"><div>
           <div style="max-width:760px;">
             <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
             <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">'2023 미디어의 미래 컨퍼런스'에 참여하여, AI와 디지털 미디어 기술이 창작 환경과 산업 구조에 어떤 변화를 만들어가고 있는지에 대해 학습했습니다.</p>
@@ -640,7 +646,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
             </ul>
             <a href="https://www.mediafuture.kr/event/history/history-2023.html" target="_blank" style="font-size:12px;color:var(--point);">행사 페이지 보기 →</a>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
@@ -648,7 +654,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span style="font-size: 15px; color: var(--text)">2022 겨울 대학언론강화</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2022.01.17 — 2022.01.21</span><span class="acc-ic" style="color:var(--text-4);">{{ crsNewsIcon }}</span></div>
         </div>
-        <sc-if value="{{ crsNewsOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ crsNewsCls }}"><div>
           <div style="max-width:760px;">
             <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
             <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">'2022 겨울 대학언론강화'에 참여하여, 미디어와 사회 이슈를 바라보는 다양한 관점과 커뮤니케이션 방식에 대해 학습했습니다.</p>
@@ -659,7 +665,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
             </ul>
             <a href="https://www.ccdm.or.kr/notice/307618" target="_blank" style="font-size:12px;color:var(--point);">과정 안내 보기 →</a>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
@@ -667,7 +673,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">교육</span><span style="font-size: 15px; color: var(--text)">미디어 관련 IT전문가 양성</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2021.10.01 — 2021.12.22</span><span class="acc-ic" style="color:var(--text-4);">{{ crsItIcon }}</span></div>
         </div>
-        <sc-if value="{{ crsItOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ crsItCls }}"><div>
           <div style="max-width:760px;">
             <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
             <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">구로구청에서 진행한 '미디어 관련 IT전문가 양성 사업' 교육 과정에 참여하여, 모션그래픽 및 영상 편집 기반의 디자인 실무를 학습했습니다.</p>
@@ -680,7 +686,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
             </ul>
             <a href="https://www.guro.go.kr/www/selectBbsNttView.do?bbsNo=662&amp;nttNo=108370&amp;&amp;pageUnit=10&amp;searchCnd=CN&amp;searchKrwd=%EC%B7%A8%EC%97%85&amp;key=1790&amp;pageIndex=17" target="_blank" style="font-size:12px;color:var(--point);">사업 공고 보기 →</a>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
       <div>
@@ -688,7 +694,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span style="font-size: 15px; color: var(--text)">2019 구로구 청년 중소기업 체험</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2019.06.24 — 2019.06.26</span><span class="acc-ic" style="color:var(--text-4);">{{ crsYouthIcon }}</span></div>
         </div>
-        <sc-if value="{{ crsYouthOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ crsYouthCls }}"><div>
           <div style="max-width:760px;">
             <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
             <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">구로구에서 진행한 '청년 중소기업 탐방 체험' 프로그램에 참여하여, 다양한 산업 현장과 기업 문화를 경험하고 취업 및 진로에 대한 시야를 넓힐 수 있었습니다.</p>
@@ -700,7 +706,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
             </ul>
             <a href="https://www.guro.go.kr/bbs/selectBbsNttView.do?bbsNo=662&amp;nttNo=57044&amp;&amp;pageUnit=10&amp;key=3477&amp;pageIndex=618" target="_blank" style="font-size:12px;color:var(--point);">사업 공고 보기 →</a>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
     </div>
@@ -719,13 +725,13 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro1Icon }}</span>
         </div>
-        <sc-if value="{{ intro1Open }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ intro1Cls }}"><div>
           <div style="padding-top:1.25rem;max-width:680px;">
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">저는 배경이 단순한 오브젝트가 아닌 감정과 이야기를 전달하는 매개체라고 생각합니다. 이러한 관점은 대학 시절 언론 기구에서 영상 편집 기자로 활동하며 형성되었습니다. 기획부터 촬영, 편집까지 전 과정에 참여하며, 단순한 정보 전달을 넘어 감정을 전달하는 콘텐츠의 중요성을 깨달았습니다.</p>
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">이후 'IQ 비타민' 인턴으로 아동 심리 기반 도서 삽화를 제작하며 색감과 조형 감각을 익혔고, 이는 3D 배경 제작 시 텍스처 표현에 강점으로 이어졌습니다. 또한 4인 팀 프로젝트 'M.O.L.'에서는 2D 캐릭터와 3D 배경의 조화를 고려한 아트 방향을 조율하며 협업 경험을 쌓았습니다.</p>
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0">이처럼 다양한 경험을 통해 '감정을 전달하는 공간'에 대한 기준을 확립했으며, 이를 바탕으로 사용자에게 몰입감 있는 경험을 제공하는 3D 배경 아티스트로 성장하겠습니다.</p>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);padding:1.1rem 0;">
@@ -736,14 +742,14 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro2Icon }}</span>
         </div>
-        <sc-if value="{{ intro2Open }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ intro2Cls }}"><div>
           <div style="padding-top:1.25rem;max-width:680px;">
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">저의 가장 큰 강점은 기술 구조에 대한 이해력입니다. 저는 새로운 기술을 접할 때 결과물보다 작동 원리를 파악하는 데 집중하며, 이를 통해 문제를 빠르게 분석하고 해결하는 능력을 길러왔습니다.</p>
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">이러한 강점은 팀 프로젝트 'M.O.L.'에서 발휘되었습니다. 2D 캐릭터와 3D 배경이 혼합된 환경에서 머티리얼 파라미터, 텍스처 감도, 라이팅 밸런스를 조정하며 시각적 통일성을 개선했습니다. 또한 협업 과정에서 발생한 그래픽 오류의 원인을 구조적으로 분석해 수정 방향을 제시하며, 안정적인 제작 환경을 만들었습니다.</p>
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">이 과정에서 원활한 협업을 위해 커뮤니케이션 역량도 함께 발전시켰습니다. 언론기구 활동과 인턴, TA 경험을 통해 다양한 직군과의 기준을 조율하고 기술적 내용을 쉽게 전달하는 방법을 익혔으며, 이는 팀 내 의사소통 속도를 높이고 작업 완성도를 향상시키는 데 기여했습니다.</p>
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0">이처럼 기술 이해와 협업 경험을 바탕으로 팀 전체의 효율과 완성도를 높이는 아티스트로 기여하겠습니다.</p>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);padding:1.1rem 0;">
@@ -754,14 +760,14 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro3Icon }}</span>
         </div>
-        <sc-if value="{{ intro3Open }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ intro3Cls }}"><div>
           <div style="padding-top:1.25rem;max-width:680px;">
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">한때, AI는 저에게 위협적인 도구였습니다. 졸업 작품 발표에서 저는 "AI는 그림체를 재현할 수 있지만, 작품에 담긴 제작자의 스토리와 브랜딩은 대체할 수 없다"고 주장했습니다. 그리고 그 스토리는 정해진 답에서 벗어나는 인간의 변칙성에서 나온다며, AI 시대일수록 이 강점에 집중해야 한다고 결론지었습니다.</p>
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">그러나 취업을 준비하며 RAG 기반 AI를 처음 접했고, 제가 알던 AI가 이미 과거의 것이 되어 있었다는 것을 깨달았습니다. 이후 바이브 코딩, API, MCP, 멀티모달 등을 직접 공부하면서, 프롬프트조차 AI가 더 잘 쓰는 경우가 있다는 것도 알게 되었습니다. 그때부터 다양한 AI를 연결해 파이프라인을 만들고, 그 결과에 책임을 지는 것이 인간의 역할이라고 생각했습니다.</p>
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">요즘은 자고 일어나면 AI가 성장해 있다고 느낄 만큼 변화가 빠릅니다. 반면 한번 만들어둔 파이프라인은 손보지 않는 한 그 자리에 머무릅니다. AI의 성능이 상향 평준화되는 시장에서, 기업들은 각자의 AI 전문성을 생존 방향으로 택하고 있습니다. 저도 최근 넓은 정보를 처리하는 AI와 좁고 깊은 정보를 다루는 AI를 한 공간에 연결해 보며, 하나의 AI를 잘 쓰는 것보다 각각의 강점을 알아보고 알맞은 자리에 두는 일이 중요하다는 것을 느꼈습니다.</p>
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0">AI는 정해진 목표에 효율적인 답을 내놓습니다. 그러나 그 목표가 여전히 맞는지 묻고 방향을 바꾸는 것은 인간의 몫입니다. 졸업 작품 발표에서 말한 변칙성이 작품에 이야기를 담는 힘이었다면, 지금 제가 생각하는 변칙성은 스스로 만든 답마저 의심하고 새로운 길을 찾는 힘입니다. AI는 계속 달라지겠지만, 인간의 강점이 변칙성에 있다는 제 생각은 더 분명해졌습니다.</p>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
       <div style="padding:1.1rem 0;">
@@ -772,12 +778,12 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro4Icon }}</span>
         </div>
-        <sc-if value="{{ intro4Open }}" hint-placeholder-val="{{ false }}">
+        <div class="acc-body {{ intro4Cls }}"><div>
           <div style="padding-top:1.25rem;max-width:680px;">
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">AI 기술이 발전하더라도 게임의 완성도는 결국 사람 간의 협업에서 나온다고 생각합니다. 저는 기술 구조 이해와 커뮤니케이션 역량을 바탕으로 팀 내 협업 효율을 높일 수 있는 아티스트입니다. 입사 초기에는 팀의 작업 방식과 파이프라인을 빠르게 이해하고, 실무 프로세스에 맞는 작업 기준을 익히며 안정적으로 프로젝트에 기여하겠습니다.</p>
             <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0">이러한 역량을 더욱 발전시켜, 협업 과정에서 발생하는 문제를 능동적으로 해결하는 역할을 수행하겠습니다. 작업 중 발생하는 그래픽 오류나 비효율적인 공정을 구조적으로 분석하고 개선 방향을 제시하겠습니다. 또한 기획자, 프로그래머 등 다양한 직군과의 협업 과정에서 작업 의도를 명확히 전달하고 피드백을 빠르게 반영하여 프로젝트 완성도를 높이겠습니다. 나아가 AI를 포함한 다양한 기술을 적극 활용하되, 그 안에 인간만의 신념과 스토리를 더해 팀과 함께 의미 있는 결과물을 만들어가겠습니다.</p>
           </div>
-        </sc-if>
+        </div></div>
       </div>
 
     </div>
@@ -938,9 +944,10 @@ class Component extends DCLogic {
   onBeforePrint = () => {
     const keys = EXP_KEYS.concat(INTRO_KEYS);
     this.prePrint = Object.fromEntries(keys.map(k => [k, !!this.state[k]]));
+    document.documentElement.classList.add('no-anim');
     ReactDOM.flushSync(() => this.setState(Object.assign(Object.fromEntries(keys.map(k => [k, true])), { activeProject: null, zoomSrc: null })));
   };
-  onAfterPrint = () => { if (this.prePrint) this.setState(this.prePrint); this.prePrint = null; };
+  onAfterPrint = () => { if (this.prePrint) this.setState(this.prePrint); this.prePrint = null; requestAnimationFrame(() => document.documentElement.classList.remove('no-anim')); };
   componentDidMount() { document.addEventListener('keydown', this.onEsc); document.addEventListener('wheel', this.onZoomWheel, { passive: false }); addEventListener('beforeprint', this.onBeforePrint); addEventListener('afterprint', this.onAfterPrint); }
   componentWillUnmount() { document.removeEventListener('keydown', this.onEsc); document.removeEventListener('wheel', this.onZoomWheel); removeEventListener('beforeprint', this.onBeforePrint); removeEventListener('afterprint', this.onAfterPrint); }
   componentDidUpdate() {
@@ -959,11 +966,14 @@ class Component extends DCLogic {
 
   renderVals() {
     const vals = {};
-    EXP_KEYS.forEach(key => {
+    // 같은 섹션에선 하나만 열림 — 새 항목을 열면 이전 항목은 닫음
+    const ALL_KEYS = EXP_KEYS.concat(INTRO_KEYS);
+    ALL_KEYS.forEach(key => {
       const open = !!this.state[key];
-      vals[key + 'Open'] = open;
+      const group = ALL_KEYS.filter(k => k.match(/^[a-z]+/)[0] === key.match(/^[a-z]+/)[0]);
+      vals[key + 'Cls'] = open ? 'is-open' : '';
       vals[key + 'Icon'] = open ? '−' : '+';
-      vals['toggle' + cap(key)] = () => this.setState(s => ({ [key]: !s[key] }));
+      vals['toggle' + cap(key)] = () => this.setState(s => s[key] ? { [key]: false } : Object.fromEntries(group.map(k => [k, k === key])));
     });
 
     // 섹션별 전체 열기: 하나라도 닫혀 있으면 모두 열고, 다 열려 있으면 모두 닫음
@@ -975,12 +985,6 @@ class Component extends DCLogic {
       vals['toggle' + cap(g)] = () => this.setState(Object.fromEntries(keys.map(k => [k, !all])));
     });
 
-    INTRO_KEYS.forEach(key => {
-      const open = !!this.state[key];
-      vals[key + 'Open'] = open;
-      vals[key + 'Icon'] = open ? '−' : '+';
-      vals['toggle' + cap(key)] = () => this.setState(s => ({ [key]: !s[key] }));
-    });
 
     const intensity = this.props.heroGradientIntensity ?? 1;
     vals.heroGradient = `linear-gradient(0deg,rgba(13,12,11,${intensity}) 0%,rgba(13,12,11,${(intensity*0.55).toFixed(2)}) 45%,rgba(13,12,11,0) 100%)`;
