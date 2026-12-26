@@ -70,11 +70,11 @@
   /* 푸터 SNS 칩(전체) — 기본은 아웃라인, 호버 시에만 골드 */
   #contact .sns-art { color: #e8e3da; border: 1px solid #2a2622; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
   .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: var(--head-gap); }
-  .all-toggle { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: #e8e3da; background: none; border: 1px solid #2a2622; border-radius: 50%; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
-  .all-toggle svg { width: 16px; height: 16px; }
+  .all-toggle { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: #e8e3da; background: none; border: 0; cursor: pointer; transition: color 0.2s ease; }
+  .all-toggle svg { width: 18px; height: 18px; }
   .all-toggle .ic-close, .all-toggle.is-open .ic-open { display: none; }
   .all-toggle.is-open .ic-close { display: inline; }
-  .all-toggle:hover { color: var(--point); border-color: var(--point); }
+  .all-toggle:hover { color: var(--point); }
   #contact .sns-art:hover { background: var(--point); color: #0d0c0b; border-color: var(--point); }
   /* 스킬은 클래스로 — 인라인 grid-template-columns면 세로 화면 1열 강제 규칙에 걸림 */
   .skill-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 2rem; padding: 1.5rem 0; }
