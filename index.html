@@ -114,6 +114,17 @@
   #work figure:is(:hover, :focus-visible) .card-cta b { animation: cta-blink 1.4s ease-in-out infinite; }
   @keyframes cta-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
   @media (prefers-reduced-motion: reduce) { .card-more, .card-cta { transition: none; } #work figure .card-cta b { animation: none !important; } }
+  .zoom { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(6,5,5,0.94); cursor: zoom-out; }
+  .zoom img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .zoom button { position: absolute; top: 1.25rem; right: 1.25rem; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: #e8e3da; background: #1f1c19; border: 1px solid #2a2622; border-radius: 50%; cursor: pointer; }
+  .zoom button svg { width: 16px; height: 16px; }
+  .fab { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 150; display: flex; flex-direction: column; gap: 0.6rem; opacity: var(--bar-in, 0); pointer-events: none; transition: opacity 0.2s ease; }
+  html[data-bar] .fab { pointer-events: auto; }
+  .fab a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 48px; height: 48px; box-sizing: border-box; color: #e8e3da; background: rgba(22,20,18,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #2a2622; border-radius: 50%; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+  .fab a:hover { color: var(--point); }
+  .fab svg { width: 18px; height: 18px; }
+  .fab-pdf svg { width: 15px; height: 15px; }
+  .fab-pdf span { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; }
   .card-tag, .card-period, .card-more p { text-shadow: 0 1px 2px #0d0c0b, 0 0 10px #0d0c0b; }
   .card-tag { display: block; margin-bottom: 0.5rem; line-height: 1.3; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--point); }
   .card-period { font-size: 12.5px; font-weight: 500; color: #d8d1c4; letter-spacing: 0.06em; margin: 0.35rem 0 0; }
@@ -168,6 +179,12 @@
     <p style="position:absolute;right:3.5rem;top:1.75rem;z-index:2;margin:0;font-size:11px;letter-spacing:0.05em;color:#c9c2b4;">해당 웹사이트는 AI 바이브코딩으로 제작되었습니다.</p>
   </header>
 
+  <!-- 우측 하단 고정 버튼 -->
+  <div class="fab">
+    <a href="#" aria-label="맨 위로"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M4 7l4-4 4 4"/></svg></a>
+    <a class="fab-pdf" aria-label="PDF 다운로드"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg><span>PDF</span></a>
+  </div>
+
   <!-- TAB BAR -->
   <nav class="tabbar">
     <a href="#about" data-ko="소개">About</a>
@@ -199,7 +216,7 @@
         <div style="{{ modalImagesStyle }}">
           <sc-for list="{{ modalImages }}" as="pic" hint-placeholder-count="3">
             <sc-if value="{{ pic.isImage }}" hint-placeholder-val="{{ true }}">
-              <img src="{{ pic.src }}" alt="{{ modalTitle }}" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid #2a2622;border-radius:2px;{{ pic.cellStyle }}">
+              <img src="{{ pic.src }}" alt="{{ modalTitle }}" loading="lazy" onclick="{{ pic.zoom }}" style="width:100%;height:auto;display:block;border:1px solid #2a2622;border-radius:2px;cursor:zoom-in;{{ pic.cellStyle }}">
             </sc-if>
             <sc-if value="{{ pic.isVideo }}" hint-placeholder-val="{{ false }}">
               <div style="position:relative;width:100%;aspect-ratio:16/9;border:1px solid #2a2622;border-radius:2px;overflow:hidden;background:#0d0c0b;">
@@ -219,6 +236,12 @@
           </div>
         </sc-if>
       </article>
+    </div>
+  </sc-if>
+  <sc-if value="{{ zoomOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="zoom" onclick="{{ closeZoom }}">
+      <img src="{{ zoomSrc }}" alt="{{ modalTitle }}">
+      <button type="button" aria-label="닫기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
     </div>
   </sc-if>
 
@@ -796,7 +819,7 @@ const PROJECTS = {
     meta: "졸업 프로젝트 · 발표",
     desc: "캡스톤디자인(졸업작품) 설명회에서 교수님과 총장님을 초청하여, AI에 대한 가치관과 활용 방향성에 대해 발표했습니다.\n\nAI는 지브리의 그림체를 재현할 수 있지만, 지브리를 대체할 수 없습니다. 우리가 소비하는 건 그림체가 아니라 작품을 넘어선 회사 자체의 스토리와 브랜딩이기 때문입니다. 이 논리를 증명하기 위해 신입생 인터뷰, 교수 TA, 총장님 초청 준비 등 다양한 활동을 했고, 그 과정은 나 자신의 브랜딩과 스토리를 쌓는 행위였습니다.\n\n핵심 논지는 이 전공을 선택한 신입생의 초심 안에 AI가 범접하지 못하는 인간 고유의 본질이 있다는 것이었습니다. 그러나 사회가 AI를 받아들이는 과정에서 그 본질마저 깨질 수 있음을 깨달았고, 패배를 선언했습니다. 그리고 그 패배를 받아들이는 순간, 역설적으로 인간 고유의 본질이 변칙성이었음을 알게 됐습니다.\n\n발표를 준비하며 스피치 수업을 수강해 전달력을 보완했고, 교수님과 총장님께 직접 찾아가 발표 취지와 내용을 설명드리며 초청을 부탁드렸습니다. 이를 통해 자신의 생각을 타인에게 설득력 있게 전달하려면 지식뿐 아니라 충분한 준비와 소통의 노력이 필요하다는 것을 배웠습니다.",
     link: "https://youtu.be/8BeW61XIOTk", linkText: "YouTube에서 보기",
-    images: [{video:"8BeW61XIOTk", autoplay:true}],
+    images: [{video:"8BeW61XIOTk"}],
     videoFirst: true
   },
   iqvitamin: {
@@ -822,11 +845,13 @@ const PROJECTS = {
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
 class Component extends DCLogic {
-  state = { activeProject: null };
+  state = { activeProject: null, zoomSrc: null };
 
   // 키보드 접근: ESC로 모달 닫기, 열면 모달로 포커스 이동, 닫으면 원래 카드로 복귀
   onEsc = (e) => {
-    if (e.key === 'Escape' && this.state.activeProject) this.setState({ activeProject: null });
+    if (e.key !== 'Escape') return;
+    if (this.state.zoomSrc) this.setState({ zoomSrc: null });
+    else if (this.state.activeProject) this.setState({ activeProject: null });
   };
   componentDidMount() { document.addEventListener('keydown', this.onEsc); }
   componentWillUnmount() { document.removeEventListener('keydown', this.onEsc); }
@@ -885,8 +910,11 @@ class Component extends DCLogic {
       e.preventDefault(); // Space 스크롤 방지
       if (!e.repeat) e.currentTarget.click();
     };
-    vals.closeProject = () => this.setState({ activeProject: null });
-    vals.closeProjectBg = () => this.setState({ activeProject: null });
+    vals.closeProject = () => this.setState({ activeProject: null, zoomSrc: null });
+    vals.closeProjectBg = () => this.setState({ activeProject: null, zoomSrc: null });
+    vals.zoomOpen = !!this.state.zoomSrc;
+    vals.zoomSrc = this.state.zoomSrc || '';
+    vals.closeZoom = () => this.setState({ zoomSrc: null });
     vals.stopClick = (e) => e.stopPropagation();
 
     const p = this.state.activeProject ? PROJECTS[this.state.activeProject] : null;
@@ -901,13 +929,15 @@ class Component extends DCLogic {
     vals.modalLink2Text = p && p.link2 ? p.linkText2 : '';
     vals.modalImages = p ? p.images.map(item => {
       if (typeof item === 'string') {
-        return { isImage: true, isVideo: false, src: 'assets/portfolio/' + item + '.jpg', cellStyle: '' };
+        const src = 'assets/portfolio/' + item + '.jpg';
+        return { isImage: true, isVideo: false, src, zoom: () => this.setState({ zoomSrc: src }), cellStyle: '' };
       }
       if (item.video) {
-        return { isImage: false, isVideo: true, embedUrl: 'https://www.youtube.com/embed/' + item.video + (item.autoplay ? '?autoplay=1&mute=1&playsinline=1' : ''), cellStyle: '' };
+        return { isImage: false, isVideo: true, embedUrl: 'https://www.youtube.com/embed/' + item.video + '?autoplay=1&mute=1&playsinline=1', cellStyle: '' };
       }
       // {img, full}: 이미지 + 그리드 전체 폭 span 옵션
-      return { isImage: true, isVideo: false, src: 'assets/portfolio/' + item.img + '.jpg', cellStyle: item.full ? 'grid-column:1/-1;' : '' };
+      const src = 'assets/portfolio/' + item.img + '.jpg';
+      return { isImage: true, isVideo: false, src, zoom: () => this.setState({ zoomSrc: src }), cellStyle: item.full ? 'grid-column:1/-1;' : '' };
     }) : [];
     vals.modalImagesStyle = ((p && p.grid) ? 'display:grid;grid-template-columns:1fr 1fr;gap:1rem;' : 'display:flex;flex-direction:column;gap:1rem;') + ((p && p.videoFirst) ? 'order:-1;margin-bottom:1.5rem;' : '');
     vals.modalHasList = !!(p && p.list && p.list.length);
