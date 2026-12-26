@@ -106,7 +106,7 @@
   .card-more p { margin: 0.7rem 0 0; max-width: 34rem; font-size: 13.5px; line-height: 1.6; color: #e8e3da; }
   .card-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
   .card-cta { flex: 1; display: flex; align-items: flex-start; justify-content: flex-start; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
-  .card-cta b { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; color: #f5f1e8; text-shadow: 0 1px 2px #0d0c0b, 0 0 10px #0d0c0b; }
+  .card-cta b { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; color: #f5f1e8; padding-bottom: 0.35rem; border-bottom: 1px solid #f5f1e8; text-shadow: 0 1px 2px #0d0c0b, 0 0 10px #0d0c0b; }
   .card-cta svg { width: 14px; height: 14px; }
   #work figure:is(:hover, :focus-visible) img { filter: brightness(1.12); }
   #work figure:is(:hover, :focus-visible) .card-more { grid-template-rows: 1fr; opacity: 1; }
@@ -183,10 +183,10 @@
   <!-- PROJECT MODAL -->
   <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
     <div onclick="{{ closeProjectBg }}" style="display:flex;position:fixed;inset:0;z-index:200;background:rgba(6,5,5,0.85);backdrop-filter:blur(6px);padding:4vh 4vw;align-items:flex-start;justify-content:center;">
-      <article id="project-modal" tabindex="-1" onclick="{{ stopClick }}" style="outline:none;position:relative;width:100%;max-width:900px;max-height:92vh;overflow-y:auto;background:#161412;border:1px solid #2a2622;border-top:3px solid var(--point);border-radius:3px;padding:2.75rem 2.5rem 3rem;box-shadow:0 30px 80px rgba(0,0,0,0.6);box-sizing:border-box;">
+      <article id="project-modal" tabindex="-1" onclick="{{ stopClick }}" style="outline:none;position:relative;display:flex;flex-direction:column;width:100%;max-width:900px;max-height:92vh;overflow-y:auto;background:#161412;border:1px solid #2a2622;border-top:3px solid var(--point);border-radius:3px;padding:2.75rem 2.5rem 3rem;box-shadow:0 30px 80px rgba(0,0,0,0.6);box-sizing:border-box;">
         <button onclick="{{ closeProject }}" aria-label="닫기" style="position:absolute;top:1rem;right:1rem;width:34px;height:34px;border:1px solid #2a2622;background:#1f1c19;border-radius:50%;cursor:pointer;font-size:13px;color:#c9c2b4;">✕</button>
-        <p style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--point);margin:0 0 0.5rem;">{{ modalMeta }}</p>
-        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:#f5f1e8;margin:0 0 1rem;letter-spacing:0.01em;">{{ modalTitle }}</h3>
+        <p style="order:-2;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--point);margin:0 0 0.5rem;">{{ modalMeta }}</p>
+        <h3 style="order:-2;font-family:'Bebas Neue',sans-serif;font-size:42px;color:#f5f1e8;margin:0 0 1rem;letter-spacing:0.01em;">{{ modalTitle }}</h3>
         <p style="font-size:14px;color:#c9c2b4;line-height:1.9;margin:0 0 1.25rem;white-space:pre-line;">{{ modalDesc }}</p>
         <div style="margin-bottom:2rem;">
           <a href="{{ modalLink }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--point);border-bottom:1px solid #4a3d20;padding-bottom:1px;">{{ modalLinkText }} ↗</a>
@@ -753,12 +753,13 @@ const PROJECTS = {
   },
   media: {
     summary: "신입생 눈높이에 맞춘 캐릭터 애니메이션 등, 기획·촬영·편집 전 과정을 맡은 교내 영상 콘텐츠",
-    title: "미디어센터 · 영상 편집",
+    title: "미디어센터",
     period: "2019.10 – 2021.02",
     meta: "대학 언론기구 · 영상 편집 기자",
     desc: "성공회대학교의 대학 언론기구인 미디어센터에서 영상 편집 기자로 활동하며 교내 인사, 공무원, 학생, 연예인, 노동자 등 다양한 인물을 취재했습니다. 기획부터 촬영, 편집까지 전 과정에 참여했고, 여러 콘텐츠를 주도적으로 제작했습니다.\n\n가장 인상 깊었던 작업은 '2020 성공회대 학생사회가 궁금해!' 영상입니다. 신입생 시절 저는 학교에 어떤 기구가 있고 어떻게 운영되는지 몰라 헤매고 실수도 많았습니다. 같은 어려움을 겪을 신입생들을 위해 학생사회를 소개하는 콘텐츠를 직접 기획했습니다.\n\n기획 단계에서 고민한 것은 전달 방식이었습니다. 기구와 역할을 나열하기만 하면 신입생에게 딱딱하고 멀게 느껴질 것이라고 판단했습니다. 그래서 미디어센터가 기존에 보유한 캐릭터를 분해해 애니메이션으로 재구성하고, 캐릭터가 학생사회를 안내하는 형식으로 설계해 처음 접하는 학생도 친근하게 받아들일 수 있도록 유도했습니다.\n\n처음 시도하는 애니메이션 작업이라 시행착오가 많았지만 필요한 자료를 찾아 익히며 완성했습니다. 공개 후 신입생들에게 학교를 이해하는 데 도움이 되었다는 이야기를 들었습니다. 이 경험으로 콘텐츠는 기술보다 받아들이는 사람을 고려하는 것에서 출발할 때 큰 힘을 지닌다는 것을 배웠습니다.",
     link: "https://www.youtube.com/@skhumediacenter", linkText: "채널 보기",
-    images: [{video:"38CvMayjjH0"},{video:"eUb8hg2tDPA"},{video:"ASIqobyVMBQ"}],
+    images: [{video:"38CvMayjjH0"}],
+    videoFirst: true,
     listTitle: "활동 영상",
     list: [
       {t:"에스쿠 (A:SKHU) 비하인드 영상‼️", u:"https://youtu.be/r_u9PVq5i7I"},
@@ -905,7 +906,7 @@ class Component extends DCLogic {
       // {img, full}: 이미지 + 그리드 전체 폭 span 옵션
       return { isImage: true, isVideo: false, src: 'assets/portfolio/' + item.img + '.jpg', cellStyle: item.full ? 'grid-column:1/-1;' : '' };
     }) : [];
-    vals.modalImagesStyle = (p && p.grid) ? 'display:grid;grid-template-columns:1fr 1fr;gap:1rem;' : 'display:flex;flex-direction:column;gap:1rem;';
+    vals.modalImagesStyle = ((p && p.grid) ? 'display:grid;grid-template-columns:1fr 1fr;gap:1rem;' : 'display:flex;flex-direction:column;gap:1rem;') + ((p && p.videoFirst) ? 'order:-1;margin-bottom:1.5rem;' : '');
     vals.modalHasList = !!(p && p.list && p.list.length);
     vals.modalListTitle = p && p.listTitle ? p.listTitle : '';
     vals.modalList = p && p.list ? p.list.map(x => ({ title: x.t, url: x.u })) : [];
