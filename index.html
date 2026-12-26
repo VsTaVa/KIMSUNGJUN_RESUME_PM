@@ -105,8 +105,8 @@
   .card-more > div { overflow: hidden; }
   .card-more p { margin: 0.7rem 0 0; max-width: 34rem; font-size: 13.5px; line-height: 1.6; color: #e8e3da; }
   .card-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
-  .card-cta { flex: 1; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
-  .card-cta b { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.35rem; font-size: 12px; font-weight: 500; letter-spacing: 0.24em; color: #f5f1e8; border: 1px solid #f5f1e8; border-radius: 999px; background: rgba(13,12,11,0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .card-cta { flex: 1; display: flex; align-items: flex-start; justify-content: flex-start; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+  .card-cta b { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; color: #f5f1e8; text-shadow: 0 1px 2px #0d0c0b, 0 0 10px #0d0c0b; }
   .card-cta svg { width: 14px; height: 14px; }
   #work figure:is(:hover, :focus-visible) img { filter: brightness(1.12); }
   #work figure:is(:hover, :focus-visible) .card-more { grid-template-rows: 1fr; opacity: 1; }
