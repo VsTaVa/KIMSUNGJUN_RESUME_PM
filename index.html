@@ -186,14 +186,16 @@
       <article id="project-modal" tabindex="-1" onclick="{{ stopClick }}" style="outline:none;position:relative;display:flex;flex-direction:column;width:100%;max-width:900px;max-height:92vh;overflow-y:auto;background:#161412;border:1px solid #2a2622;border-top:3px solid var(--point);border-radius:3px;padding:2.75rem 2.5rem 3rem;box-shadow:0 30px 80px rgba(0,0,0,0.6);box-sizing:border-box;">
         <button onclick="{{ closeProject }}" aria-label="닫기" style="position:absolute;top:1rem;right:1rem;width:34px;height:34px;border:1px solid #2a2622;background:#1f1c19;border-radius:50%;cursor:pointer;font-size:13px;color:#c9c2b4;">✕</button>
         <p style="order:-2;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--point);margin:0 0 0.5rem;">{{ modalMeta }}</p>
-        <h3 style="order:-2;font-family:'Bebas Neue',sans-serif;font-size:42px;color:#f5f1e8;margin:0 0 1rem;letter-spacing:0.01em;">{{ modalTitle }}</h3>
-        <p style="font-size:14px;color:#c9c2b4;line-height:1.9;margin:0 0 1.25rem;white-space:pre-line;">{{ modalDesc }}</p>
-        <div style="margin-bottom:2rem;">
-          <a href="{{ modalLink }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--point);border-bottom:1px solid #4a3d20;padding-bottom:1px;">{{ modalLinkText }} ↗</a>
-          <sc-if value="{{ modalHasLink2 }}" hint-placeholder-val="{{ false }}">
-            <a href="{{ modalLink2 }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--point);border-bottom:1px solid #4a3d20;padding-bottom:1px;margin-left:1.5rem;">{{ modalLink2Text }} ↗</a>
-          </sc-if>
+        <div style="order:-2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem 1.5rem;margin:0 0 1.25rem;">
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:#f5f1e8;margin:0;letter-spacing:0.01em;">{{ modalTitle }}</h3>
+          <div style="flex:none;">
+            <a href="{{ modalLink }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--point);border-bottom:1px solid #4a3d20;padding-bottom:1px;">{{ modalLinkText }} ↗</a>
+            <sc-if value="{{ modalHasLink2 }}" hint-placeholder-val="{{ false }}">
+              <a href="{{ modalLink2 }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--point);border-bottom:1px solid #4a3d20;padding-bottom:1px;margin-left:1.5rem;">{{ modalLink2Text }} ↗</a>
+            </sc-if>
+          </div>
         </div>
+        <p style="font-size:14px;color:#c9c2b4;line-height:1.9;margin:0 0 2rem;white-space:pre-line;">{{ modalDesc }}</p>
         <div style="{{ modalImagesStyle }}">
           <sc-for list="{{ modalImages }}" as="pic" hint-placeholder-count="3">
             <sc-if value="{{ pic.isImage }}" hint-placeholder-val="{{ true }}">
@@ -201,7 +203,7 @@
             </sc-if>
             <sc-if value="{{ pic.isVideo }}" hint-placeholder-val="{{ false }}">
               <div style="position:relative;width:100%;aspect-ratio:16/9;border:1px solid #2a2622;border-radius:2px;overflow:hidden;background:#0d0c0b;">
-                <iframe src="{{ pic.embedUrl }}" title="{{ modalTitle }}" frameborder="0" allowfullscreen="true" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;"></iframe>
+                <iframe src="{{ pic.embedUrl }}" title="{{ modalTitle }}" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="true" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block;"></iframe>
               </div>
             </sc-if>
           </sc-for>
@@ -794,7 +796,8 @@ const PROJECTS = {
     meta: "졸업 프로젝트 · 발표",
     desc: "캡스톤디자인(졸업작품) 설명회에서 교수님과 총장님을 초청하여, AI에 대한 가치관과 활용 방향성에 대해 발표했습니다.\n\nAI는 지브리의 그림체를 재현할 수 있지만, 지브리를 대체할 수 없습니다. 우리가 소비하는 건 그림체가 아니라 작품을 넘어선 회사 자체의 스토리와 브랜딩이기 때문입니다. 이 논리를 증명하기 위해 신입생 인터뷰, 교수 TA, 총장님 초청 준비 등 다양한 활동을 했고, 그 과정은 나 자신의 브랜딩과 스토리를 쌓는 행위였습니다.\n\n핵심 논지는 이 전공을 선택한 신입생의 초심 안에 AI가 범접하지 못하는 인간 고유의 본질이 있다는 것이었습니다. 그러나 사회가 AI를 받아들이는 과정에서 그 본질마저 깨질 수 있음을 깨달았고, 패배를 선언했습니다. 그리고 그 패배를 받아들이는 순간, 역설적으로 인간 고유의 본질이 변칙성이었음을 알게 됐습니다.\n\n발표를 준비하며 스피치 수업을 수강해 전달력을 보완했고, 교수님과 총장님께 직접 찾아가 발표 취지와 내용을 설명드리며 초청을 부탁드렸습니다. 이를 통해 자신의 생각을 타인에게 설득력 있게 전달하려면 지식뿐 아니라 충분한 준비와 소통의 노력이 필요하다는 것을 배웠습니다.",
     link: "https://youtu.be/8BeW61XIOTk", linkText: "YouTube에서 보기",
-    images: [{video:"8BeW61XIOTk"}]
+    images: [{video:"8BeW61XIOTk", autoplay:true}],
+    videoFirst: true
   },
   iqvitamin: {
     summary: "아동 도서 5권 디자인·발행, 시리즈 세계관 연결과 텍스트 우선 배치를 제안",
@@ -901,7 +904,7 @@ class Component extends DCLogic {
         return { isImage: true, isVideo: false, src: 'assets/portfolio/' + item + '.jpg', cellStyle: '' };
       }
       if (item.video) {
-        return { isImage: false, isVideo: true, embedUrl: 'https://www.youtube.com/embed/' + item.video, cellStyle: '' };
+        return { isImage: false, isVideo: true, embedUrl: 'https://www.youtube.com/embed/' + item.video + (item.autoplay ? '?autoplay=1&mute=1&playsinline=1' : ''), cellStyle: '' };
       }
       // {img, full}: 이미지 + 그리드 전체 폭 span 옵션
       return { isImage: true, isVideo: false, src: 'assets/portfolio/' + item.img + '.jpg', cellStyle: item.full ? 'grid-column:1/-1;' : '' };
