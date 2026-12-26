@@ -201,6 +201,24 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     .about-card li { gap: 0.4rem; padding: 0.25rem 0; font-size: 11px; }
     .about-card li span + span { font-size: 10.5px; }
     .about-card li::after { min-width: 0.4rem; }
+    /* 2쪽에 스킬·작업물 — 경험부터 3쪽 */
+    #experience { break-before: page; }
+    #skills h2, #work h2 { font-size: 32px !important; }
+    .skill-row { grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 0.45rem 0; }
+    .skill-head { font-size: 11px; }
+    .skill-head b { font-size: 22px; }
+    .skill-list { grid-template-columns: repeat(5, 1fr); gap: 0.6rem; }
+    .skill-list li { gap: 0.15rem; padding-left: 0.5rem; }
+    .skill-list strong { font-size: 12px; }
+    .skill-list small { font-size: 10.5px; line-height: 1.45; }
+    #work > div:not(:first-child) { gap: 0.6rem !important; margin-top: 0.6rem !important; }
+    #work > div:first-child + div { margin-top: 0 !important; }
+    #work figure { aspect-ratio: 2 / 1 !important; }
+    #work > div:last-child figure { aspect-ratio: 3 / 2 !important; }
+    #work .card-body { padding: 0.9rem 1rem !important; }
+    #work h3 { font-size: 24px !important; }
+    .card-tag { font-size: 10px; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
+    .card-period { font-size: 11px; margin-top: 0.2rem; }
   }
 </style>
 </helmet>
