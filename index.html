@@ -29,9 +29,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d); --hover: light-dark(#f0e6d4, #2a251d);
     --point-line: light-dark(#e7c79a, #4a3d20); --track: light-dark(#cfc6b6, #5b564c); --glass: light-dark(rgba(247,244,238,0.94), rgba(22,20,18,0.94));
     --text-4: light-dark(#857d70, #8a8377); --text-3: light-dark(#6e675b, #a39b8e); --text-2: light-dark(#4d473e, #c9c2b4); --text: light-dark(#2a2620, #e8e3da); --text-strong: light-dark(#15130f, #f5f1e8);
-    --head-gap: 1.25rem; --profile-w: 280px; --section-y: 3.5rem; --tabbar-h: 3.5rem;
-    /* 감쇠 스프링(오버슈트 약 13%) — 펼침 내용이 살짝 튕기며 자리 잡음 */
-    --spring: linear(0, 0.116 5%, 0.366 10%, 0.639 15%, 0.867 20%, 1.021 25%, 1.103 30%, 1.126 35%, 1.113 40%, 1.082 45%, 1.047 50%, 1.018 55%, 0.998 60%, 0.987 65%, 0.984 70%, 0.986 75%, 0.99 80%, 0.994 85%, 0.998 90%, 1); }
+    --head-gap: 1.25rem; --profile-w: 280px; --section-y: 3.5rem; --tabbar-h: 3.5rem; }
   html { scroll-behavior: smooth; }
   section, footer { scroll-margin-top: var(--tabbar-h); }
   .tabbar { position: fixed; top: 0; left: 0; right: 0; z-index: 150; opacity: var(--bar-in, 0); transform: translateY(calc((var(--bar-in, 0) - 1) * 100%)); pointer-events: none; height: var(--tabbar-h); display: flex; justify-content: center; gap: 0.25rem; padding: 0 1rem; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
@@ -85,14 +83,12 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   /* 푸터 SNS 칩(전체) — 기본은 아웃라인, 호버 시에만 골드 */
   #contact .sns-art { color: var(--text); border: 1px solid var(--line); transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
   /* 아코디언: 0fr↔1fr 전환으로 높이 auto까지 애니메이션, 닫힌 본문은 탭 포커스 제외 */
-  /* 열 때: 높이는 빠르게 치고 길게 감속, 내용은 스프링으로 튕김 / 닫을 때: 짧고 담백하게 */
+  /* 열 때: 빠르게 시작해 길게 감속(expo-out) / 닫을 때: 짧고 담백하게 */
   .acc-body { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, visibility 0s 0.28s; }
   .acc-body > div { overflow: hidden; min-height: 0; }
-  .acc-body > div > * { transform: translateY(-24px); transition: transform 0.25s ease; }
-  .acc-body.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, visibility 0s; }
-  .acc-body.is-open > div > * { transform: none; transition: transform 0.7s var(--spring); }
-  html.no-anim .acc-body, html.no-anim .acc-body > div > * { transition: none; }
-  @media (prefers-reduced-motion: reduce) { .acc-body, .acc-body > div > * { transition: none; } }
+  .acc-body.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s; }
+  html.no-anim .acc-body { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .acc-body { transition: none; } }
   .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: var(--head-gap); }
   .all-toggle { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--text); background: none; border: 0; cursor: pointer; transition: color 0.2s ease; }
   .all-toggle svg { width: 18px; height: 18px; }
