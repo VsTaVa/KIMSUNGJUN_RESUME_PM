@@ -450,18 +450,6 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem;">
-      <figure onclick="{{ openIq }}" onkeydown="{{ openByKey }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
-        <img src="assets/portfolio/iq-card.jpg" alt="아이맘 처방 동화" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
-        <div class="card-shade"></div>
-        <div class="card-body" style="padding:1.5rem 1.75rem;">
-          <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
-          <span class="card-tag">#인턴 #출판 콘텐츠 디자인</span>
-          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--text-strong);margin:0;line-height:1.05;letter-spacing:0.01em;">(주)아이큐비타민</h3>
-          <p class="card-period">{{ iqvitaminPeriod }}</p>
-          <div class="card-more"><div><p>{{ iqvitaminSummary }}</p></div></div>
-        </div>
-      </figure>
-
       <figure onclick="{{ openSynapse }}" onkeydown="{{ openByKey }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
         <img src="assets/portfolio/synapse-thumb.jpg" alt="SynapseLog" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
@@ -471,6 +459,18 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--text-strong);margin:0;line-height:1.05;letter-spacing:0.01em;">SYNAPSELOG</h3>
           <p class="card-period">{{ synapsePeriod }}</p>
           <div class="card-more"><div><p>{{ synapseSummary }}</p></div></div>
+        </div>
+      </figure>
+
+      <figure onclick="{{ openIq }}" onkeydown="{{ openByKey }}" tabindex="0" role="button" style="margin:0;cursor:pointer;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;">
+        <img src="assets/portfolio/iq-card.jpg" alt="아이맘 처방 동화" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
+        <div class="card-shade"></div>
+        <div class="card-body" style="padding:1.5rem 1.75rem;">
+          <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
+          <span class="card-tag">#인턴 #출판 콘텐츠 디자인</span>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--text-strong);margin:0;line-height:1.05;letter-spacing:0.01em;">(주)아이큐비타민</h3>
+          <p class="card-period">{{ iqvitaminPeriod }}</p>
+          <div class="card-more"><div><p>{{ iqvitaminSummary }}</p></div></div>
         </div>
       </figure>
     </div>
