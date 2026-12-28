@@ -29,7 +29,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d); --hover: light-dark(#f0e6d4, #2a251d);
     --point-line: light-dark(#e7c79a, #4a3d20); --track: light-dark(#cfc6b6, #5b564c); --glass: light-dark(rgba(247,244,238,0.94), rgba(22,20,18,0.94));
     --text-4: light-dark(#857d70, #8a8377); --text-3: light-dark(#6e675b, #a39b8e); --text-2: light-dark(#4d473e, #c9c2b4); --text: light-dark(#2a2620, #e8e3da); --text-strong: light-dark(#15130f, #f5f1e8);
-    --head-gap: 1.25rem; --profile-w: 280px; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; }
+    --head-gap: 1.25rem; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; }
   html { scroll-behavior: smooth; }
   section, footer { scroll-margin-top: var(--tabbar-h); }
   .tabbar { position: fixed; top: 0; left: 0; right: 0; z-index: 150; opacity: var(--bar-in, 0); transform: translateY(calc((var(--bar-in, 0) - 1) * 100%)); pointer-events: none; height: var(--tabbar-h); display: flex; justify-content: center; gap: 0.25rem; padding: 0 1rem; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
@@ -105,12 +105,12 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .skill-list li { display: flex; flex-direction: column; gap: 0.3rem; padding-left: 0.75rem; border-left: 1px solid var(--line); }
   .skill-list strong { font-size: 13.5px; font-weight: 500; color: var(--text-strong); line-height: 1.35; }
   .skill-list small { font-size: 12.5px; font-weight: 500; color: var(--text-3); line-height: 1.6; }
-  .about-intro { display: grid; grid-template-columns: var(--profile-w) 1fr; gap: 1.5rem; align-items: stretch; }
+  .about-intro { display: grid; grid-template-columns: var(--profile-w) 1fr; gap: var(--about-gap); align-items: stretch; }
   .about-box { display: flex; flex-direction: column; justify-content: center; padding: 2rem 2.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; }
   .about-intro img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 12%; border-radius: 2px; filter: grayscale(0.15); }
   .about-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: 12.5px; color: var(--text-2); }
   .about-contact .label { display: inline-block; width: 2em; color: var(--point); font-weight: 700; }
-  .about-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .about-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: var(--about-gap); }
   .about-card { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 1.5rem 1.6rem 1.25rem; }
   .about-card h4 { font-size: 17px; font-weight: 700; letter-spacing: 0.04em; color: var(--point); margin: 0 0 0.8rem; }
   .about-card ul { list-style: none; margin: 0; padding: 0; }
@@ -169,7 +169,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     .skill-head { flex-direction: row; align-items: baseline; gap: 0.6rem; }
     .skill-list { grid-template-columns: 1fr 1fr; gap: 1rem; }
     article { padding: 2.5rem 1.25rem 2rem !important; }
-    .about-intro { grid-template-columns: clamp(7rem, 30vw, var(--profile-w)) 1fr; gap: 1rem; align-items: start; }
+    #about { --about-gap: 1rem; }
+    .about-intro { grid-template-columns: clamp(7rem, 30vw, var(--profile-w)) 1fr; align-items: start; }
     .about-box { padding: 1rem; }
     .about-cards { grid-template-columns: 1fr; }
     #experience > div > div > div > div:first-child { flex-direction: column; gap: 0.2rem !important; }
@@ -182,7 +183,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .logo-mark { display: block; width: 132px; aspect-ratio: 16 / 9; margin: 0 auto 1.5rem; background: var(--text-strong); -webkit-mask: url(uploads/logo.png) center / contain no-repeat; mask: url(uploads/logo.png) center / contain no-repeat; }
   @page { size: A4; margin: 12mm; }
   @media print {
-    :root, :root[data-theme], header { color-scheme: light; --section-y: 1rem; --bg: #fff; --surface: #fff; --profile-w: 170px; --head-gap: 0.75rem; }
+    :root, :root[data-theme], header { color-scheme: light; --section-y: 1rem; --bg: #fff; --surface: #fff; --profile-w: 170px; --head-gap: 0.75rem; --about-gap: 0.75rem; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .logo { filter: invert(1); }
     .hero-fx, .tabbar, .toc, .fab, .scroll-cue, .modal-bg, .zoom, .all-toggle, .acc-ic, header > p { display: none !important; }
@@ -202,7 +203,6 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     .about-box { padding: 1.25rem 1.5rem; }
     .about-box h2 { font-size: 32px !important; margin-bottom: 0.6rem !important; }
     .about-box p { font-size: 12.5px !important; line-height: 1.75 !important; margin-bottom: 0.9rem !important; }
-    #profile h2 { font-size: 32px !important; }
     /* A4 폭 3열: 자격증·병역 글이 길어 열 비율과 글씨를 줄여 잘림 방지 */
     .about-cards { grid-template-columns: 0.95fr 1.15fr 1fr; gap: 0.5rem; }
     .about-card { padding: 0.9rem 0.8rem 0.5rem; }
@@ -266,7 +266,6 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   <!-- TAB BAR -->
   <nav class="tabbar">
     <a href="#about" data-ko="소개">About</a>
-    <a href="#profile" data-ko="프로필">Profile</a>
     <a href="#skills" data-ko="역량">Skills</a>
     <a href="#work" data-ko="작업물">Work</a>
     <a href="#experience" data-ko="경험">Experience</a>
@@ -326,7 +325,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
       <img src="assets/profile-hd.jpg" alt="김성준">
       <div class="about-box">
         <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">ABOUT</h2>
-        <p style="font-size: 15px; color: var(--text); line-height: 1.95; max-width: 640px; margin: 0 0 1.5rem">전하고 싶은 메시지를 먼저 정하고, 그에 맞는 형식을 찾아 콘텐츠를 만들어 왔습니다. 대학 미디어센터에서는 신입생에게 학생사회를 소개하기 위해 기존 캐릭터를 활용한 애니메이션 영상을 주도했고, 이를 포함해 20편 이상의 콘텐츠 제작에 참여했습니다. 졸업 과제전에서는 "AI 시대일수록 인간의 강점인 변칙성에 집중해야 한다"는 생각을 한 학기 동안 다듬어 발표로 전했습니다. 영상, 그래픽, 3D를 두루 다뤄 온 경험을 바탕으로, 브랜드의 메시지를 가장 잘 전달할 형식을 찾아 직접 만들고 반응을 보며 개선하는 콘텐츠 마케터가 되겠습니다.</p>
+        <p style="font-size: 15px; color: var(--text); line-height: 1.95; max-width: 640px; margin: 0 0 1.5rem">전하고 싶은 메시지를 먼저 정하고, 그에 맞는 형식을 찾아 콘텐츠를 만들어 왔습니다. 대학 미디어센터에서 20편 이상의 영상 콘텐츠를 제작했고, 졸업 발표에서는 "AI 시대일수록 인간의 변칙성에 집중해야 한다"는 생각을 전했습니다. 영상·그래픽·3D 경험을 바탕으로 브랜드 메시지에 맞는 형식을 찾아 직접 만들고 개선하는 콘텐츠 마케터가 되겠습니다.</p>
         <ul class="about-contact">
           <li><span class="label">M.</span>010-2120-8304</li>
           <li><span class="label">E.</span>ksb3804k@naver.com</li>
@@ -334,12 +333,6 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
         </ul>
       </div>
     </div>
-
-  </section>
-
-  <!-- PROFILE -->
-  <section id="profile" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
-    <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">PROFILE</h2>
     <div class="about-cards">
       <div class="about-card">
         <h4>학력</h4>
@@ -370,6 +363,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     </div>
 
   </section>
+
 
   <!-- SKILLS -->
   <section id="skills" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
