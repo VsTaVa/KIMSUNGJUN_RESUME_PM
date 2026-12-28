@@ -5,7 +5,7 @@
 
 - `portfolio/` — 작품 이미지 (`.jpg`)
 - `models/` — 3D 모델 (`.glb` 권장 — 텍스처까지 한 파일)
-- `profile.jpg` — 히어로 프로필 사진
+- `profile-hd.jpg` — ABOUT 프로필 사진
 - `vstava-logo.png` — 레일 상단 로고
 <img width="1920" height="1080" alt="IRON_MAIDEN_김성준_02" src="https://github.com/user-attachments/assets/6abe28e7-3d55-47cb-b4bc-78b55e0ffa36" />
 <img width="1920" height="1080" alt="IRON_MAIDEN_김성준_03" src="https://github.com/user-attachments/assets/94e31bd6-1b25-4748-90df-a1b2d048b348" />
