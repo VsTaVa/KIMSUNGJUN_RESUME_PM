@@ -43,7 +43,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .tabbar a.on { color: var(--point); border-bottom-color: var(--point); }
   html[data-bar] .tabbar { pointer-events: auto; }
   /* 히어로 목차: 탭바 링크를 JS가 복제해 body에 붙임(support.js 재렌더 영역 밖) */
-  .toc { position: fixed; right: clamp(3.5rem, 7vw, 8rem); bottom: 4.5rem; z-index: 100; width: 21rem; box-sizing: border-box; padding: 1.4rem 1.6rem 1rem; display: flex; flex-direction: column; background: rgba(13,12,11,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-top: 2px solid var(--point); border-radius: 3px; opacity: calc(1 - var(--hero-out, 0)); transform: translateY(calc(var(--hero-out, 0) * 1.5rem)); pointer-events: none; }
+  .toc { position: fixed; right: clamp(3.5rem, 7vw, 8rem); bottom: 4.5rem; z-index: 100; width: 21rem; box-sizing: border-box; padding: 1.4rem 1.6rem 1rem; display: flex; flex-direction: column; background: rgba(13,12,11,0.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 3px; opacity: calc(1 - var(--hero-out, 0)); transform: translateY(calc(var(--hero-out, 0) * 1.5rem)); pointer-events: none; }
   html[data-hero] .toc, html[data-hero] .scroll-cue { pointer-events: auto; }
   /* 다 나타난 순간 한 번 튕김 — 스크롤 연동 transform과 겹치지 않게 개별 translate 속성으로 */
   .tabbar.bounce { animation: bar-bounce 0.55s cubic-bezier(0.3, 0, 0.3, 1); }
@@ -71,8 +71,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   @media screen and (min-width: 1800px) {
     :root { --tabbar-h: 0px; }
     .tabbar { display: none; }
-    html[data-bar] .toc { color-scheme: inherit; background: var(--glass); top: 50%; bottom: auto; right: calc((100vw - var(--content-max)) / 4); width: 11rem; padding: 1rem 1.1rem 0.6rem; opacity: var(--bar-in, 0); transform: translate(50%, -50%); pointer-events: auto; }
-    html[data-bar] .toc a { grid-template-columns: 1.8rem 1fr; font-size: 19px; padding: 0.32rem 0; }
+    html[data-bar] .toc { color-scheme: inherit; background: var(--glass); top: var(--section-y); bottom: auto; right: calc((100vw - var(--content-max)) / 4); width: min(14rem, calc((100vw - var(--content-max)) / 2 - 2rem)); padding: 1.3rem 1.4rem 0.8rem; opacity: var(--bar-in, 0); transform: translateX(50%); pointer-events: auto; }
+    html[data-bar] .toc a { grid-template-columns: 2.2rem 1fr; font-size: 24px; padding: 0.42rem 0; }
     html[data-bar] .toc a small { display: none; }
   }
   /* 한글이 단어 중간에서 끊기지 않게, 긴 URL만 예외로 줄바꿈 */
