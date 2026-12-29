@@ -204,9 +204,9 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     :root, :root[data-theme], header { color-scheme: light; --section-y: 1rem; --bg: #fff; --surface: #fff; --profile-w: 170px; --head-gap: 0.75rem; --about-gap: 0.75rem; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .logo { filter: invert(1); }
-    .hero-fx, .tabbar, .toc, .fab, .scroll-cue, .modal-bg, .zoom, .all-toggle, .acc-ic, header > p { display: none !important; }
+    .hero-fx, .tabbar, .toc, .fab, .scroll-cue, .modal-bg, .zoom, .all-toggle, .acc-ic, header > p, footer { display: none !important; }
     header { height: auto !important; min-height: 0 !important; }
-    header nav, header > div, section, footer { padding-left: 0 !important; padding-right: 0 !important; }
+    header nav, header > div, section { padding-left: 0 !important; padding-right: 0 !important; }
     header nav { padding-top: 0 !important; padding-bottom: 0.5rem !important; }
     header > div { padding-bottom: 0.5rem !important; }
     #work figure, .about-intro, .about-card, .skill-row, #experience > div > div, #statement > div > div { break-inside: avoid; }
