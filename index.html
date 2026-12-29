@@ -33,7 +33,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d); --hover: light-dark(#f0e6d4, #2a251d);
     --point-line: light-dark(#e7c79a, #4a3d20); --track: light-dark(#cfc6b6, #5b564c); --glass: light-dark(rgba(247,244,238,0.94), rgba(22,20,18,0.94));
     --text-4: light-dark(#857d70, #8a8377); --text-3: light-dark(#6e675b, #a39b8e); --text-2: light-dark(#4d473e, #c9c2b4); --text: light-dark(#2a2620, #e8e3da); --text-strong: light-dark(#15130f, #f5f1e8);
-    --head-gap: 1.25rem; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; }
+    --head-gap: 1.25rem; --content-max: 1400px; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; }
   html { scroll-behavior: smooth; }
   section, footer { scroll-margin-top: var(--tabbar-h); }
   .tabbar { position: fixed; top: 0; left: 0; right: 0; z-index: 150; opacity: var(--bar-in, 0); transform: translateY(calc((var(--bar-in, 0) - 1) * 100%)); pointer-events: none; height: var(--tabbar-h); display: flex; justify-content: center; gap: 0.25rem; padding: 0 1rem; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
@@ -66,6 +66,15 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .toc a:hover { color: var(--point); padding-left: 0.4rem; }
   .toc a:hover b { color: var(--point); }
   .toc a:hover small { color: var(--text-strong); }
+  .toc a.on, .toc a.on b { color: var(--point); }
+  /* 넓은 화면: 상단 탭바 대신 본문 오른쪽 빈자리에 슬림 목차를 고정(히어로를 지나면 전환) */
+  @media screen and (min-width: 1800px) {
+    :root { --tabbar-h: 0px; }
+    .tabbar { display: none; }
+    html[data-bar] .toc { color-scheme: inherit; background: var(--glass); top: 50%; bottom: auto; right: calc((100vw - var(--content-max)) / 4); width: 11rem; padding: 1rem 1.1rem 0.6rem; opacity: var(--bar-in, 0); transform: translate(50%, -50%); pointer-events: auto; }
+    html[data-bar] .toc a { grid-template-columns: 1.8rem 1fr; font-size: 19px; padding: 0.32rem 0; }
+    html[data-bar] .toc a small { display: none; }
+  }
   /* 한글이 단어 중간에서 끊기지 않게, 긴 URL만 예외로 줄바꿈 */
   body { margin: 0; word-break: keep-all; overflow-wrap: break-word; }
   a { text-decoration: none; color: var(--point); }
@@ -326,7 +335,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   </sc-if>
 
   <!-- ABOUT -->
-  <section id="about" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
+  <section id="about" style="padding:var(--section-y) 3.5rem;max-width:var(--content-max);margin:0 auto;">
     <div class="about-intro">
       <img src="assets/profile-hd.jpg" alt="김성준">
       <div class="about-box">
@@ -373,7 +382,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
 
 
   <!-- SKILLS -->
-  <section id="skills" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
+  <section id="skills" style="padding:var(--section-y) 3.5rem;max-width:var(--content-max);margin:0 auto;">
     <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">SKILLS</h2>
     <div class="skills">
       <div class="skill-row">
@@ -416,7 +425,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   </section>
 
   <!-- WORK / PORTFOLIO -->
-  <section id="work" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
+  <section id="work" style="padding:var(--section-y) 3.5rem;max-width:var(--content-max);margin:0 auto;">
     <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--head-gap);flex-wrap:wrap;gap:1rem;">
       <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 46px; letter-spacing: 0.02em; margin: 0; color: var(--point)">SELECTED WORK</h2>
     </div>
@@ -513,7 +522,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   </section>
 
   <!-- EXPERIENCE & TRAINING (경험·수료·컨퍼런스 모음) -->
-  <section id="experience" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
+  <section id="experience" style="padding:var(--section-y) 3.5rem;max-width:var(--content-max);margin:0 auto;">
     <div class="sec-head">
       <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0; color: var(--point)">EXPERIENCE &amp; TRAINING</h2>
       <button type="button" class="all-toggle {{ expAllCls }}" onclick="{{ toggleExpAll }}" aria-label="{{ expAllLabel }}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="ic-open" d="M4 6l4-4 4 4M4 10l4 4 4-4"/><path class="ic-close" d="M4 2l4 4 4-4M4 14l4-4 4 4"/></svg></button>
@@ -687,7 +696,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
 
 
   <!-- SELF INTRO (full) -->
-  <section id="statement" style="padding:var(--section-y) 3.5rem;max-width:1400px;margin:0 auto;">
+  <section id="statement" style="padding:var(--section-y) 3.5rem;max-width:var(--content-max);margin:0 auto;">
     <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">STATEMENT</h2>
     <div style="display:flex;flex-direction:column;">
 
@@ -1061,6 +1070,7 @@ class Component extends DCLogic {
     });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = bar.lastElementChild;
     bar.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a === current); });
+    document.querySelectorAll('.toc a').forEach(function (a) { a.classList.toggle('on', !!current && a.getAttribute('href') === current.getAttribute('href')); });
     if (current) { var l = current.offsetLeft, r = l + current.offsetWidth; if (l < bar.scrollLeft || r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = l - 16; }
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
