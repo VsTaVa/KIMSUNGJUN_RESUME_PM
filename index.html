@@ -33,7 +33,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d); --hover: light-dark(#f0e6d4, #2a251d);
     --point-line: light-dark(#e7c79a, #4a3d20); --track: light-dark(#cfc6b6, #5b564c); --glass: light-dark(rgba(247,244,238,0.94), rgba(22,20,18,0.94));
     --text-4: light-dark(#857d70, #8a8377); --text-3: light-dark(#6e675b, #a39b8e); --text-2: light-dark(#4d473e, #c9c2b4); --text: light-dark(#2a2620, #e8e3da); --text-strong: light-dark(#15130f, #f5f1e8);
-    --head-gap: 1.25rem; --content-max: 1400px; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; }
+    --head-gap: 1.25rem; --content-max: 1400px; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; --idle-op: 0.4; }
   html { scroll-behavior: smooth; }
   section, footer { scroll-margin-top: var(--tabbar-h); }
   .tabbar { position: fixed; top: 0; left: 0; right: 0; z-index: 150; opacity: var(--bar-in, 0); transform: translateY(calc((var(--bar-in, 0) - 1) * 100%)); pointer-events: none; height: var(--tabbar-h); display: flex; gap: 0.25rem; padding: 0 1rem; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
@@ -73,8 +73,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   @media screen and (min-width: 1800px) {
     :root { --tabbar-h: 0px; }
     .tabbar { display: none; }
-    html[data-bar] .toc { color-scheme: inherit; background: var(--glass); top: var(--section-y); bottom: auto; right: calc((100vw - var(--content-max)) / 4); width: min(14rem, calc((100vw - var(--content-max)) / 2 - 2rem)); padding: 1.3rem 1.4rem 0.8rem; --toc-rest: 0.4; opacity: calc(var(--bar-in, 0) * var(--toc-rest)); transition: opacity 0.3s ease; transform: translateX(50%); pointer-events: auto; }
-    html[data-bar] .toc:hover, html[data-bar] .toc:focus-within { --toc-rest: 1; }
+    html[data-bar] .toc { color-scheme: inherit; background: var(--glass); top: var(--section-y); bottom: auto; right: calc((100vw - var(--content-max)) / 4); width: min(14rem, calc((100vw - var(--content-max)) / 2 - 2rem)); padding: 1.3rem 1.4rem 0.8rem; opacity: calc(var(--bar-in, 0) * var(--idle-op)); transition: opacity 0.3s ease; transform: translateX(50%); pointer-events: auto; }
+    html[data-bar] .toc:hover, html[data-bar] .toc:focus-within { --idle-op: 1; }
     html[data-bar] .toc a { grid-template-columns: 2.2rem 1fr; font-size: 24px; padding: 0.42rem 0; }
     html[data-bar] .toc a small { display: none; }
   }
@@ -155,8 +155,9 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .zoom img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: 0 0; transition: transform 0.08s ease-out; cursor: default; }
   .zoom button { position: absolute; top: 1.25rem; right: 1.25rem; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: var(--text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
   .zoom button svg { width: 16px; height: 16px; }
-  .fab { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 150; display: flex; flex-direction: column; gap: 0.6rem; opacity: var(--bar-in, 0); pointer-events: none; transition: opacity 0.2s ease; }
+  .fab { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 150; display: flex; flex-direction: column; gap: 0.6rem; opacity: calc(var(--bar-in, 0) * var(--idle-op)); pointer-events: none; transition: opacity 0.2s ease; }
   html[data-bar] .fab { pointer-events: auto; }
+  .fab:hover, .fab:focus-within { --idle-op: 1; }
   .fab a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 48px; height: 48px; box-sizing: border-box; color: var(--text); background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 50%; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
   .fab a:hover { color: var(--point); }
   .fab svg { width: 18px; height: 18px; }
