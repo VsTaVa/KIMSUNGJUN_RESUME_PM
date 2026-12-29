@@ -33,7 +33,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d); --hover: light-dark(#f0e6d4, #2a251d);
     --point-line: light-dark(#e7c79a, #4a3d20); --track: light-dark(#cfc6b6, #5b564c); --glass: light-dark(rgba(247,244,238,0.94), rgba(22,20,18,0.94));
     --text-4: light-dark(#857d70, #8a8377); --text-3: light-dark(#6e675b, #a39b8e); --text-2: light-dark(#4d473e, #c9c2b4); --text: light-dark(#2a2620, #e8e3da); --text-strong: light-dark(#15130f, #f5f1e8);
-    --head-gap: 1.25rem; --content-max: 1400px; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; --idle-op: 0.4; }
+    --head-gap: 1.25rem; --content-max: 1400px; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; --idle-op: 0.4; --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
   html { scroll-behavior: smooth; }
   section, footer { scroll-margin-top: var(--tabbar-h); }
   .tabbar { position: fixed; top: 0; left: 0; right: 0; z-index: 150; opacity: var(--bar-in, 0); transform: translateY(calc((var(--bar-in, 0) - 1) * 100%)); pointer-events: none; height: var(--tabbar-h); display: flex; gap: 0.25rem; padding: 0 1rem; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
@@ -61,11 +61,14 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   @keyframes cue-drop { 0% { top: -50%; } 70%, 100% { top: 100%; } }
   @media (prefers-reduced-motion: reduce) { .scroll-cue i::after { animation: none; top: 25%; } }
   .toc p { margin: 0 0 0.6rem; font-size: 11px; font-weight: 500; letter-spacing: 0.32em; color: var(--point); }
-  .toc a { display: grid; grid-template-columns: 2rem 1fr auto; align-items: baseline; padding: 0.42rem 0; font-family: 'Bebas Neue', sans-serif; font-size: 25px; line-height: 1.1; letter-spacing: 0.04em; color: var(--text-strong); transition: color 0.2s ease, padding 0.2s ease; }
+  .toc a { display: grid; grid-template-columns: 2rem 1fr auto; align-items: baseline; padding: 0.42rem 0; font-family: 'Bebas Neue', sans-serif; font-size: 25px; line-height: 1.1; letter-spacing: 0.04em; color: var(--text-strong); transition: color 0.2s ease, filter 0.15s ease; }
+  .toc a span, .toc a small { transition: transform 0.45s var(--ease-out), color 0.2s ease; }
   .toc a + a { border-top: 1px solid var(--line-soft); }
   .toc a b { font-weight: 400; font-size: 14px; color: var(--text-4); letter-spacing: 0.08em; transition: color 0.2s ease; }
   .toc a small { font-family: 'Noto Sans KR', sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.02em; color: var(--text-3); transition: color 0.2s ease; }
-  .toc a:hover { color: var(--point); padding-left: 0.4rem; }
+  .toc a:hover { color: var(--point); }
+  .toc a:hover span, .toc a:hover small { transform: translateX(0.75rem); }
+  .toc a:active { filter: brightness(0.7); transition-duration: 0.05s; }
   .toc a:hover b { color: var(--point); }
   .toc a:hover small { color: var(--text-strong); }
   .toc a.on, .toc a.on b { color: var(--point); }
@@ -101,7 +104,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   /* 열 때: 빠르게 시작해 길게 감속(expo-out) / 닫을 때: 짧고 담백하게 */
   .acc-body { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, visibility 0s 0.28s; }
   .acc-body > div { overflow: hidden; min-height: 0; }
-  .acc-body.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s; }
+  .acc-body.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 0.75s var(--ease-out), opacity 0.45s var(--ease-out), visibility 0s; }
   html.no-anim .acc-body { transition: none; }
   @media (prefers-reduced-motion: reduce) { .acc-body { transition: none; } }
   .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: var(--head-gap); }
@@ -1062,7 +1065,7 @@ class Component extends DCLogic {
       // 연락처는 목차에서 제외(상단 탭바에는 유지)
       bar.querySelectorAll('a:not([href="#contact"])').forEach(function (a, i) {
         var c = document.createElement('a'); c.href = a.getAttribute('href');
-        c.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b>' + a.textContent + '<small>' + (a.dataset.ko || '') + '</small>';
+        c.innerHTML = '<b>' + String(i + 1).padStart(2, '0') + '</b><span>' + a.textContent + '</span><small>' + (a.dataset.ko || '') + '</small>';
         toc.appendChild(c);
       });
       document.body.appendChild(toc);
