@@ -35,7 +35,9 @@ window.toggleTheme = function () {
     --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d);
     --point-line: light-dark(#e7c79a, #4a3d20); --track: light-dark(#cfc6b6, #5b564c); --glass: light-dark(rgba(247,244,238,0.94), rgba(22,20,18,0.94));
     --text-4: light-dark(#857d70, #8a8377); --text-3: light-dark(#6e675b, #a39b8e); --text-2: light-dark(#4d473e, #c9c2b4); --text: light-dark(#2a2620, #e8e3da); --text-strong: light-dark(#15130f, #f5f1e8);
-    --head-gap: 1.25rem; --content-max: 1400px; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; --idle-op: 0.4; --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dim-op: 0.3; }
+    --head-gap: 1.25rem; --content-max: 1400px; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; --idle-op: 0.4; --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dim-op: 0.3;
+    /* 글씨 위계 — 같은 단계는 섹션이 달라도 같은 크기·굵기 */
+    --fs-h2: 40px; --fs-title: 17px; --fw-title: 700; --fs-sub: 15px; --fw-sub: 600; --fs-body: 15px; --fs-body-s: 13px; --fs-label: 12px; --fw-label: 500; }
   html { scroll-behavior: smooth; }
   section, footer { scroll-margin-top: var(--tabbar-h); }
   section { transition: opacity 0.2s ease; }
@@ -123,32 +125,32 @@ window.toggleTheme = function () {
   .skill-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 2rem; padding: 1.5rem 0; }
   .skill-row:first-child { padding-top: 0; }
   .skill-row + .skill-row { border-top: 1px solid var(--line-soft); }
-  .skill-head { margin: 0; display: flex; flex-direction: column; gap: 0.4rem; font-size: 17px; font-weight: 700; color: var(--text-strong); letter-spacing: 0.02em; }
+  .skill-head { margin: 0; display: flex; flex-direction: column; gap: 0.4rem; font-size: var(--fs-title); font-weight: var(--fw-title); color: var(--text-strong); letter-spacing: 0.02em; }
   .skill-head b { font-family: 'Bebas Neue', sans-serif; font-size: 22px; font-weight: 400; line-height: 0.9; color: var(--point); letter-spacing: 0.02em; }
   .skill-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.25rem; }
   .skill-list li { display: flex; flex-direction: column; gap: 0.3rem; padding-left: 0.75rem; border-left: 1px solid var(--line); }
-  .skill-list strong { font-size: 15px; font-weight: 600; color: var(--text-strong); line-height: 1.35; }
-  .skill-list small { font-size: 12.5px; font-weight: 400; color: var(--text-3); line-height: 1.6; }
+  .skill-list strong { font-size: var(--fs-sub); font-weight: var(--fw-sub); color: var(--text-strong); line-height: 1.35; }
+  .skill-list small { font-size: var(--fs-body-s); font-weight: 400; color: var(--text-3); line-height: 1.6; }
   .about-intro { display: grid; grid-template-columns: var(--profile-w) 1fr; gap: var(--about-gap); align-items: stretch; }
   .about-box { display: flex; flex-direction: column; justify-content: center; padding: 2rem 2.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; }
   .about-intro img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 12%; border-radius: 2px; filter: grayscale(0.15); }
   .about-name { margin: 0 0 0.9rem; display: flex; align-items: baseline; gap: 0.75rem; font-size: 22px; font-weight: 700; letter-spacing: 0.02em; color: var(--text-strong); }
-  .about-name span { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; color: var(--text-3); }
-  .about-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: 12.5px; color: var(--text-2); }
-  .about-contact .label { display: inline-block; width: 2em; color: var(--point); font-weight: 700; }
+  .about-name span { font-size: var(--fs-body-s); font-weight: var(--fw-label); letter-spacing: 0.04em; color: var(--text-3); }
+  .about-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: var(--fs-body-s); color: var(--text-2); }
+  .about-contact .label { display: inline-block; width: 2em; color: var(--point); font-weight: var(--fw-label); }
   .about-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: var(--about-gap); }
   .about-card { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 1.5rem 1.6rem 1.25rem; }
-  .about-card h4 { font-size: 17px; font-weight: 700; letter-spacing: 0.04em; color: var(--point); margin: 0 0 0.8rem; }
+  .about-card h4 { font-size: var(--fs-title); font-weight: var(--fw-title); letter-spacing: 0.04em; color: var(--point); margin: 0 0 0.8rem; }
   .about-card ul { list-style: none; margin: 0; padding: 0; }
-  .about-card li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.55rem 0; font-size: 13px; color: var(--text); }
-  .about-card li span + span { order: 2; font-size: 12px; color: var(--text-4); white-space: nowrap; }
+  .about-card li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.55rem 0; font-size: var(--fs-body-s); color: var(--text); }
+  .about-card li span + span { order: 2; font-size: var(--fs-label); color: var(--text-4); white-space: nowrap; }
   .about-card li::after { content: ""; flex: 1; order: 1; min-width: 1rem; border-bottom: 1px dotted var(--line-strong); }
   /* 작은 보조 텍스트: 400 굵기는 어두운 배경에서 획이 흐려져 500으로 */
   /* 이름표가 놓이는 하단 40%는 이미지가 비치지 않게 충분히 어둡게 */
   .card-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 25%, rgba(13,12,11,0.25) 50%, rgba(13,12,11,0.6) 75%, rgba(13,12,11,0.82) 100%); }
   .card-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.35s ease, opacity 0.3s ease; }
   .card-more > div { overflow: hidden; }
-  .card-more p { margin: 0.7rem 0 0; max-width: 34rem; font-size: 13.5px; line-height: 1.6; color: var(--text); }
+  .card-more p { margin: 0.7rem 0 0; max-width: 34rem; font-size: var(--fs-body-s); line-height: 1.6; color: var(--text); }
   .card-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
   .card-cta { flex: 1; display: flex; align-items: flex-start; justify-content: flex-start; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
   .card-cta b { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; color: var(--text-strong); padding-bottom: 0.35rem; border-bottom: 1px solid var(--text-strong); text-shadow: 0 1px 2px var(--bg), 0 0 10px var(--bg); }
@@ -172,22 +174,22 @@ window.toggleTheme = function () {
   .fab-pdf svg { width: 15px; height: 15px; }
   .fab-pdf span { font-size: 9px; font-weight: 700; letter-spacing: 0.06em; }
   .card-tag, .card-period, .card-more p { text-shadow: 0 1px 2px var(--bg), 0 0 10px var(--bg); }
-  .card-tag { display: block; margin-bottom: 0.5rem; line-height: 1.3; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--point); }
+  .card-tag { display: block; margin-bottom: 0.5rem; line-height: 1.3; font-size: var(--fs-label); font-weight: var(--fw-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--point); }
   .card-title { margin: 0; font-family: 'Bebas Neue', sans-serif; font-size: var(--card-title); line-height: 1.05; letter-spacing: 0.01em; color: var(--text-strong); }
   /* 한글은 대체 글꼴이라 글자 높이가 Bebas 대문자(0.71em)보다 큰 0.91em — 비율로 눈높이 맞춤 */
   .card-title.ko { font-size: calc(var(--card-title) * 0.78); }
-  .card-period { font-size: 12.5px; font-weight: 500; color: var(--text); letter-spacing: 0.06em; margin: 0.35rem 0 0; }
+  .card-period { font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text); letter-spacing: 0.06em; margin: 0.35rem 0 0; }
   /* 경험 행: 목차처럼 제목이 밀리고, 옆에 한 줄 요약이 나타남 */
   .exp-left { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 1.25rem; margin-right: 1.5rem; }
-  .exp-title { flex: none; font-size: 17px; font-weight: 500; color: var(--text-strong); transition: transform 0.45s var(--ease-out); }
-  .exp-sum { min-width: 0; font-size: 13px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: transform 0.45s var(--ease-out), opacity 0.25s ease; }
+  .exp-title { flex: none; font-size: var(--fs-title); font-weight: var(--fw-title); color: var(--text-strong); transition: transform 0.45s var(--ease-out); }
+  .exp-sum { min-width: 0; font-size: var(--fs-body-s); color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: transform 0.45s var(--ease-out), opacity 0.25s ease; }
   .intro-title { transition: transform 0.45s var(--ease-out); }
   .exp-row:hover .exp-title, .intro-row:hover .intro-title { transform: translateX(0.75rem); }
   .exp-row:hover .exp-sum { opacity: 1; transform: translateX(0.75rem); }
   .exp-row:active .exp-title, .intro-row:active .intro-title { filter: brightness(0.7); }
   .exp-row:has(+ .acc-body.is-open) .exp-sum { display: none; }
   @media (hover: none) { .exp-sum { display: none; } }
-  .row-date { font-size: 12px; font-weight: 500; color: var(--text-3); }
+  .row-date { font-size: var(--fs-label); font-weight: var(--fw-label); color: var(--text-3); }
   /* 세로 화면(모바일) — 인라인 스타일을 덮어야 해서 !important */
   @media screen and (orientation: portrait) {
     .tabbar { opacity: 1; transform: none; pointer-events: auto; }
@@ -322,9 +324,9 @@ window.toggleTheme = function () {
     <div class="modal-bg" onclick="{{ closeProjectBg }}" style="display:flex;position:fixed;inset:0;z-index:200;background:rgba(6,5,5,0.85);backdrop-filter:blur(6px);padding:4vh 4vw;align-items:flex-start;justify-content:center;">
       <article id="project-modal" tabindex="-1" onclick="{{ stopClick }}" style="outline:none;position:relative;display:flex;flex-direction:column;width:100%;max-width:900px;max-height:92vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--point);border-radius:3px;padding:2.75rem 2.5rem 3rem;box-shadow:0 30px 80px rgba(0,0,0,0.6);box-sizing:border-box;">
         <button onclick="{{ closeProject }}" aria-label="닫기" style="position:absolute;top:1rem;right:1rem;width:34px;height:34px;border:1px solid var(--line);background:var(--surface-2);border-radius:50%;cursor:pointer;font-size:13px;color:var(--text-2);">✕</button>
-        <p style="order:-2;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:var(--point);margin:0 0 0.5rem;">{{ modalMeta }}</p>
+        <p style="order:-2;font-size:var(--fs-label);font-weight:var(--fw-label);text-transform:uppercase;letter-spacing:0.12em;color:var(--point);margin:0 0 0.5rem;">{{ modalMeta }}</p>
         <h3 style="order:-2;font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--text-strong);margin:0 0 1rem;letter-spacing:0.01em;">{{ modalTitle }}</h3>
-        <p style="font-size:14px;color:var(--text-2);line-height:1.9;margin:0 0 1.25rem;white-space:pre-line;">{{ modalDesc }}</p>
+        <p style="font-size:var(--fs-body);color:var(--text-2);line-height:1.9;margin:0 0 1.25rem;white-space:pre-line;">{{ modalDesc }}</p>
         <div style="margin-bottom:2rem;">
           <a href="{{ modalLink }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--point);border-bottom:1px solid var(--point-line);padding-bottom:1px;">{{ modalLinkText }} ↗</a>
           <sc-if value="{{ modalHasLink2 }}" hint-placeholder-val="{{ false }}">
@@ -345,10 +347,10 @@ window.toggleTheme = function () {
         </div>
         <sc-if value="{{ modalHasList }}" hint-placeholder-val="{{ false }}">
           <div style="margin-top:2rem;border-top:1px solid var(--line);padding-top:1.5rem;">
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.9rem;">{{ modalListTitle }}</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.9rem;">{{ modalListTitle }}</p>
             <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.55rem;">
               <sc-for list="{{ modalList }}" as="lk" hint-placeholder-count="3">
-                <li><a href="{{ lk.url }}" target="_blank" rel="noopener" style="font-size:13px;color:var(--text-2);line-height:1.55;">{{ lk.title }} ↗</a></li>
+                <li><a href="{{ lk.url }}" target="_blank" rel="noopener" style="font-size:var(--fs-body-s);color:var(--text-2);line-height:1.55;">{{ lk.title }} ↗</a></li>
               </sc-for>
             </ul>
           </div>
@@ -368,9 +370,9 @@ window.toggleTheme = function () {
     <div class="about-intro">
       <img src="assets/profile-hd.jpg" alt="김성준">
       <div class="about-box">
-        <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">ABOUT</h2>
+        <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: var(--fs-h2); letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">ABOUT</h2>
         <p class="about-name">김성준<span>콘텐츠 마케터</span></p>
-        <p style="font-size: 15px; color: var(--text); line-height: 1.95; max-width: 640px; margin: 0 0 1.5rem">전하고 싶은 메시지를 먼저 정하고, 그에 맞는 형식을 찾아 콘텐츠를 만들어 왔습니다. 대학 미디어센터에서 20편 이상의 영상 콘텐츠를 제작했고, 졸업 발표에서는 "AI 시대일수록 인간의 변칙성에 집중해야 한다"는 생각을 전했습니다. 영상·그래픽·3D 경험을 바탕으로 브랜드 메시지에 맞는 형식을 찾아 직접 만들고 개선하는 콘텐츠 마케터가 되겠습니다.</p>
+        <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.95; max-width: 640px; margin: 0 0 1.5rem">전하고 싶은 메시지를 먼저 정하고, 그에 맞는 형식을 찾아 콘텐츠를 만들어 왔습니다. 대학 미디어센터에서 20편 이상의 영상 콘텐츠를 제작했고, 졸업 발표에서는 "AI 시대일수록 인간의 변칙성에 집중해야 한다"는 생각을 전했습니다. 영상·그래픽·3D 경험을 바탕으로 브랜드 메시지에 맞는 형식을 찾아 직접 만들고 개선하는 콘텐츠 마케터가 되겠습니다.</p>
         <ul class="about-contact">
           <li><span class="label">M.</span>010-2120-8304</li>
           <li><span class="label">E.</span>ksb3804k@naver.com</li>
@@ -412,7 +414,7 @@ window.toggleTheme = function () {
 
   <!-- SKILLS -->
   <section id="skills" style="padding:var(--section-y) 3.5rem;max-width:var(--content-max);margin:0 auto;">
-    <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">SKILLS</h2>
+    <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: var(--fs-h2); letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">SKILLS</h2>
     <div class="skills">
       <div class="skill-row">
         <h4 class="skill-head"><b>01</b>콘텐츠 제작</h4>
@@ -456,7 +458,7 @@ window.toggleTheme = function () {
   <!-- WORK / PORTFOLIO -->
   <section id="work" style="padding:var(--section-y) 3.5rem;max-width:var(--content-max);margin:0 auto;">
     <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--head-gap);flex-wrap:wrap;gap:1rem;">
-      <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 46px; letter-spacing: 0.02em; margin: 0; color: var(--point)">SELECTED WORK</h2>
+      <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: var(--fs-h2); letter-spacing: 0.02em; margin: 0; color: var(--point)">SELECTED WORK</h2>
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
@@ -553,26 +555,26 @@ window.toggleTheme = function () {
   <!-- EXPERIENCE & TRAINING (경험·수료·컨퍼런스 모음) -->
   <section id="experience" style="padding:var(--section-y) 3.5rem;max-width:var(--content-max);margin:0 auto;">
     <div class="sec-head">
-      <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0; color: var(--point)">EXPERIENCE &amp; TRAINING</h2>
+      <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: var(--fs-h2); letter-spacing: 0.02em; margin: 0; color: var(--point)">EXPERIENCE &amp; TRAINING</h2>
       <button type="button" class="all-toggle {{ expAllCls }}" onclick="{{ toggleExpAll }}" aria-label="{{ expAllLabel }}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="ic-open" d="M4 6l4-4 4 4M4 10l4 4 4-4"/><path class="ic-close" d="M4 2l4 4 4-4M4 14l4-4 4 4"/></svg></button>
     </div>
     <div style="display:flex;flex-direction:column;">
 
       <div style="border-bottom:1px solid var(--line-soft);">
         <div class="exp-row" onclick="{{ toggleExpExhibit }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
-          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">경험</span><span class="exp-title">졸업 작품 전시회 운영</span><span class="exp-sum">졸업 전시 공간 구성 · 현수막 제작 · 현장 운영</span></div>
+          <div class="exp-left"><span style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: var(--fw-label)">경험</span><span class="exp-title">졸업 작품 전시회 운영</span><span class="exp-sum">졸업 전시 공간 구성 · 현수막 제작 · 현장 운영</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2024.08 — 2024.12</span><span class="acc-ic" style="color:var(--text-4);">{{ expExhibitIcon }}</span></div>
         </div>
         <div class="acc-body {{ expExhibitCls }}"><div>
           <div style="max-width:760px;">
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
-            <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">졸업 작품 전시를 위한 공간 구성 및 운영을 담당하며, 작품이 효과적으로 전달될 수 있도록 전시 환경을 기획하고 준비했습니다.</p>
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 시도들</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
+            <p style="font-size:var(--fs-body-s);color:var(--text);line-height:1.85;margin:0 0 1.25rem;">졸업 작품 전시를 위한 공간 구성 및 운영을 담당하며, 작품이 효과적으로 전달될 수 있도록 전시 환경을 기획하고 준비했습니다.</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 시도들</p>
             <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:0;">
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>졸업 작품의 분위기와 주제를 고려한 현수막 및 시각물 제작</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>전시 공간 동선 및 작품 배치 관리</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>전시 준비 과정에서 일정 조율 및 현장 운영 경험</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">4.</span>작품을 단순히 배치하는 것을 넘어, 관람자에게 전달되는 경험과 분위기를 함께 고려하며 전시를 구성</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>졸업 작품의 분위기와 주제를 고려한 현수막 및 시각물 제작</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>전시 공간 동선 및 작품 배치 관리</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>전시 준비 과정에서 일정 조율 및 현장 운영 경험</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">4.</span>작품을 단순히 배치하는 것을 넘어, 관람자에게 전달되는 경험과 분위기를 함께 고려하며 전시를 구성</li>
             </ul>
           </div>
         </div></div>
@@ -580,17 +582,17 @@ window.toggleTheme = function () {
 
       <div style="border-bottom:1px solid var(--line-soft);">
         <div class="exp-row" onclick="{{ toggleExpTa }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
-          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">경험</span><span class="exp-title">TA (강의 실습 조교)</span><span class="exp-sum">실습 수업 지원, 툴 사용법·과제 개별 피드백</span></div>
+          <div class="exp-left"><span style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: var(--fw-label)">경험</span><span class="exp-title">TA (강의 실습 조교)</span><span class="exp-sum">실습 수업 지원, 툴 사용법·과제 개별 피드백</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2024.08 — 2024.12</span><span class="acc-ic" style="color:var(--text-4);">{{ expTaIcon }}</span></div>
         </div>
         <div class="acc-body {{ expTaCls }}"><div>
           <div style="max-width:760px;">
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
-            <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">대학교 시절, 교수님의 조교(TA)로 활동하며, 실습 수업을 지원한 경험이 있습니다.</p>
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 시도들</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
+            <p style="font-size:var(--fs-body-s);color:var(--text);line-height:1.85;margin:0 0 1.25rem;">대학교 시절, 교수님의 조교(TA)로 활동하며, 실습 수업을 지원한 경험이 있습니다.</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 시도들</p>
             <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:0;">
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>강의 내용을 따라오기 어려워하는 학생들에게 툴 사용법과 과제를 이해하기 쉽게 설명하고, 개인별 피드백을 제공하며 학습효과를 높이고자 했습니다.</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>복잡한 기술적 내용을 단순화하여 전달하는 능력, 그리고 상대방의 이해도를 고려한 커뮤니케이션 역량을 기를 수 있었습니다.</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>강의 내용을 따라오기 어려워하는 학생들에게 툴 사용법과 과제를 이해하기 쉽게 설명하고, 개인별 피드백을 제공하며 학습효과를 높이고자 했습니다.</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>복잡한 기술적 내용을 단순화하여 전달하는 능력, 그리고 상대방의 이해도를 고려한 커뮤니케이션 역량을 기를 수 있었습니다.</li>
             </ul>
           </div>
         </div></div>
@@ -598,21 +600,21 @@ window.toggleTheme = function () {
 
       <div style="border-bottom:1px solid var(--line-soft);">
         <div class="exp-row" onclick="{{ toggleExpCrowd }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
-          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">경험</span><span class="exp-title">한국디자인진흥원 · OCR 데이터 구축</span><span class="exp-sum">OCR 기반 AI 학습 데이터 제작·검수 외주</span></div>
+          <div class="exp-left"><span style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: var(--fw-label)">경험</span><span class="exp-title">한국디자인진흥원 · OCR 데이터 구축</span><span class="exp-sum">OCR 기반 AI 학습 데이터 제작·검수 외주</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2021.09 — 2021.12</span><span class="acc-ic" style="color:var(--text-4);">{{ expCrowdIcon }}</span></div>
         </div>
         <div class="acc-body {{ expCrowdCls }}"><div>
           <div style="max-width:760px;">
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">프로젝트 간단 설명</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">프로젝트 간단 설명</p>
             <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:0 0 1.25rem;">
-              <li style="font-size:13px;color:var(--text);padding-left:1rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--text-4);">—</span>한국디자인진흥원에서 진행한 인공지능 학습용 데이터 구축 사업에 참여하여, OCR 기반 AI 학습 데이터를 제작하는 외주 프로젝트를 수행했습니다.</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--text-4);">—</span>데이터 정제 및 가공 과정을 경험하며, 인공지능이 데이터를 학습하는 구조와 제작 프로세스에 대해 이해할 수 있었습니다.</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--text-4);">—</span>한국디자인진흥원에서 진행한 인공지능 학습용 데이터 구축 사업에 참여하여, OCR 기반 AI 학습 데이터를 제작하는 외주 프로젝트를 수행했습니다.</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--text-4);">—</span>데이터 정제 및 가공 과정을 경험하며, 인공지능이 데이터를 학습하는 구조와 제작 프로세스에 대해 이해할 수 있었습니다.</li>
             </ul>
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 시도들</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 시도들</p>
             <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:0;">
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>OCR 인공지능 학습용 데이터 제작 및 검수</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>데이터 정제 및 AI 학습 구조 프로세스 이해</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>반복적인 데이터 가공 과정 속에서 정확성과 일관성의 중요성 경험</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>OCR 인공지능 학습용 데이터 제작 및 검수</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>데이터 정제 및 AI 학습 구조 프로세스 이해</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>반복적인 데이터 가공 과정 속에서 정확성과 일관성의 중요성 경험</li>
             </ul>
           </div>
         </div></div>
@@ -620,102 +622,102 @@ window.toggleTheme = function () {
 
       <div style="border-bottom:1px solid var(--line-soft);">
         <div class="exp-row" onclick="{{ toggleCrsNews }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
-          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span class="exp-title">2022 겨울 대학언론강화</span><span class="exp-sum">미디어·사회 이슈를 보는 관점과 취재 방법 학습</span></div>
+          <div class="exp-left"><span style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: var(--fw-label)">수료</span><span class="exp-title">2022 겨울 대학언론강화</span><span class="exp-sum">미디어·사회 이슈를 보는 관점과 취재 방법 학습</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2022.01.17 — 2022.01.21</span><span class="acc-ic" style="color:var(--text-4);">{{ crsNewsIcon }}</span></div>
         </div>
         <div class="acc-body {{ crsNewsCls }}"><div>
           <div style="max-width:760px;">
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
-            <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">'2022 겨울 대학언론강화'에 참여하여, 미디어와 사회 이슈를 바라보는 다양한 관점과 커뮤니케이션 방식에 대해 학습했습니다.</p>
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 내용들</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
+            <p style="font-size:var(--fs-body-s);color:var(--text);line-height:1.85;margin:0 0 1.25rem;">'2022 겨울 대학언론강화'에 참여하여, 미디어와 사회 이슈를 바라보는 다양한 관점과 커뮤니케이션 방식에 대해 학습했습니다.</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 내용들</p>
             <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:0 0 1.25rem;">
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>민주언론시민연합에서 진행하는 2022 겨울 대학언론강화 과정을 수료했습니다.</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>취재방법, 취재일지 작성법, 인터뷰, 레이아웃과 편집 등 전 과정을 수료했습니다.</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>민주언론시민연합에서 진행하는 2022 겨울 대학언론강화 과정을 수료했습니다.</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>취재방법, 취재일지 작성법, 인터뷰, 레이아웃과 편집 등 전 과정을 수료했습니다.</li>
             </ul>
-            <a href="https://www.ccdm.or.kr/notice/307618" target="_blank" style="font-size:12px;color:var(--point);">과정 안내 보기 →</a>
+            <a href="https://www.ccdm.or.kr/notice/307618" target="_blank" style="font-size:var(--fs-label);color:var(--point);">과정 안내 보기 →</a>
           </div>
         </div></div>
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
         <div class="exp-row" onclick="{{ toggleCrsIt }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
-          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span class="exp-title">미디어 관련 IT전문가 양성</span><span class="exp-sum">모션그래픽·영상 편집 기반 디자인 실무 교육</span></div>
+          <div class="exp-left"><span style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: var(--fw-label)">수료</span><span class="exp-title">미디어 관련 IT전문가 양성</span><span class="exp-sum">모션그래픽·영상 편집 기반 디자인 실무 교육</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2021.10.01 — 2021.12.22</span><span class="acc-ic" style="color:var(--text-4);">{{ crsItIcon }}</span></div>
         </div>
         <div class="acc-body {{ crsItCls }}"><div>
           <div style="max-width:760px;">
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
-            <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">구로구청에서 진행한 '미디어 관련 IT전문가 양성 사업' 교육 과정에 참여하여, 모션그래픽 및 영상 편집 기반의 디자인 실무를 학습했습니다.</p>
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 내용들</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
+            <p style="font-size:var(--fs-body-s);color:var(--text);line-height:1.85;margin:0 0 1.25rem;">구로구청에서 진행한 '미디어 관련 IT전문가 양성 사업' 교육 과정에 참여하여, 모션그래픽 및 영상 편집 기반의 디자인 실무를 학습했습니다.</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 내용들</p>
             <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:0 0 1.25rem;">
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>모션그래픽 및 영상 편집 툴의 기초 활용 학습</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>시각적 전달력과 정보 구성 방식에 대한 이해</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>디자인 작업 과정에서 영상과 그래픽의 흐름을 고려하는 시각 경험</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">4.</span>영상·모션그래픽 기반 콘텐츠 제작 역량의 기초 마련</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>모션그래픽 및 영상 편집 툴의 기초 활용 학습</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>시각적 전달력과 정보 구성 방식에 대한 이해</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>디자인 작업 과정에서 영상과 그래픽의 흐름을 고려하는 시각 경험</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">4.</span>영상·모션그래픽 기반 콘텐츠 제작 역량의 기초 마련</li>
             </ul>
-            <a href="https://www.guro.go.kr/www/selectBbsNttView.do?bbsNo=662&amp;nttNo=108370&amp;&amp;pageUnit=10&amp;searchCnd=CN&amp;searchKrwd=%EC%B7%A8%EC%97%85&amp;key=1790&amp;pageIndex=17" target="_blank" style="font-size:12px;color:var(--point);">사업 공고 보기 →</a>
+            <a href="https://www.guro.go.kr/www/selectBbsNttView.do?bbsNo=662&amp;nttNo=108370&amp;&amp;pageUnit=10&amp;searchCnd=CN&amp;searchKrwd=%EC%B7%A8%EC%97%85&amp;key=1790&amp;pageIndex=17" target="_blank" style="font-size:var(--fs-label);color:var(--point);">사업 공고 보기 →</a>
           </div>
         </div></div>
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
         <div class="exp-row" onclick="{{ toggleCrsYouth }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
-          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span class="exp-title">2019 구로구 청년 중소기업 체험</span><span class="exp-sum">중소기업 현장 탐방과 현직자 진로 탐색</span></div>
+          <div class="exp-left"><span style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: var(--fw-label)">수료</span><span class="exp-title">2019 구로구 청년 중소기업 체험</span><span class="exp-sum">중소기업 현장 탐방과 현직자 진로 탐색</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2019.06.24 — 2019.06.26</span><span class="acc-ic" style="color:var(--text-4);">{{ crsYouthIcon }}</span></div>
         </div>
         <div class="acc-body {{ crsYouthCls }}"><div>
           <div style="max-width:760px;">
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
-            <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">구로구에서 진행한 '청년 중소기업 탐방 체험' 프로그램에 참여하여, 다양한 산업 현장과 기업 문화를 경험하고 취업 및 진로에 대한 시야를 넓힐 수 있었습니다.</p>
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 시도들</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
+            <p style="font-size:var(--fs-body-s);color:var(--text);line-height:1.85;margin:0 0 1.25rem;">구로구에서 진행한 '청년 중소기업 탐방 체험' 프로그램에 참여하여, 다양한 산업 현장과 기업 문화를 경험하고 취업 및 진로에 대한 시야를 넓힐 수 있었습니다.</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 시도들</p>
             <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:0 0 1.25rem;">
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>기업 탐방과 현직자 특강을 통해 실제 산업 현장의 업무 방식과 직무 환경을 이해하고자 했습니다.</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>취업 전략 및 청년 고용 정책 관련 프로그램에 참여하며, 진로 방향성과 사회 진출 과정에 대해 고민하는 계기를 가졌습니다.</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>다양한 사람들과의 활동 및 커뮤니케이션을 통해 협업과 사회적 소통의 중요성을 경험했습니다.</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>기업 탐방과 현직자 특강을 통해 실제 산업 현장의 업무 방식과 직무 환경을 이해하고자 했습니다.</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>취업 전략 및 청년 고용 정책 관련 프로그램에 참여하며, 진로 방향성과 사회 진출 과정에 대해 고민하는 계기를 가졌습니다.</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>다양한 사람들과의 활동 및 커뮤니케이션을 통해 협업과 사회적 소통의 중요성을 경험했습니다.</li>
             </ul>
-            <a href="https://www.guro.go.kr/bbs/selectBbsNttView.do?bbsNo=662&amp;nttNo=57044&amp;&amp;pageUnit=10&amp;key=3477&amp;pageIndex=618" target="_blank" style="font-size:12px;color:var(--point);">사업 공고 보기 →</a>
+            <a href="https://www.guro.go.kr/bbs/selectBbsNttView.do?bbsNo=662&amp;nttNo=57044&amp;&amp;pageUnit=10&amp;key=3477&amp;pageIndex=618" target="_blank" style="font-size:var(--fs-label);color:var(--point);">사업 공고 보기 →</a>
           </div>
         </div></div>
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
         <div class="exp-row" onclick="{{ toggleCrsAicon }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
-          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">컨퍼런스</span><span class="exp-title">C2C 2025: GAME AICON SEOUL</span><span class="exp-sum">AI가 바꾸는 게임 제작 파이프라인 학습</span></div>
+          <div class="exp-left"><span style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: var(--fw-label)">컨퍼런스</span><span class="exp-title">C2C 2025: GAME AICON SEOUL</span><span class="exp-sum">AI가 바꾸는 게임 제작 파이프라인 학습</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2025.06.03 — 2025.06.04</span><span class="acc-ic" style="color:var(--text-4);">{{ crsAiconIcon }}</span></div>
         </div>
         <div class="acc-body {{ crsAiconCls }}"><div>
           <div style="max-width:760px;">
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
-            <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">'C2C 2025: GAME AICON SEOUL' 컨퍼런스에 참여하여, AI 기술이 게임 산업과 제작 파이프라인에 미치는 변화와 가능성에 대해 학습했습니다.</p>
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 시도들</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
+            <p style="font-size:var(--fs-body-s);color:var(--text);line-height:1.85;margin:0 0 1.25rem;">'C2C 2025: GAME AICON SEOUL' 컨퍼런스에 참여하여, AI 기술이 게임 산업과 제작 파이프라인에 미치는 변화와 가능성에 대해 학습했습니다.</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 시도들</p>
             <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:0 0 1.25rem;">
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>생성형 AI와 게임 제작 프로세스 변화에 대한 강연 청취</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>AI 기술이 콘텐츠 생산과 개발 파이프라인에 활용되는 사례 학습</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>기술 발전 속에서 창작자의 역할과 방향성에 대해 고민하는 계기 경험</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">4.</span>AI를 단순 생성 도구가 아닌, 작업 구조와 제작 효율을 설계하는 관점으로 바라보게 된 경험</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>생성형 AI와 게임 제작 프로세스 변화에 대한 강연 청취</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>AI 기술이 콘텐츠 생산과 개발 파이프라인에 활용되는 사례 학습</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>기술 발전 속에서 창작자의 역할과 방향성에 대해 고민하는 계기 경험</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">4.</span>AI를 단순 생성 도구가 아닌, 작업 구조와 제작 효율을 설계하는 관점으로 바라보게 된 경험</li>
             </ul>
-            <a href="https://www.gameaicon.com/" target="_blank" style="font-size:12px;color:var(--point);">행사 페이지 보기 →</a>
+            <a href="https://www.gameaicon.com/" target="_blank" style="font-size:var(--fs-label);color:var(--point);">행사 페이지 보기 →</a>
           </div>
         </div></div>
       </div>
 
       <div>
         <div class="exp-row" onclick="{{ toggleCrsMedia23 }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
-          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">컨퍼런스</span><span class="exp-title">미디어의 미래 컨퍼런스 2023</span><span class="exp-sum">AI·디지털 미디어가 바꾸는 창작 환경 학습</span></div>
+          <div class="exp-left"><span style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: var(--fw-label)">컨퍼런스</span><span class="exp-title">미디어의 미래 컨퍼런스 2023</span><span class="exp-sum">AI·디지털 미디어가 바꾸는 창작 환경 학습</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2023.08.24 — 2023.08.25</span><span class="acc-ic" style="color:var(--text-4);">{{ crsMedia23Icon }}</span></div>
         </div>
         <div class="acc-body {{ crsMedia23Cls }}"><div>
           <div style="max-width:760px;">
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
-            <p style="font-size:13px;color:var(--text);line-height:1.85;margin:0 0 1.25rem;">'2023 미디어의 미래 컨퍼런스'에 참여하여, AI와 디지털 미디어 기술이 창작 환경과 산업 구조에 어떤 변화를 만들어가고 있는지에 대해 학습했습니다.</p>
-            <p style="font-size:12px;color:var(--point);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 내용들</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">경험 간단 설명</p>
+            <p style="font-size:var(--fs-body-s);color:var(--text);line-height:1.85;margin:0 0 1.25rem;">'2023 미디어의 미래 컨퍼런스'에 참여하여, AI와 디지털 미디어 기술이 창작 환경과 산업 구조에 어떤 변화를 만들어가고 있는지에 대해 학습했습니다.</p>
+            <p style="font-size:var(--fs-label);color:var(--point);font-weight:var(--fw-label);letter-spacing:0.06em;text-transform:uppercase;margin:0 0 0.5rem;">주 내용들</p>
             <ul style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin:0 0 1.25rem;">
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>AI 기술과 미디어 산업의 변화 흐름에 대한 강연 청취</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>생성형 AI와 콘텐츠 제작 방식 변화에 대한 이해</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>기술 발전 속에서 창작자의 역할과 방향성에 대해 고민하는 계기 경험</li>
-              <li style="font-size:13px;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">4.</span>단순한 기술 활용을 넘어, AI를 어떻게 창작 과정에 연결할 수 있을지에 대한 관점 확장</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">1.</span>AI 기술과 미디어 산업의 변화 흐름에 대한 강연 청취</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">2.</span>생성형 AI와 콘텐츠 제작 방식 변화에 대한 이해</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">3.</span>기술 발전 속에서 창작자의 역할과 방향성에 대해 고민하는 계기 경험</li>
+              <li style="font-size:var(--fs-body-s);color:var(--text);padding-left:1.4rem;position:relative;line-height:1.85;"><span style="position:absolute;left:0;color:var(--point);font-weight:700;">4.</span>단순한 기술 활용을 넘어, AI를 어떻게 창작 과정에 연결할 수 있을지에 대한 관점 확장</li>
             </ul>
-            <a href="https://www.mediafuture.kr/event/history/history-2023.html" target="_blank" style="font-size:12px;color:var(--point);">행사 페이지 보기 →</a>
+            <a href="https://www.mediafuture.kr/event/history/history-2023.html" target="_blank" style="font-size:var(--fs-label);color:var(--point);">행사 페이지 보기 →</a>
           </div>
         </div></div>
       </div>
@@ -726,22 +728,22 @@ window.toggleTheme = function () {
 
   <!-- SELF INTRO (full) -->
   <section id="statement" style="padding:var(--section-y) 3.5rem;max-width:var(--content-max);margin:0 auto;">
-    <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: 40px; letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">STATEMENT</h2>
+    <h2 style="font-family: 'Bebas Neue',sans-serif; font-size: var(--fs-h2); letter-spacing: 0.02em; margin: 0 0 var(--head-gap); color: var(--point)">STATEMENT</h2>
     <div style="display:flex;flex-direction:column;">
 
       <div style="border-bottom:1px solid var(--line-soft);padding:1.1rem 0;">
         <div class="intro-row" onclick="{{ toggleIntro1 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;">
           <div>
-            <p style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: 500">성장 과정 및 지원 동기</p>
-            <p class="intro-title" style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"감정과 이야기를 전하고, 오래 기억되는 콘텐츠를 만드는 마케터"</p>
+            <p style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: var(--fw-label)">성장 과정 및 지원 동기</p>
+            <p class="intro-title" style="font-size: var(--fs-title); font-weight: var(--fw-title); color: var(--text-strong); margin: 0">"감정과 이야기를 전하고, 오래 기억되는 콘텐츠를 만드는 마케터"</p>
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro1Icon }}</span>
         </div>
         <div class="acc-body {{ intro1Cls }}"><div>
           <div style="padding-top:1.25rem;max-width:680px;">
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">저는 콘텐츠가 단순한 결과물이 아닌, 감정과 이야기를 전달하는 매개체라고 생각합니다. 이러한 관점은 건축가를 꿈꾸던 어린 시절에 시작되었습니다. 가우디의 건축을 동경하며, 한 사람의 생각이 형태가 되어 오랜 시간 많은 사람에게 전해진다는 점에 끌렸습니다.</p>
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">생각을 전하는 일에 대한 관심은 광고기획자라는 목표로 이어져 신문방송학 전공으로 입학했습니다. 이후 대학 언론에서 편집을 배우며 직접 표현하는 일에 매력을 느꼈고, 디지털콘텐츠를 전공하며 영상, 그래픽, 3D로 표현의 폭을 넓혔습니다. 형식은 계속 달라졌지만, 제 생각을 콘텐츠로 전한다는 큰 틀은 변하지 않았습니다.</p>
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0">이전까지는 제가 하고 싶은 이야기를 주로 만들었습니다. 그러나 작업을 이어 가며, 콘텐츠는 그것을 필요로 하는 사람과 만날 때 완성된다는 것을 깨달았습니다. 이제는 브랜드의 이야기를 필요한 사람에게 전하고, 오래 기억되게 만드는 콘텐츠 마케터로 성장하고 싶어 지원했습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">저는 콘텐츠가 단순한 결과물이 아닌, 감정과 이야기를 전달하는 매개체라고 생각합니다. 이러한 관점은 건축가를 꿈꾸던 어린 시절에 시작되었습니다. 가우디의 건축을 동경하며, 한 사람의 생각이 형태가 되어 오랜 시간 많은 사람에게 전해진다는 점에 끌렸습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">생각을 전하는 일에 대한 관심은 광고기획자라는 목표로 이어져 신문방송학 전공으로 입학했습니다. 이후 대학 언론에서 편집을 배우며 직접 표현하는 일에 매력을 느꼈고, 디지털콘텐츠를 전공하며 영상, 그래픽, 3D로 표현의 폭을 넓혔습니다. 형식은 계속 달라졌지만, 제 생각을 콘텐츠로 전한다는 큰 틀은 변하지 않았습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0">이전까지는 제가 하고 싶은 이야기를 주로 만들었습니다. 그러나 작업을 이어 가며, 콘텐츠는 그것을 필요로 하는 사람과 만날 때 완성된다는 것을 깨달았습니다. 이제는 브랜드의 이야기를 필요한 사람에게 전하고, 오래 기억되게 만드는 콘텐츠 마케터로 성장하고 싶어 지원했습니다.</p>
           </div>
         </div></div>
       </div>
@@ -749,17 +751,17 @@ window.toggleTheme = function () {
       <div style="border-bottom:1px solid var(--line-soft);padding:1.1rem 0;">
         <div class="intro-row" onclick="{{ toggleIntro2 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;">
           <div>
-            <p style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: 500">강점과 경력 사항</p>
-            <p class="intro-title" style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"원리를 이해하고, 상대의 언어로 전하는 콘텐츠 마케터"</p>
+            <p style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: var(--fw-label)">강점과 경력 사항</p>
+            <p class="intro-title" style="font-size: var(--fs-title); font-weight: var(--fw-title); color: var(--text-strong); margin: 0">"원리를 이해하고, 상대의 언어로 전하는 콘텐츠 마케터"</p>
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro2Icon }}</span>
         </div>
         <div class="acc-body {{ intro2Cls }}"><div>
           <div style="padding-top:1.25rem;max-width:680px;">
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">저의 가장 큰 강점은 이해한 것을 상대에게 맞게 풀어내는 능력입니다. 저는 새로운 것을 접할 때 결과물보다 작동 원리를 먼저 파악하며, 이를 바탕으로 문제의 원인을 찾고 쉽게 설명하는 힘을 길러왔습니다.</p>
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">이러한 강점은 대학 언론기구 미디어센터에서 시작되었습니다. 신입생 시절 학교 기구를 몰라 헤맨 경험을 바탕으로 학생사회 소개 영상을 기획했고, 딱딱한 정보를 캐릭터 애니메이션으로 풀어냈습니다. 공개 후 신입생들에게 학교를 이해하는 데 도움이 되었다는 이야기를 들었습니다.</p>
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">팀 프로젝트 'M.O.L.'에서는 이 강점을 협업에 활용했습니다. 2D 캐릭터와 3D 배경이 어색하게 섞이는 원인을 찾아 질감과 빛을 조정했고, 팀원들과 의견을 조율하며 하나의 분위기로 맞췄습니다. 인턴과 TA 활동에서도 작업 순서를 제안하고 어려운 내용을 쉽게 설명하며, 상대의 이해도에 맞춰 소통하는 방법을 익혔습니다.</p>
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0">이처럼 원리를 이해하고 쉽게 전하는 경험을 바탕으로, 브랜드의 메시지를 고객이 공감할 수 있는 콘텐츠로 만들겠습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">저의 가장 큰 강점은 이해한 것을 상대에게 맞게 풀어내는 능력입니다. 저는 새로운 것을 접할 때 결과물보다 작동 원리를 먼저 파악하며, 이를 바탕으로 문제의 원인을 찾고 쉽게 설명하는 힘을 길러왔습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">이러한 강점은 대학 언론기구 미디어센터에서 시작되었습니다. 신입생 시절 학교 기구를 몰라 헤맨 경험을 바탕으로 학생사회 소개 영상을 기획했고, 딱딱한 정보를 캐릭터 애니메이션으로 풀어냈습니다. 공개 후 신입생들에게 학교를 이해하는 데 도움이 되었다는 이야기를 들었습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">팀 프로젝트 'M.O.L.'에서는 이 강점을 협업에 활용했습니다. 2D 캐릭터와 3D 배경이 어색하게 섞이는 원인을 찾아 질감과 빛을 조정했고, 팀원들과 의견을 조율하며 하나의 분위기로 맞췄습니다. 인턴과 TA 활동에서도 작업 순서를 제안하고 어려운 내용을 쉽게 설명하며, 상대의 이해도에 맞춰 소통하는 방법을 익혔습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0">이처럼 원리를 이해하고 쉽게 전하는 경험을 바탕으로, 브랜드의 메시지를 고객이 공감할 수 있는 콘텐츠로 만들겠습니다.</p>
           </div>
         </div></div>
       </div>
@@ -767,17 +769,17 @@ window.toggleTheme = function () {
       <div style="border-bottom:1px solid var(--line-soft);padding:1.1rem 0;">
         <div class="intro-row" onclick="{{ toggleIntro3 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;">
           <div>
-            <p style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: 500">AI 시대, 인간의 강점에 대한 고찰</p>
-            <p class="intro-title" style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"AI를 잘 쓰는 사람은 프롬프트를 잘 쓰는 사람이 아니라, 방향성을 디렉팅하는 사람이다"</p>
+            <p style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: var(--fw-label)">AI 시대, 인간의 강점에 대한 고찰</p>
+            <p class="intro-title" style="font-size: var(--fs-title); font-weight: var(--fw-title); color: var(--text-strong); margin: 0">"AI를 잘 쓰는 사람은 프롬프트를 잘 쓰는 사람이 아니라, 방향성을 디렉팅하는 사람이다"</p>
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro3Icon }}</span>
         </div>
         <div class="acc-body {{ intro3Cls }}"><div>
           <div style="padding-top:1.25rem;max-width:680px;">
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">한때, AI는 저에게 위협적인 도구였습니다. 졸업 작품 발표에서 저는 "AI는 그림체를 재현할 수 있지만, 작품에 담긴 제작자의 스토리와 브랜딩은 대체할 수 없다"고 주장했습니다. 그리고 그 스토리는 정해진 답에서 벗어나는 인간의 변칙성에서 나온다며, AI 시대일수록 이 강점에 집중해야 한다고 결론지었습니다.</p>
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">그러나 취업을 준비하며 RAG 기반 AI를 처음 접했고, 제가 알던 AI가 이미 과거의 것이 되어 있었다는 것을 깨달았습니다. 이후 바이브 코딩, API, MCP, 멀티모달 등을 직접 공부하면서, 프롬프트조차 AI가 더 잘 쓰는 경우가 있다는 것도 알게 되었습니다. 그때부터 다양한 AI를 연결해 파이프라인을 만들고, 그 결과에 책임을 지는 것이 인간의 역할이라고 생각했습니다.</p>
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">요즘은 자고 일어나면 AI가 성장해 있다고 느낄 만큼 변화가 빠릅니다. 반면 한번 만들어둔 파이프라인은 손보지 않는 한 그 자리에 머무릅니다. AI의 성능이 상향 평준화되는 시장에서, 기업들은 각자의 AI 전문성을 생존 방향으로 택하고 있습니다. 저도 최근 넓은 정보를 처리하는 AI와 좁고 깊은 정보를 다루는 AI를 한 공간에 연결해 보며, 하나의 AI를 잘 쓰는 것보다 각각의 강점을 알아보고 알맞은 자리에 두는 일이 중요하다는 것을 느꼈습니다.</p>
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0">AI는 정해진 목표에 효율적인 답을 내놓습니다. 그러나 그 목표가 여전히 맞는지 묻고 방향을 바꾸는 것은 인간의 몫입니다. 졸업 작품 발표에서 말한 변칙성이 작품에 이야기를 담는 힘이었다면, 지금 제가 생각하는 변칙성은 스스로 만든 답마저 의심하고 새로운 길을 찾는 힘입니다. AI는 계속 달라지겠지만, 인간의 강점이 변칙성에 있다는 제 생각은 더 분명해졌습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">한때, AI는 저에게 위협적인 도구였습니다. 졸업 작품 발표에서 저는 "AI는 그림체를 재현할 수 있지만, 작품에 담긴 제작자의 스토리와 브랜딩은 대체할 수 없다"고 주장했습니다. 그리고 그 스토리는 정해진 답에서 벗어나는 인간의 변칙성에서 나온다며, AI 시대일수록 이 강점에 집중해야 한다고 결론지었습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">그러나 취업을 준비하며 RAG 기반 AI를 처음 접했고, 제가 알던 AI가 이미 과거의 것이 되어 있었다는 것을 깨달았습니다. 이후 바이브 코딩, API, MCP, 멀티모달 등을 직접 공부하면서, 프롬프트조차 AI가 더 잘 쓰는 경우가 있다는 것도 알게 되었습니다. 그때부터 다양한 AI를 연결해 파이프라인을 만들고, 그 결과에 책임을 지는 것이 인간의 역할이라고 생각했습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">요즘은 자고 일어나면 AI가 성장해 있다고 느낄 만큼 변화가 빠릅니다. 반면 한번 만들어둔 파이프라인은 손보지 않는 한 그 자리에 머무릅니다. AI의 성능이 상향 평준화되는 시장에서, 기업들은 각자의 AI 전문성을 생존 방향으로 택하고 있습니다. 저도 최근 넓은 정보를 처리하는 AI와 좁고 깊은 정보를 다루는 AI를 한 공간에 연결해 보며, 하나의 AI를 잘 쓰는 것보다 각각의 강점을 알아보고 알맞은 자리에 두는 일이 중요하다는 것을 느꼈습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0">AI는 정해진 목표에 효율적인 답을 내놓습니다. 그러나 그 목표가 여전히 맞는지 묻고 방향을 바꾸는 것은 인간의 몫입니다. 졸업 작품 발표에서 말한 변칙성이 작품에 이야기를 담는 힘이었다면, 지금 제가 생각하는 변칙성은 스스로 만든 답마저 의심하고 새로운 길을 찾는 힘입니다. AI는 계속 달라지겠지만, 인간의 강점이 변칙성에 있다는 제 생각은 더 분명해졌습니다.</p>
           </div>
         </div></div>
       </div>
@@ -785,16 +787,16 @@ window.toggleTheme = function () {
       <div style="padding:1.1rem 0;">
         <div class="intro-row" onclick="{{ toggleIntro4 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;">
           <div>
-            <p style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: 500">입사 후 포부</p>
-            <p class="intro-title" style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"팀과 함께 성장하며 시너지를 만들어내는 마케터"</p>
+            <p style="font-size: var(--fs-label); color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: var(--fw-label)">입사 후 포부</p>
+            <p class="intro-title" style="font-size: var(--fs-title); font-weight: var(--fw-title); color: var(--text-strong); margin: 0">"팀과 함께 성장하며 시너지를 만들어내는 마케터"</p>
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro4Icon }}</span>
         </div>
         <div class="acc-body {{ intro4Cls }}"><div>
           <div style="padding-top:1.25rem;max-width:680px;">
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">AI가 발전하더라도 콘텐츠의 완성도는 결국 사람 간의 협업에서 나온다고 생각합니다. 입사 초기에는 팀의 작업 방식을 빠르게 익히고, 브랜드가 그동안 해온 이야기와 고객이 반응한 콘텐츠를 살펴보며 안정적으로 기여하겠습니다.</p>
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">업무에 익숙해진 뒤에는 협업 과정의 문제를 먼저 찾아 해결하겠습니다. 영상, 그래픽, 3D를 직접 제작해 본 경험을 살려 기획 의도를 제작자가 바로 이해할 수 있게 전달하고, 피드백을 빠르게 반영하겠습니다. 콘텐츠를 공개한 뒤에는 반응을 기록하고 원인을 분석해 다음 기획에 반영하겠습니다.</p>
-            <p style="font-size: 15px; color: var(--text); line-height: 1.9; margin: 0">장기적으로는 AI를 적극 활용해 반복 작업을 줄이고, 그 시간을 브랜드만의 신념과 스토리를 고민하는 데 쓰겠습니다. 콘텐츠 하나의 반응을 넘어, 사람들이 브랜드의 이야기를 기억하게 만드는 마케터가 되겠습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">AI가 발전하더라도 콘텐츠의 완성도는 결국 사람 간의 협업에서 나온다고 생각합니다. 입사 초기에는 팀의 작업 방식을 빠르게 익히고, 브랜드가 그동안 해온 이야기와 고객이 반응한 콘텐츠를 살펴보며 안정적으로 기여하겠습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0 0 0.9rem">업무에 익숙해진 뒤에는 협업 과정의 문제를 먼저 찾아 해결하겠습니다. 영상, 그래픽, 3D를 직접 제작해 본 경험을 살려 기획 의도를 제작자가 바로 이해할 수 있게 전달하고, 피드백을 빠르게 반영하겠습니다. 콘텐츠를 공개한 뒤에는 반응을 기록하고 원인을 분석해 다음 기획에 반영하겠습니다.</p>
+            <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.9; margin: 0">장기적으로는 AI를 적극 활용해 반복 작업을 줄이고, 그 시간을 브랜드만의 신념과 스토리를 고민하는 데 쓰겠습니다. 콘텐츠 하나의 반응을 넘어, 사람들이 브랜드의 이야기를 기억하게 만드는 마케터가 되겠습니다.</p>
           </div>
         </div></div>
       </div>
