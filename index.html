@@ -174,6 +174,15 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   /* 한글은 대체 글꼴이라 글자 높이가 Bebas 대문자(0.71em)보다 큰 0.91em — 비율로 눈높이 맞춤 */
   .card-title.ko { font-size: calc(var(--card-title) * 0.78); }
   .card-period { font-size: 12.5px; font-weight: 500; color: var(--text); letter-spacing: 0.06em; margin: 0.35rem 0 0; }
+  /* 경험 행: 목차처럼 제목이 밀리고, 옆에 한 줄 요약이 나타남 */
+  .exp-left { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 1.25rem; margin-right: 1.5rem; }
+  .exp-title { flex: none; font-size: 15px; color: var(--text); transition: transform 0.45s var(--ease-out), color 0.2s ease; }
+  .exp-sum { min-width: 0; font-size: 13px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: transform 0.45s var(--ease-out), opacity 0.25s ease; }
+  .exp-row:hover .exp-title { color: var(--point); transform: translateX(0.75rem); }
+  .exp-row:hover .exp-sum { opacity: 1; transform: translateX(0.75rem); }
+  .exp-row:active .exp-title { filter: brightness(0.7); }
+  .exp-row:has(+ .acc-body.is-open) .exp-sum { display: none; }
+  @media (hover: none) { .exp-sum { display: none; } }
   .row-date { font-size: 12px; font-weight: 500; color: var(--text-3); }
   /* 세로 화면(모바일) — 인라인 스타일을 덮어야 해서 !important */
   @media screen and (orientation: portrait) {
@@ -213,7 +222,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     /* 0fr 접힘은 인쇄 쪽 나누기에서 원래 높이만큼 빈칸이 남음 — 닫힌 본문은 아예 뺌 */
     .acc-body:not(.is-open) { display: none; }
     .logo { filter: invert(1); }
-    .hero-fx, .tabbar, .toc, .fab, .scroll-cue, .modal-bg, .zoom, .all-toggle, .acc-ic, header > p, footer { display: none !important; }
+    .hero-fx, .tabbar, .toc, .fab, .scroll-cue, .modal-bg, .zoom, .all-toggle, .acc-ic, .exp-sum, header > p, footer { display: none !important; }
     header { height: auto !important; min-height: 0 !important; }
     header nav, header > div, section { padding-left: 0 !important; padding-right: 0 !important; }
     header nav { padding-top: 0 !important; padding-bottom: 0.5rem !important; }
@@ -542,8 +551,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     <div style="display:flex;flex-direction:column;">
 
       <div style="border-bottom:1px solid var(--line-soft);">
-        <div onclick="{{ toggleExpExhibit }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
-          <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">경험</span><span style="font-size: 15px; color: var(--text)">졸업 작품 전시회 운영</span></div>
+        <div class="exp-row" onclick="{{ toggleExpExhibit }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
+          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">경험</span><span class="exp-title">졸업 작품 전시회 운영</span><span class="exp-sum">졸업 전시 공간 구성 · 현수막 제작 · 현장 운영</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2024.08 — 2024.12</span><span class="acc-ic" style="color:var(--text-4);">{{ expExhibitIcon }}</span></div>
         </div>
         <div class="acc-body {{ expExhibitCls }}"><div>
@@ -562,8 +571,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
-        <div onclick="{{ toggleExpTa }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
-          <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">경험</span><span style="font-size: 15px; color: var(--text)">TA (강의 실습 조교)</span></div>
+        <div class="exp-row" onclick="{{ toggleExpTa }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
+          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">경험</span><span class="exp-title">TA (강의 실습 조교)</span><span class="exp-sum">실습 수업 지원, 툴 사용법·과제 개별 피드백</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2024.08 — 2024.12</span><span class="acc-ic" style="color:var(--text-4);">{{ expTaIcon }}</span></div>
         </div>
         <div class="acc-body {{ expTaCls }}"><div>
@@ -580,8 +589,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
-        <div onclick="{{ toggleExpCrowd }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
-          <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">경험</span><span style="font-size: 15px; color: var(--text)">한국디자인진흥원 · OCR 데이터 구축</span></div>
+        <div class="exp-row" onclick="{{ toggleExpCrowd }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
+          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">경험</span><span class="exp-title">한국디자인진흥원 · OCR 데이터 구축</span><span class="exp-sum">OCR 기반 AI 학습 데이터 제작·검수 외주</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2021.09 — 2021.12</span><span class="acc-ic" style="color:var(--text-4);">{{ expCrowdIcon }}</span></div>
         </div>
         <div class="acc-body {{ expCrowdCls }}"><div>
@@ -602,8 +611,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
-        <div onclick="{{ toggleCrsNews }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
-          <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span style="font-size: 15px; color: var(--text)">2022 겨울 대학언론강화</span></div>
+        <div class="exp-row" onclick="{{ toggleCrsNews }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
+          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span class="exp-title">2022 겨울 대학언론강화</span><span class="exp-sum">미디어·사회 이슈를 보는 관점과 취재 방법 학습</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2022.01.17 — 2022.01.21</span><span class="acc-ic" style="color:var(--text-4);">{{ crsNewsIcon }}</span></div>
         </div>
         <div class="acc-body {{ crsNewsCls }}"><div>
@@ -621,8 +630,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
-        <div onclick="{{ toggleCrsIt }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
-          <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span style="font-size: 15px; color: var(--text)">미디어 관련 IT전문가 양성</span></div>
+        <div class="exp-row" onclick="{{ toggleCrsIt }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
+          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span class="exp-title">미디어 관련 IT전문가 양성</span><span class="exp-sum">모션그래픽·영상 편집 기반 디자인 실무 교육</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2021.10.01 — 2021.12.22</span><span class="acc-ic" style="color:var(--text-4);">{{ crsItIcon }}</span></div>
         </div>
         <div class="acc-body {{ crsItCls }}"><div>
@@ -642,8 +651,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
-        <div onclick="{{ toggleCrsYouth }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
-          <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span style="font-size: 15px; color: var(--text)">2019 구로구 청년 중소기업 체험</span></div>
+        <div class="exp-row" onclick="{{ toggleCrsYouth }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
+          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">수료</span><span class="exp-title">2019 구로구 청년 중소기업 체험</span><span class="exp-sum">중소기업 현장 탐방과 현직자 진로 탐색</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2019.06.24 — 2019.06.26</span><span class="acc-ic" style="color:var(--text-4);">{{ crsYouthIcon }}</span></div>
         </div>
         <div class="acc-body {{ crsYouthCls }}"><div>
@@ -662,8 +671,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);">
-        <div onclick="{{ toggleCrsAicon }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
-          <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">컨퍼런스</span><span style="font-size: 15px; color: var(--text)">C2C 2025: GAME AICON SEOUL</span></div>
+        <div class="exp-row" onclick="{{ toggleCrsAicon }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
+          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">컨퍼런스</span><span class="exp-title">C2C 2025: GAME AICON SEOUL</span><span class="exp-sum">AI가 바꾸는 게임 제작 파이프라인 학습</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2025.06.03 — 2025.06.04</span><span class="acc-ic" style="color:var(--text-4);">{{ crsAiconIcon }}</span></div>
         </div>
         <div class="acc-body {{ crsAiconCls }}"><div>
@@ -683,8 +692,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
       </div>
 
       <div>
-        <div onclick="{{ toggleCrsMedia23 }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
-          <div style="display:flex;align-items:baseline;gap:1.25rem;"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">컨퍼런스</span><span style="font-size: 15px; color: var(--text)">미디어의 미래 컨퍼런스 2023</span></div>
+        <div class="exp-row" onclick="{{ toggleCrsMedia23 }}" style="display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none">
+          <div class="exp-left"><span style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; width: 80px; font-weight: 500">컨퍼런스</span><span class="exp-title">미디어의 미래 컨퍼런스 2023</span><span class="exp-sum">AI·디지털 미디어가 바꾸는 창작 환경 학습</span></div>
           <div style="display:flex;align-items:center;gap:1.5rem;"><span class="row-date">2023.08.24 — 2023.08.25</span><span class="acc-ic" style="color:var(--text-4);">{{ crsMedia23Icon }}</span></div>
         </div>
         <div class="acc-body {{ crsMedia23Cls }}"><div>
