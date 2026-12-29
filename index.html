@@ -215,7 +215,7 @@ window.toggleTheme = function () {
   header, .toc, #work figure, .zoom { color-scheme: dark; }
   html[data-theme="light"] { color-scheme: light; --dim-op: 0.5; --idle-op: 0.6; }
   /* 히어로는 어두운 섬이라 바닥을 페이지 배경색으로 녹여 라이트에서 경계가 칼같이 잘리지 않게 함 */
-  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 14vh; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 5vh; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
   html[data-theme="light"] header::after { color-scheme: light; }
   html[data-theme="dark"] { color-scheme: dark; }
   /* 흰 로고 PNG를 마스크로 써서 테마 글자색을 그대로 따름 */
