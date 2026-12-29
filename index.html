@@ -216,7 +216,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .logo-mark { display: block; width: 132px; aspect-ratio: 16 / 9; margin: 0 auto 1.5rem; background: var(--text-strong); -webkit-mask: url(uploads/logo.png) center / contain no-repeat; mask: url(uploads/logo.png) center / contain no-repeat; }
   @page { size: A4; margin: 12mm; }
   @media print {
-    :root, :root[data-theme], header { color-scheme: light; --section-y: 1rem; --bg: #fff; --surface: #fff; --profile-w: 170px; --head-gap: 0.75rem; --about-gap: 0.75rem; }
+    :root, :root[data-theme], header { color-scheme: light; --section-y: 1rem; --bg: #fff; --surface: #fff; --profile-w: 170px; --head-gap: 0.5rem; --about-gap: 0.6rem; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     section.is-dim { opacity: 1; }
     /* 0fr 접힘은 인쇄 쪽 나누기에서 원래 높이만큼 빈칸이 남음 — 닫힌 본문은 아예 뺌 */
@@ -225,31 +225,30 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     .hero-fx, .tabbar, .toc, .fab, .scroll-cue, .modal-bg, .zoom, .all-toggle, .acc-ic, .exp-sum, header > p, footer { display: none !important; }
     header { height: auto !important; min-height: 0 !important; }
     header nav, header > div, section { padding-left: 0 !important; padding-right: 0 !important; }
-    header nav { padding-top: 0 !important; padding-bottom: 0.5rem !important; }
-    header > div { padding-bottom: 0.5rem !important; }
+    header nav { padding-top: 0 !important; padding-bottom: 0.25rem !important; }
+    header > div { padding-bottom: 0.25rem !important; }
     #work figure, .about-intro, .about-card, .skill-row, #experience > div > div, #statement > div > div { break-inside: avoid; }
     h2, .sec-head, #statement > div > div > div:first-child { break-after: avoid; }
     p, li { orphans: 3; widows: 3; }
-    /* 1쪽에 히어로·어바웃·프로필만 담기 — 스킬부터 2쪽 */
-    #skills { break-before: page; }
-    header nav img { width: 110px !important; height: auto !important; }
+    /* 1쪽 히어로·어바웃·스킬, 2쪽 작업물·경험 목록, 3쪽부터 자소서 */
+    #work, #statement { break-before: page; }
+    header nav img { width: 84px !important; height: auto !important; }
     header > div span { margin-bottom: 0.6rem !important; }
-    header h1 { font-size: 56px !important; margin-bottom: 0.5rem !important; }
+    header h1 { font-size: 46px !important; margin-bottom: 0.4rem !important; }
     header > div p { font-size: 13px !important; }
-    .about-box { padding: 1.25rem 1.5rem; }
-    .about-box h2 { font-size: 32px !important; margin-bottom: 0.6rem !important; }
-    .about-box p { font-size: 12.5px !important; line-height: 1.75 !important; margin-bottom: 0.9rem !important; }
+    .about-box { padding: 1rem 1.5rem; }
+    .about-box h2 { font-size: 32px !important; margin-bottom: 0.4rem !important; }
+    .about-box p { font-size: 12.5px !important; line-height: 1.65 !important; margin-bottom: 0.9rem !important; }
     /* A4 폭 3열: 자격증·병역 글이 길어 열 비율과 글씨를 줄여 잘림 방지 */
     .about-cards { grid-template-columns: 0.95fr 1.15fr 1fr; gap: 0.5rem; }
-    .about-card { padding: 0.9rem 0.8rem 0.5rem; }
+    .about-card { padding: 0.75rem 0.8rem 0.4rem; }
     .about-card h4 { font-size: 15px; margin-bottom: 0.4rem; }
-    .about-card li { gap: 0.4rem; padding: 0.25rem 0; font-size: 11px; }
+    .about-card li { gap: 0.4rem; padding: 0.18rem 0; font-size: 11px; }
     .about-card li span + span { font-size: 10.5px; }
     .about-card li::after { min-width: 0.4rem; }
-    /* 2쪽에 스킬·작업물 — 경험부터 3쪽 */
-    #experience { break-before: page; }
-    #skills h2, #work h2 { font-size: 32px !important; }
-    .skill-row { grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 0.45rem 0; }
+    #skills h2, #work h2, #experience h2 { font-size: 32px !important; }
+    .exp-row { padding: 0.5rem 1rem !important; }
+    .skill-row { grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 0.3rem 0; }
     .skill-head { font-size: 11px; }
     .skill-head b { font-size: 22px; }
     .skill-list { grid-template-columns: repeat(5, 1fr); gap: 0.6rem; }
@@ -258,8 +257,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     .skill-list small { font-size: 10.5px; line-height: 1.45; }
     #work > div:not(:first-child) { gap: 0.6rem !important; margin-top: 0.6rem !important; }
     #work > div:first-child + div { margin-top: 0 !important; }
-    #work figure { aspect-ratio: 2 / 1 !important; }
-    #work > div:last-child figure { aspect-ratio: 3 / 2 !important; }
+    #work figure { aspect-ratio: 2.3 / 1 !important; }
+    #work > div:last-child figure { aspect-ratio: 16 / 10 !important; }
     #work .card-body { padding: 0.9rem 1rem !important; }
     #work { --card-title: 24px; }
     .card-tag { font-size: 10px; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
