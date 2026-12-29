@@ -210,6 +210,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     :root, :root[data-theme], header { color-scheme: light; --section-y: 1rem; --bg: #fff; --surface: #fff; --profile-w: 170px; --head-gap: 0.75rem; --about-gap: 0.75rem; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     section.is-dim { opacity: 1; }
+    /* 0fr 접힘은 인쇄 쪽 나누기에서 원래 높이만큼 빈칸이 남음 — 닫힌 본문은 아예 뺌 */
+    .acc-body:not(.is-open) { display: none; }
     .logo { filter: invert(1); }
     .hero-fx, .tabbar, .toc, .fab, .scroll-cue, .modal-bg, .zoom, .all-toggle, .acc-ic, header > p, footer { display: none !important; }
     header { height: auto !important; min-height: 0 !important; }
