@@ -107,8 +107,6 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .acc-body { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, visibility 0s 0.28s; }
   .acc-body > div { overflow: hidden; min-height: 0; }
   .acc-body.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 0.75s var(--ease-out), opacity 0.45s var(--ease-out), visibility 0s; }
-  /* 경험은 마우스를 올리면 열림 — 0.12초 머물러야 열려 훑고 지나갈 때 펄럭이지 않음(터치는 기존 클릭) */
-  @media (hover: hover) { #experience > div > div:hover > .acc-body { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 0.75s var(--ease-out) 0.12s, opacity 0.45s var(--ease-out) 0.12s, visibility 0s 0.12s; } }
   html.no-anim .acc-body { transition: none; }
   @media (prefers-reduced-motion: reduce) { .acc-body { transition: none; } }
   .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: var(--head-gap); }
