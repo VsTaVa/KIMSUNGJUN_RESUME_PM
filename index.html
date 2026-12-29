@@ -99,7 +99,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   /* 아코디언 섹션 호버 스포트라이트 — 한 항목에 올리면 나머지는 살짝 어둡게 */
   #experience > div > div, #statement > div > div { transition: opacity 0.35s ease; }
   #experience > div:has(> div:hover) > div:not(:hover),
-  #statement > div:has(> div:hover) > div:not(:hover) { opacity: 0.4; }
+  #statement > div:has(> div:hover) > div:not(:hover) { opacity: 0.6; }
   /* 푸터 SNS 칩(전체) — 기본은 아웃라인, 호버 시에만 골드 */
   #contact .sns-art { color: var(--text); border: 1px solid var(--line); transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
   /* 아코디언: 0fr↔1fr 전환으로 높이 auto까지 애니메이션, 닫힌 본문은 탭 포커스 제외 */
@@ -176,9 +176,9 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .card-period { font-size: 12.5px; font-weight: 500; color: var(--text); letter-spacing: 0.06em; margin: 0.35rem 0 0; }
   /* 경험 행: 목차처럼 제목이 밀리고, 옆에 한 줄 요약이 나타남 */
   .exp-left { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 1.25rem; margin-right: 1.5rem; }
-  .exp-title { flex: none; font-size: 15px; color: var(--text); transition: transform 0.45s var(--ease-out), color 0.2s ease; }
+  .exp-title { flex: none; font-size: 15px; color: var(--text); transition: transform 0.45s var(--ease-out); }
   .exp-sum { min-width: 0; font-size: 13px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: transform 0.45s var(--ease-out), opacity 0.25s ease; }
-  .exp-row:hover .exp-title { color: var(--point); transform: translateX(0.75rem); }
+  .exp-row:hover .exp-title { transform: translateX(0.75rem); }
   .exp-row:hover .exp-sum { opacity: 1; transform: translateX(0.75rem); }
   .exp-row:active .exp-title { filter: brightness(0.7); }
   .exp-row:has(+ .acc-body.is-open) .exp-sum { display: none; }
