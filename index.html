@@ -30,7 +30,7 @@ window.toggleTheme = function () {
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=Bebas+Neue&amp;display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light dark; --point: light-dark(#B5620F, #D9821C);
+  :root { color-scheme: light dark; --point: light-dark(#15130f, #D9821C);
     --bg: light-dark(#f7f4ee, #0d0c0b); --surface: light-dark(#fffdf8, #161412); --surface-2: light-dark(#efeae1, #1f1c19);
     --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d);
     --point-line: light-dark(#e7c79a, #4a3d20); --track: light-dark(#cfc6b6, #5b564c); --glass: light-dark(rgba(247,244,238,0.94), rgba(22,20,18,0.94));
@@ -84,6 +84,7 @@ window.toggleTheme = function () {
     html[data-bar] .toc:hover, html[data-bar] .toc:focus-within { --idle-op: 1; }
     html[data-bar] .toc a { grid-template-columns: 2.2rem 1fr; font-size: 24px; padding: 0.42rem 0; }
     html[data-bar] .toc a small { display: none; }
+    html[data-theme="light"][data-bar] .toc a:not(.on) { color: var(--text-3); }
   }
   /* 한글이 단어 중간에서 끊기지 않게, 긴 URL만 예외로 줄바꿈 */
   body { margin: 0; word-break: keep-all; overflow-wrap: break-word; }
