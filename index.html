@@ -30,7 +30,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
 <style>
   :root { color-scheme: light dark; --point: light-dark(#B5620F, #D9821C);
     --bg: light-dark(#f7f4ee, #0d0c0b); --surface: light-dark(#fffdf8, #161412); --surface-2: light-dark(#efeae1, #1f1c19);
-    --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d); --hover: light-dark(#f0e6d4, #2a251d);
+    --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d);
     --point-line: light-dark(#e7c79a, #4a3d20); --track: light-dark(#cfc6b6, #5b564c); --glass: light-dark(rgba(247,244,238,0.94), rgba(22,20,18,0.94));
     --text-4: light-dark(#857d70, #8a8377); --text-3: light-dark(#6e675b, #a39b8e); --text-2: light-dark(#4d473e, #c9c2b4); --text: light-dark(#2a2620, #e8e3da); --text-strong: light-dark(#15130f, #f5f1e8);
     --head-gap: 1.25rem; --content-max: 1400px; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; --idle-op: 0.4; --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dim-op: 0.3; }
@@ -178,9 +178,10 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .exp-left { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 1.25rem; margin-right: 1.5rem; }
   .exp-title { flex: none; font-size: 17px; font-weight: 500; color: var(--text-strong); transition: transform 0.45s var(--ease-out); }
   .exp-sum { min-width: 0; font-size: 13px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: transform 0.45s var(--ease-out), opacity 0.25s ease; }
-  .exp-row:hover .exp-title { transform: translateX(0.75rem); }
+  .intro-title { transition: transform 0.45s var(--ease-out); }
+  .exp-row:hover .exp-title, .intro-row:hover .intro-title { transform: translateX(0.75rem); }
   .exp-row:hover .exp-sum { opacity: 1; transform: translateX(0.75rem); }
-  .exp-row:active .exp-title { filter: brightness(0.7); }
+  .exp-row:active .exp-title, .intro-row:active .intro-title { filter: brightness(0.7); }
   .exp-row:has(+ .acc-body.is-open) .exp-sum { display: none; }
   @media (hover: none) { .exp-sum { display: none; } }
   .row-date { font-size: 12px; font-weight: 500; color: var(--text-3); }
@@ -219,6 +220,8 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     :root, :root[data-theme], header { color-scheme: light; --section-y: 1rem; --bg: #fff; --surface: #fff; --profile-w: 170px; --head-gap: 0.5rem; --about-gap: 0.6rem; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     section.is-dim { opacity: 1; }
+    /* 인쇄에선 --bg가 흰색이라 카드 글씨 그림자가 흰 번짐이 됨 */
+    .card-tag, .card-period, .card-more p { text-shadow: none; }
     /* 0fr 접힘은 인쇄 쪽 나누기에서 원래 높이만큼 빈칸이 남음 — 닫힌 본문은 아예 뺌 */
     .acc-body:not(.is-open) { display: none; }
     .logo { filter: invert(1); }
@@ -721,10 +724,10 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     <div style="display:flex;flex-direction:column;">
 
       <div style="border-bottom:1px solid var(--line-soft);padding:1.1rem 0;">
-        <div onclick="{{ toggleIntro1 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
+        <div class="intro-row" onclick="{{ toggleIntro1 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;">
           <div>
             <p style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: 500">성장 과정 및 지원 동기</p>
-            <p style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"감정과 이야기를 전하고, 오래 기억되는 콘텐츠를 만드는 마케터"</p>
+            <p class="intro-title" style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"감정과 이야기를 전하고, 오래 기억되는 콘텐츠를 만드는 마케터"</p>
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro1Icon }}</span>
         </div>
@@ -738,10 +741,10 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);padding:1.1rem 0;">
-        <div onclick="{{ toggleIntro2 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
+        <div class="intro-row" onclick="{{ toggleIntro2 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;">
           <div>
             <p style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: 500">강점과 경력 사항</p>
-            <p style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"원리를 이해하고, 상대의 언어로 전하는 콘텐츠 마케터"</p>
+            <p class="intro-title" style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"원리를 이해하고, 상대의 언어로 전하는 콘텐츠 마케터"</p>
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro2Icon }}</span>
         </div>
@@ -756,10 +759,10 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
       </div>
 
       <div style="border-bottom:1px solid var(--line-soft);padding:1.1rem 0;">
-        <div onclick="{{ toggleIntro3 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
+        <div class="intro-row" onclick="{{ toggleIntro3 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;">
           <div>
             <p style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: 500">AI 시대, 인간의 강점에 대한 고찰</p>
-            <p style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"AI를 잘 쓰는 사람은 프롬프트를 잘 쓰는 사람이 아니라, 방향성을 디렉팅하는 사람이다"</p>
+            <p class="intro-title" style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"AI를 잘 쓰는 사람은 프롬프트를 잘 쓰는 사람이 아니라, 방향성을 디렉팅하는 사람이다"</p>
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro3Icon }}</span>
         </div>
@@ -774,10 +777,10 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
       </div>
 
       <div style="padding:1.1rem 0;">
-        <div onclick="{{ toggleIntro4 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;transition:background 0.2s ease;" style-hover="background:var(--hover);">
+        <div class="intro-row" onclick="{{ toggleIntro4 }}" style="display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:0.15rem 1rem;margin:0 -1rem;border-radius:4px;cursor:pointer;user-select:none;">
           <div>
             <p style="font-size: 12px; color: var(--point); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; font-weight: 500">입사 후 포부</p>
-            <p style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"팀과 함께 성장하며 시너지를 만들어내는 마케터"</p>
+            <p class="intro-title" style="font-family: 'Bebas Neue',sans-serif; font-size: 19px; color: var(--text-strong); letter-spacing: 0.01em; margin: 0">"팀과 함께 성장하며 시너지를 만들어내는 마케터"</p>
           </div>
           <span class="acc-ic" style="color:var(--text-4);flex-shrink:0;font-size:20px;line-height:1;padding-top:0.2rem;">{{ intro4Icon }}</span>
         </div>
