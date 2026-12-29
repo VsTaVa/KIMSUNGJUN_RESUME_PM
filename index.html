@@ -36,8 +36,10 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     --head-gap: 1.25rem; --content-max: 1400px; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; }
   html { scroll-behavior: smooth; }
   section, footer { scroll-margin-top: var(--tabbar-h); }
-  .tabbar { position: fixed; top: 0; left: 0; right: 0; z-index: 150; opacity: var(--bar-in, 0); transform: translateY(calc((var(--bar-in, 0) - 1) * 100%)); pointer-events: none; height: var(--tabbar-h); display: flex; justify-content: center; gap: 0.25rem; padding: 0 1rem; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
+  .tabbar { position: fixed; top: 0; left: 0; right: 0; z-index: 150; opacity: var(--bar-in, 0); transform: translateY(calc((var(--bar-in, 0) - 1) * 100%)); pointer-events: none; height: var(--tabbar-h); display: flex; gap: 0.25rem; padding: 0 1rem; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
   .tabbar::-webkit-scrollbar { display: none; }
+  /* center 대신 auto 여백: 좁은 화면에서 넘쳐도 왼쪽 탭이 잘리지 않고 스크롤됨 */
+  .tabbar a:first-child { margin-left: auto; } .tabbar a:last-child { margin-right: auto; }
   .tabbar a { flex: none; display: flex; align-items: center; padding: 0.15rem 1.1rem 0; font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 0.06em; color: var(--text-2); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s ease, border-color 0.2s ease; }
   .tabbar a:hover { color: var(--text-strong); }
   .tabbar a.on { color: var(--point); border-bottom-color: var(--point); }
@@ -168,7 +170,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   .row-date { font-size: 12px; font-weight: 500; color: var(--text-3); }
   /* 세로 화면(모바일) — 인라인 스타일을 덮어야 해서 !important */
   @media screen and (orientation: portrait) {
-    .tabbar { justify-content: flex-start; opacity: 1; transform: none; pointer-events: auto; }
+    .tabbar { opacity: 1; transform: none; pointer-events: auto; }
     .toc { display: none; }
     .scroll-cue { bottom: 1rem; }
     .scroll-cue i { height: 44px; }
@@ -206,7 +208,7 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     header nav, header > div, section, footer { padding-left: 0 !important; padding-right: 0 !important; }
     header nav { padding-top: 0 !important; padding-bottom: 0.5rem !important; }
     header > div { padding-bottom: 0.5rem !important; }
-    #work figure, .about-intro, .about-card, .skill-row, #experience > div > div { break-inside: avoid; }
+    #work figure, .about-intro, .about-card, .skill-row, #experience > div > div, #statement > div > div { break-inside: avoid; }
     h2, .sec-head, #statement > div > div > div:first-child { break-after: avoid; }
     p, li { orphans: 3; widows: 3; }
     /* 1쪽에 히어로·어바웃·프로필만 담기 — 스킬부터 2쪽 */
