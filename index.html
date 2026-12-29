@@ -936,12 +936,12 @@ class Component extends DCLogic {
     img.style.transform = 'translate(' + nx + 'px, ' + ny + 'px) scale(' + n + ')';
   };
   // 인쇄 직전 동기 렌더해야 접힌 본문이 PDF에 들어감 — flushSync 없으면 닫힌 채로 찍힘
-  // 수료·컨퍼런스(crs*)는 PDF 분량을 줄이려 제목·날짜만 남김
+  // 경험 목록은 PDF 분량을 줄이려 제목·날짜만, 자소서만 펼침
   onBeforePrint = () => {
     const keys = EXP_KEYS.concat(INTRO_KEYS);
     this.prePrint = Object.fromEntries(keys.map(k => [k, !!this.state[k]]));
     document.documentElement.classList.add('no-anim');
-    ReactDOM.flushSync(() => this.setState(Object.assign(Object.fromEntries(keys.map(k => [k, !k.startsWith('crs')])), { activeProject: null, zoomSrc: null })));
+    ReactDOM.flushSync(() => this.setState(Object.assign(Object.fromEntries(keys.map(k => [k, INTRO_KEYS.includes(k)])), { activeProject: null, zoomSrc: null })));
   };
   onAfterPrint = () => { if (this.prePrint) this.setState(this.prePrint); this.prePrint = null; requestAnimationFrame(() => document.documentElement.classList.remove('no-anim')); };
   componentDidMount() { document.addEventListener('keydown', this.onEsc); document.addEventListener('wheel', this.onZoomWheel, { passive: false }); addEventListener('beforeprint', this.onBeforePrint); addEventListener('afterprint', this.onAfterPrint); }
