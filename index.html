@@ -33,14 +33,14 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
     --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d); --hover: light-dark(#f0e6d4, #2a251d);
     --point-line: light-dark(#e7c79a, #4a3d20); --track: light-dark(#cfc6b6, #5b564c); --glass: light-dark(rgba(247,244,238,0.94), rgba(22,20,18,0.94));
     --text-4: light-dark(#857d70, #8a8377); --text-3: light-dark(#6e675b, #a39b8e); --text-2: light-dark(#4d473e, #c9c2b4); --text: light-dark(#2a2620, #e8e3da); --text-strong: light-dark(#15130f, #f5f1e8);
-    --head-gap: 1.25rem; --content-max: 1400px; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; --idle-op: 0.4; --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+    --head-gap: 1.25rem; --content-max: 1400px; --profile-w: 280px; --about-gap: 1.5rem; --section-y: 3.5rem; --tabbar-h: 3.5rem; --card-title: 30px; --idle-op: 0.4; --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --sib-op: 0.35; }
   html { scroll-behavior: smooth; }
   section, footer { scroll-margin-top: var(--tabbar-h); }
   .tabbar { position: fixed; top: 0; left: 0; right: 0; z-index: 150; opacity: var(--bar-in, 0); transform: translateY(calc((var(--bar-in, 0) - 1) * 100%)); pointer-events: none; height: var(--tabbar-h); display: flex; gap: 0.25rem; padding: 0 1rem; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
   .tabbar::-webkit-scrollbar { display: none; }
   /* center 대신 auto 여백: 좁은 화면에서 넘쳐도 왼쪽 탭이 잘리지 않고 스크롤됨 */
   .tabbar a:first-child { margin-left: auto; } .tabbar a:last-child { margin-right: auto; }
-  .tabbar a { flex: none; display: flex; align-items: center; padding: 0.15rem 1.1rem 0; font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 0.06em; color: var(--text-2); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s ease, border-color 0.2s ease; }
+  .tabbar a { flex: none; display: flex; align-items: center; padding: 0.15rem 1.1rem 0; font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 0.06em; color: var(--text-2); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease; }
   .tabbar a:hover { color: var(--text-strong); }
   .tabbar a.on { color: var(--point); border-bottom-color: var(--point); }
   html[data-bar] .tabbar { pointer-events: auto; }
@@ -61,13 +61,14 @@ try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dat
   @keyframes cue-drop { 0% { top: -50%; } 70%, 100% { top: 100%; } }
   @media (prefers-reduced-motion: reduce) { .scroll-cue i::after { animation: none; top: 25%; } }
   .toc p { margin: 0 0 0.6rem; font-size: 11px; font-weight: 500; letter-spacing: 0.32em; color: var(--point); }
-  .toc a { display: grid; grid-template-columns: 2rem 1fr auto; align-items: baseline; padding: 0.42rem 0; font-family: 'Bebas Neue', sans-serif; font-size: 25px; line-height: 1.1; letter-spacing: 0.04em; color: var(--text-strong); transition: color 0.2s ease, filter 0.15s ease; }
+  .toc a { display: grid; grid-template-columns: 2rem 1fr auto; align-items: baseline; padding: 0.42rem 0; font-family: 'Bebas Neue', sans-serif; font-size: 25px; line-height: 1.1; letter-spacing: 0.04em; color: var(--text-strong); transition: color 0.2s ease, filter 0.15s ease, opacity 0.25s ease; }
   .toc a span, .toc a small { transition: transform 0.45s var(--ease-out), color 0.2s ease; }
   .toc a + a { border-top: 1px solid var(--line-soft); }
   .toc a b { font-weight: 400; font-size: 14px; color: var(--text-4); letter-spacing: 0.08em; transition: color 0.2s ease; }
   .toc a small { font-family: 'Noto Sans KR', sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: 0.02em; color: var(--text-3); transition: color 0.2s ease; }
   .toc a:hover { color: var(--point); }
   .toc a:hover span, .toc a:hover small { transform: translateX(0.75rem); }
+  .toc:has(a:hover) a:not(:hover), .tabbar:has(a:hover) a:not(:hover) { opacity: var(--sib-op); }
   .toc a:active { filter: brightness(0.7); transition-duration: 0.05s; }
   .toc a:hover b { color: var(--point); }
   .toc a:hover small { color: var(--text-strong); }
