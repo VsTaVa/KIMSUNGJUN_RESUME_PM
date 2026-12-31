@@ -161,8 +161,11 @@ window.toggleTheme = function () {
   .card-cta svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 3px var(--bg)); }
   #work figure:is(:hover, :focus-visible) img { filter: brightness(1.12); }
   #work figure:is(:hover, :focus-visible) .card-more { grid-template-rows: 1fr; opacity: 1; }
-  #work figure:is(:hover, :focus-visible) .card-cta { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .card-more, .card-cta { transition: none; } }
+  /* 부모 0.5 × 자식 1~0.6 = 0.5~0.3 깜빡임 — 페이드인 전환과 애니메이션이 같은 속성을 다투지 않게 나눔 */
+  #work figure:is(:hover, :focus-visible) .card-cta { opacity: 0.5; transform: none; }
+  #work figure:is(:hover, :focus-visible) .card-cta svg { animation: cta-blink 1.4s ease-in-out infinite; }
+  @keyframes cta-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+  @media (prefers-reduced-motion: reduce) { .card-more, .card-cta { transition: none; } #work figure .card-cta svg { animation: none; } }
   .zoom { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(6,5,5,0.94); cursor: zoom-out; }
   .zoom img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: 0 0; transition: transform 0.08s ease-out; cursor: default; }
   .zoom button { position: absolute; top: 1.25rem; right: 1.25rem; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: var(--text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
