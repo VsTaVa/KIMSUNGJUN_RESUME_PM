@@ -138,6 +138,7 @@ window.toggleTheme = function () {
   .about-name span { font-size: var(--fs-body-s); font-weight: var(--fw-label); letter-spacing: 0.04em; color: var(--text-3); }
   .about-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: var(--fs-body-s); color: var(--text-2); }
   .contact-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color 0.2s ease; }
+  .print-qr { display: none; }
   .foot-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.75rem; margin: 0 0 2rem; font-size: var(--fs-body-s); color: var(--text-4); }
   .contact-link:hover { text-decoration-color: currentColor; }
   .about-contact .label { display: inline-block; width: 2em; color: var(--point); font-weight: var(--fw-label); }
@@ -231,6 +232,9 @@ window.toggleTheme = function () {
     :root, :root[data-theme], header { color-scheme: light; --section-y: 1rem; --bg: #fff; --surface: #fff; --profile-w: 170px; --head-gap: 0.5rem; --about-gap: 0.6rem; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     section.is-dim { opacity: 1; }
+    /* 종이·PDF로 받은 사람이 영상·상세 창을 보러 오도록 — 절대 위치라 1쪽 높이를 늘리지 않음 */
+    .print-qr { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; position: absolute; top: 0; right: 0; z-index: 3; font-size: var(--fs-label); color: var(--text-3); }
+    .print-qr img { width: 72px; height: 72px; }
     /* 인쇄에선 --bg가 흰색이라 카드 글씨 그림자가 흰 번짐이 됨 */
     .card-tag, .card-period, .card-more p { text-shadow: none; }
     /* 0fr 접힘은 인쇄 쪽 나누기에서 원래 높이만큼 빈칸이 남음 — 닫힌 본문은 아예 뺌 */
@@ -292,6 +296,7 @@ window.toggleTheme = function () {
       
 
       <img class="logo" src="uploads/logo.png" alt="Kim Sung Jun logo" style="height: 109px; width: 193px">
+      <a class="print-qr" href="https://kimsungjunresumepm.vercel.app/"><img src="assets/qr-site.svg" alt="웹 포트폴리오 QR"><span>웹 포트폴리오</span></a>
     </nav>
     <div style="position:relative;z-index:2;padding:0 3.5rem 4.5rem;max-width:1100px;">
       <span style="display:inline-block;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--point);margin-bottom:1.25rem;">Content Marketer</span>

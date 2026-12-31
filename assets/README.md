@@ -7,6 +7,7 @@
 - `models/` — 3D 모델 (`.glb` 권장 — 텍스처까지 한 파일)
 - `profile-hd.jpg` — ABOUT 프로필 사진
 - `og-cover.jpg` — 링크 미리보기 이미지(1200x630, 히어로 영상 2초 지점 캡처)
+- `qr-site.svg` — PDF 1쪽 오른쪽 위 사이트 주소 QR(인쇄 전용, 주소 바뀌면 다시 생성)
 - `vstava-logo.png` — 레일 상단 로고
 <img width="1920" height="1080" alt="IRON_MAIDEN_김성준_02" src="https://github.com/user-attachments/assets/6abe28e7-3d55-47cb-b4bc-78b55e0ffa36" />
 <img width="1920" height="1080" alt="IRON_MAIDEN_김성준_03" src="https://github.com/user-attachments/assets/94e31bd6-1b25-4748-90df-a1b2d048b348" />
