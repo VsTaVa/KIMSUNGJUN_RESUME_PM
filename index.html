@@ -138,6 +138,7 @@ window.toggleTheme = function () {
   .about-name span { font-size: var(--fs-body-s); font-weight: var(--fw-label); letter-spacing: 0.04em; color: var(--text-3); }
   .about-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: var(--fs-body-s); color: var(--text-2); }
   .contact-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color 0.2s ease; }
+  .foot-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.75rem; margin: 0 0 2rem; font-size: var(--fs-body-s); color: var(--text-4); }
   .contact-link:hover { text-decoration-color: currentColor; }
   .about-contact .label { display: inline-block; width: 2em; color: var(--point); font-weight: var(--fw-label); }
   .about-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: var(--about-gap); }
@@ -810,7 +811,7 @@ window.toggleTheme = function () {
   <!-- CONTACT / FOOTER -->
   <footer id="contact" style="padding:var(--section-y) 3.5rem 3rem;text-align:center;">
     <span class="logo-mark" role="img" aria-label="Kim Sung Jun logo"></span>
-    <p style="font-size:13px;color:var(--text-4);margin:0 0 2rem;">김성준 &amp; <a class="contact-link" href="mailto:ksb3804k@naver.com">ksb3804k@naver.com</a> &amp; <a class="contact-link" href="tel:01021208304">010-2120-8304</a> &amp; 경기도 화성시</p>
+    <p class="foot-contact"><span>김성준</span><a class="contact-link" href="mailto:ksb3804k@naver.com">ksb3804k@naver.com</a><a class="contact-link" href="tel:01021208304">010-2120-8304</a><span>경기도 화성시</span></p>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.6rem;margin-bottom:3rem;">
       <a href="https://www.instagram.com/vs_ta_va" target="_blank" rel="noopener" class="sns-art" style="font-size:12px;border-radius:20px;padding:7px 18px;">Instagram ↗</a>
       <a href="https://www.youtube.com/@Vs_ta_va" target="_blank" rel="noopener" class="sns-art" style="font-size:12px;border-radius:20px;padding:7px 18px;">YouTube ↗</a>
