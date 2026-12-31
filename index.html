@@ -30,7 +30,7 @@ window.toggleTheme = function () {
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=Bebas+Neue&amp;display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light dark; --point: light-dark(#15130f, #D9821C);
+  :root { color-scheme: light dark; --accent: light-dark(#B5620F, #D9821C); --point: light-dark(#15130f, var(--accent));
     --bg: light-dark(#f7f4ee, #0d0c0b); --surface: light-dark(#fffdf8, #161412); --surface-2: light-dark(#efeae1, #1f1c19);
     --line-soft: light-dark(#e7e1d6, #221f1c); --line: light-dark(#ddd5c7, #2a2622); --line-strong: light-dark(#c4bba9, #3a352d);
     --point-line: light-dark(#e7c79a, #4a3d20); --track: light-dark(#cfc6b6, #5b564c); --glass: light-dark(rgba(247,244,238,0.94), rgba(22,20,18,0.94));
@@ -107,7 +107,7 @@ window.toggleTheme = function () {
   #statement > div:has(> div:hover) > div:not(:hover) { opacity: 0.6; }
   /* 푸터 SNS: 박스 없이 글자만, 호버 시 목차처럼 살짝 밀림 */
   .sns-art { display: inline-block; font-size: var(--fs-body-s); color: var(--text-2); transition: color 0.2s ease, transform 0.45s var(--ease-out); }
-  .sns-art:hover { color: var(--text-strong); transform: translateX(0.3rem); }
+  .sns-art:hover { color: var(--accent); transform: translateY(-0.2rem); }
   /* 아코디언: 0fr↔1fr 전환으로 높이 auto까지 애니메이션, 닫힌 본문은 탭 포커스 제외 */
   /* 열 때: 빠르게 시작해 길게 감속(expo-out) / 닫을 때: 짧고 담백하게 */
   .acc-body { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, visibility 0s 0.28s; }
