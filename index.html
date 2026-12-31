@@ -105,8 +105,9 @@ window.toggleTheme = function () {
   #experience > div > div, #statement > div > div { transition: opacity 0.35s ease; }
   #experience > div:has(> div:hover) > div:not(:hover),
   #statement > div:has(> div:hover) > div:not(:hover) { opacity: 0.6; }
-  /* 푸터 SNS 칩(전체) — 기본은 아웃라인, 호버 시에만 골드 */
-  #contact .sns-art { color: var(--text); border: 1px solid var(--line); transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+  /* 푸터 SNS: 박스 없이 글자만, 호버 시 목차처럼 살짝 밀림 */
+  .sns-art { display: inline-block; font-size: var(--fs-body-s); color: var(--text-2); transition: color 0.2s ease, transform 0.45s var(--ease-out); }
+  .sns-art:hover { color: var(--text-strong); transform: translateX(0.3rem); }
   /* 아코디언: 0fr↔1fr 전환으로 높이 auto까지 애니메이션, 닫힌 본문은 탭 포커스 제외 */
   /* 열 때: 빠르게 시작해 길게 감속(expo-out) / 닫을 때: 짧고 담백하게 */
   .acc-body { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, visibility 0s 0.28s; }
@@ -120,7 +121,6 @@ window.toggleTheme = function () {
   .all-toggle .ic-close, .all-toggle.is-open .ic-open { display: none; }
   .all-toggle.is-open .ic-close { display: inline; }
   .all-toggle:hover { color: var(--point); }
-  #contact .sns-art:hover { background: var(--point); color: var(--bg); border-color: var(--point); }
   /* 스킬은 클래스로 — 인라인 grid-template-columns면 세로 화면 1열 강제 규칙에 걸림 */
   .skill-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 2rem; padding: 1.5rem 0; }
   .skill-row:first-child { padding-top: 0; }
@@ -812,11 +812,11 @@ window.toggleTheme = function () {
   <footer id="contact" style="padding:var(--section-y) 3.5rem 3rem;text-align:center;">
     <span class="logo-mark" role="img" aria-label="Kim Sung Jun logo"></span>
     <p class="foot-contact"><span>김성준</span><a class="contact-link" href="mailto:ksb3804k@naver.com">ksb3804k@naver.com</a><a class="contact-link" href="tel:01021208304">010-2120-8304</a><span>경기도 화성시</span></p>
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.6rem;margin-bottom:3rem;">
-      <a href="https://www.instagram.com/vs_ta_va" target="_blank" rel="noopener" class="sns-art" style="font-size:12px;border-radius:20px;padding:7px 18px;">Instagram ↗</a>
-      <a href="https://www.youtube.com/@Vs_ta_va" target="_blank" rel="noopener" class="sns-art" style="font-size:12px;border-radius:20px;padding:7px 18px;">YouTube ↗</a>
-      <a href="https://www.linkedin.com/in/sungjun-kim-3301a63b8/" target="_blank" rel="noopener" class="sns-art" style="font-size:12px;border-radius:20px;padding:7px 18px;">LinkedIn ↗</a>
-      <a href="https://www.artstation.com/vis_ta_via" target="_blank" rel="noopener" class="sns-art" style="font-size:12px;border-radius:20px;padding:7px 18px;">ArtStation ↗</a>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.4rem 1.75rem;margin-bottom:3rem;">
+      <a href="https://www.instagram.com/vs_ta_va" target="_blank" rel="noopener" class="sns-art">Instagram ↗</a>
+      <a href="https://www.youtube.com/@Vs_ta_va" target="_blank" rel="noopener" class="sns-art">YouTube ↗</a>
+      <a href="https://www.linkedin.com/in/sungjun-kim-3301a63b8/" target="_blank" rel="noopener" class="sns-art">LinkedIn ↗</a>
+      <a href="https://www.artstation.com/vis_ta_via" target="_blank" rel="noopener" class="sns-art">ArtStation ↗</a>
     </div>
     <p style="font-size:12px;color:var(--text-4);letter-spacing:0.06em;">© KIM SUNG JUN</p>
   </footer>
