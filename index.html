@@ -156,15 +156,13 @@ window.toggleTheme = function () {
   .card-more > div { overflow: hidden; }
   .card-more p { margin: 0.7rem 0 0; max-width: 34rem; font-size: var(--fs-body-s); line-height: 1.6; color: var(--text); }
   .card-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
-  .card-cta { flex: 1; display: flex; align-items: flex-start; justify-content: flex-start; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
-  .card-cta b { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; color: var(--text-strong); padding-bottom: 0.35rem; border-bottom: 1px solid var(--text-strong); text-shadow: 0 1px 2px var(--bg), 0 0 10px var(--bg); }
-  .card-cta svg { width: 14px; height: 14px; }
+  .card-cta { flex: 1; display: flex; align-items: flex-start; justify-content: flex-end; opacity: 0; transform: translate(-0.3rem, 0.3rem); transition: opacity 0.3s ease, transform 0.45s var(--ease-out); pointer-events: none; color: var(--text-strong); }
+  /* 밝은 썸네일 위에서도 선이 묻히지 않게 */
+  .card-cta svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 3px var(--bg)); }
   #work figure:is(:hover, :focus-visible) img { filter: brightness(1.12); }
   #work figure:is(:hover, :focus-visible) .card-more { grid-template-rows: 1fr; opacity: 1; }
-  #work figure:is(:hover, :focus-visible) .card-cta { opacity: 1; }
-  #work figure:is(:hover, :focus-visible) .card-cta b { animation: cta-blink 1.4s ease-in-out infinite; }
-  @keyframes cta-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-  @media (prefers-reduced-motion: reduce) { .card-more, .card-cta { transition: none; } #work figure .card-cta b { animation: none !important; } }
+  #work figure:is(:hover, :focus-visible) .card-cta { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .card-more, .card-cta { transition: none; } }
   .zoom { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(6,5,5,0.94); cursor: zoom-out; }
   .zoom img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: 0 0; transition: transform 0.08s ease-out; cursor: default; }
   .zoom button { position: absolute; top: 1.25rem; right: 1.25rem; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: var(--text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
@@ -475,7 +473,7 @@ window.toggleTheme = function () {
         <img src="assets/portfolio/media-card.jpg" alt="미디어센터" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div class="card-body" style="padding:1.5rem 1.75rem;">
-          <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
+          <span class="card-cta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
           <span class="card-tag">#대학언론 #영상 20편 이상 #최대 조회수 8천+</span>
           <h3 class="card-title ko">미디어센터</h3>
           <p class="card-period">{{ mediaPeriod }}</p>
@@ -487,7 +485,7 @@ window.toggleTheme = function () {
         <img src="assets/portfolio/capstone-thumb.jpg" alt="캡스톤 발표회" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div class="card-body" style="padding:1.5rem 1.75rem;">
-          <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
+          <span class="card-cta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
           <span class="card-tag">#발표 #졸업 프로젝트</span>
           <h3 class="card-title ko">캡스톤 발표회</h3>
           <p class="card-period">{{ capstonePeriod }}</p>
@@ -501,7 +499,7 @@ window.toggleTheme = function () {
         <img src="assets/portfolio/synapse-thumb.jpg" alt="SynapseLog" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div class="card-body" style="padding:1.5rem 1.75rem;">
-          <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
+          <span class="card-cta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
           <span class="card-tag">#Web #서비스 기획 #Vibe Coding</span>
           <h3 class="card-title">SYNAPSELOG</h3>
           <p class="card-period">{{ synapsePeriod }}</p>
@@ -513,7 +511,7 @@ window.toggleTheme = function () {
         <img src="assets/portfolio/iq-card.jpg" alt="아이맘 처방 동화" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div class="card-body" style="padding:1.5rem 1.75rem;">
-          <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
+          <span class="card-cta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
           <span class="card-tag">#인턴 #도서 5권 삽화</span>
           <h3 class="card-title ko">(주)아이큐비타민</h3>
           <p class="card-period">{{ iqvitaminPeriod }}</p>
@@ -527,7 +525,7 @@ window.toggleTheme = function () {
         <img src="assets/portfolio/sagrada-key.jpg" alt="Sagrada Familia" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div class="card-body" style="padding:1.25rem 1.5rem;">
-          <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
+          <span class="card-cta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
           <span class="card-tag">#UNREAL 5 #Graduation Work</span>
           <h3 class="card-title">SAGRADA FAMILIA</h3>
           <p class="card-period">{{ sagradaPeriod }}</p>
@@ -539,7 +537,7 @@ window.toggleTheme = function () {
         <img src="assets/portfolio/iron-key.jpg" alt="Iron Maiden" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div class="card-body" style="padding:1.25rem 1.5rem;">
-          <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
+          <span class="card-cta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
           <span class="card-tag">#UNREAL 5 #3D Environment</span>
           <h3 class="card-title">IRON MAIDEN</h3>
           <p class="card-period">{{ ironPeriod }}</p>
@@ -551,7 +549,7 @@ window.toggleTheme = function () {
         <img src="assets/portfolio/mol-key.jpg" alt="M.O.L." loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease, filter 0.35s ease;" style-hover="transform:scale(1.05);">
         <div class="card-shade"></div>
         <div class="card-body" style="padding:1.25rem 1.5rem;">
-          <span class="card-cta"><b>자세히 보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></b></span>
+          <span class="card-cta"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
           <span class="card-tag">#Team Project #Unity</span>
           <h3 class="card-title">M.O.L.</h3>
           <p class="card-period">{{ molPeriod }}</p>
