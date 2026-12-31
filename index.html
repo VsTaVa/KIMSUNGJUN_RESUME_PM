@@ -406,7 +406,7 @@ window.toggleTheme = function () {
         <h4>언어 &amp; 병역</h4>
         <ul>
           <li><span>영어</span><span>중급</span></li>
-          <li><span>병역</span><span>군필 &amp; 2021.12 — 2023.06</span></li>
+          <li><span>병역</span><span>군필 2021.12 — 2023.06</span></li>
         </ul>
       </div>
     </div>
@@ -1033,7 +1033,7 @@ class Component extends DCLogic {
     const p = this.state.activeProject ? PROJECTS[this.state.activeProject] : null;
     vals.modalOpen = !!p;
     vals.modalTitle = p ? p.title : '';
-    vals.modalMeta = p ? p.period + ' & ' + p.meta : '';
+    vals.modalMeta = p ? p.period + '\u2003' + p.meta : '';
     vals.modalDesc = p ? p.desc : '';
     vals.modalLink = p ? p.link : '';
     vals.modalLinkText = p ? p.linkText : '';
