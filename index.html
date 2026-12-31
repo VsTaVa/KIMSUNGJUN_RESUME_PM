@@ -137,6 +137,8 @@ window.toggleTheme = function () {
   .about-name { margin: 0 0 0.9rem; display: flex; align-items: baseline; gap: 0.75rem; font-size: 22px; font-weight: 700; letter-spacing: 0.02em; color: var(--text-strong); }
   .about-name span { font-size: var(--fs-body-s); font-weight: var(--fw-label); letter-spacing: 0.04em; color: var(--text-3); }
   .about-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: var(--fs-body-s); color: var(--text-2); }
+  .contact-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color 0.2s ease; }
+  .contact-link:hover { text-decoration-color: currentColor; }
   .about-contact .label { display: inline-block; width: 2em; color: var(--point); font-weight: var(--fw-label); }
   .about-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: var(--about-gap); }
   .about-card { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 1.5rem 1.6rem 1.25rem; }
@@ -374,8 +376,8 @@ window.toggleTheme = function () {
         <p class="about-name">김성준<span>콘텐츠 마케터</span></p>
         <p style="font-size: var(--fs-body); color: var(--text); line-height: 1.95; max-width: 640px; margin: 0 0 1.5rem">전하고 싶은 메시지를 먼저 정하고, 그에 맞는 형식을 찾아 콘텐츠를 만들어 왔습니다. 대학 미디어센터에서 20편 이상의 영상 콘텐츠를 제작했고, 졸업 발표에서는 "AI 시대일수록 인간의 변칙성에 집중해야 한다"는 생각을 전했습니다. 영상·그래픽·3D 경험을 바탕으로 브랜드 메시지에 맞는 형식을 찾아 직접 만들고 개선하는 콘텐츠 마케터가 되겠습니다.</p>
         <ul class="about-contact">
-          <li><span class="label">M.</span>010-2120-8304</li>
-          <li><span class="label">E.</span>ksb3804k@naver.com</li>
+          <li><span class="label">M.</span><a class="contact-link" href="tel:01021208304">010-2120-8304</a></li>
+          <li><span class="label">E.</span><a class="contact-link" href="mailto:ksb3804k@naver.com">ksb3804k@naver.com</a></li>
           <li><span class="label">A.</span>경기도 화성시</li>
         </ul>
       </div>
@@ -807,7 +809,7 @@ window.toggleTheme = function () {
   <!-- CONTACT / FOOTER -->
   <footer id="contact" style="padding:var(--section-y) 3.5rem 3rem;text-align:center;">
     <span class="logo-mark" role="img" aria-label="Kim Sung Jun logo"></span>
-    <p style="font-size:13px;color:var(--text-4);margin:0 0 2rem;">김성준 · ksb3804k@naver.com · 010-2120-8304 · 경기도 화성시</p>
+    <p style="font-size:13px;color:var(--text-4);margin:0 0 2rem;">김성준 · <a class="contact-link" href="mailto:ksb3804k@naver.com">ksb3804k@naver.com</a> · <a class="contact-link" href="tel:01021208304">010-2120-8304</a> · 경기도 화성시</p>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.6rem;margin-bottom:3rem;">
       <a href="https://www.instagram.com/vs_ta_va" target="_blank" rel="noopener" class="sns-art" style="font-size:12px;border-radius:20px;padding:7px 18px;">Instagram ↗</a>
       <a href="https://www.youtube.com/@Vs_ta_va" target="_blank" rel="noopener" class="sns-art" style="font-size:12px;border-radius:20px;padding:7px 18px;">YouTube ↗</a>
